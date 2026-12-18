@@ -40,6 +40,12 @@ powershell -File scripts\build.ps1 -Src D:\les\src\llama.cpp-omni -Build D:\les\
 python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不需要模型
 ```
 
+**这两条命令当场跑过**，不是"照着文档应该能跑"：空目录 clone 上游 `76819dd` → 两枚补丁 `git am` 干净落地
+→ `[303/303]` 构建全绿，三目标产出。记录与产物哈希见 [`docs/repro-clean-clone.md`](docs/repro-clean-clone.md)。
+
+> 那里的哈希和 `notes/01` 记的不一样，**这是对的**：Release 构建把源文件路径编进断言字符串，换个 checkout
+> 目录产物就不同。SHA256 只用来回答"这次测的是哪个产物"，不能跨机器/跨目录当同一份二进制的证据。
+
 完整复现（含模型、盘、内存 hold）见 [`QUICKSTART.md`](QUICKSTART.md)。
 
 ## 目录
