@@ -1,0 +1,15 @@
+lin4g-base-r1 rc=0 majfault=56638
+lin4g-base-r1 [ Prompt: 1.6 t/s | Generation: 2.2 t/s ]
+lin4g-les-r1 rc=0 majfault=2735
+lin4g-les-r1 [ Prompt: 3.5 t/s | Generation: 3.5 t/s ]
+lin4g-base-r2 rc=0 majfault=56234
+lin4g-base-r2 [ Prompt: 1.6 t/s | Generation: 1.5 t/s ]
+lin4g-les-r2 rc=0 majfault=2663
+lin4g-les-r2 [ Prompt: 2.9 t/s | Generation: 3.4 t/s ]
+lin4g-base-r3 rc=0 majfault=57241
+lin4g-base-r3 [ Prompt: 1.6 t/s | Generation: 1.6 t/s ]
+lin4g-les-r3 rc=0 majfault=2535
+lin4g-les-r3 [ Prompt: 3.6 t/s | Generation: 2.8 t/s ]
+/root/les-linux/xos/mem4g/lin4g-les-r3.out:total[decode]: miss=7426 bytes=13462.1 MiB pread=23488ms
+/root/les-linux/xos/mem4g/lin4g-les-r3.out:total[decode]: miss=11334 bytes=20553.1 MiB pread=31761ms
+/root/les-linux/xos/mem4g/lin4g-les-r3.out:total[decode]: miss=14974 bytes=27155.8 MiB pread=37013ms
