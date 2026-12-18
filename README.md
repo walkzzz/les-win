@@ -20,12 +20,19 @@
 | 项 | 值 | 条件 |
 |---|---|---|
 | 逐 token 输出一致性 | 18 组对撞全 IDENTICAL，`text_sha = b64d117c192e6a46` | 同构建产物内（`llama-cli.exe` SHA256 `7a7ddd62…58b880`） |
+| 跨 OS 一致性 | **同平台相同、跨平台不同**：Win 136 字符 / Linux 141 字符，第 61 字符处 `ask?` vs `continue?` | 同一颗 i5-12600KF、同一份源码 `313 (3a51920)`、同一组 flags，只是 MinGW 15.2 与 gcc 13.3 两个编译器；见 `docs/xos-consistency.md` |
 | 冷态吞吐 | SATA HDD **0.80 t/s** ／ NVMe **3.9~5.8 t/s** | 换盘前后同一份代码，冷 = 写穿 20 GiB + fsync |
 | 冷/暖比 | 0.688 / 0.690 / 0.692 / 0.730（四格） | 2 rep、ABBA；θ_cold = 0.35 |
 | 读锚点 | 顺序热 4719 ／ 冲刷后立即 1025 ／ 静置 25 s 1466 ／ 随机 2 MiB QD1 414 MiB/s | NVMe 1.9 TB |
 | 预取收益 | 暖态 cap32 **+28%**，cap48 **+1%**（噪声） | 冷态符号见 `notes/03` 4.2，已撤回首轮的 +16% |
 | 争抢下预取 | 带宽压到 274 MiB/s（−93%）仍是 **+10%** | 说明"带宽单项"压不出负收益 |
 | 判据 | `读盘时间÷计算时间 > 10` **且** `可用内存 < 1.5×常驻` 才关预取 | 8 条件回归 0 冲突 |
+| Linux 可移植性 | 两枚补丁 `git apply --check` CLEAN、`git am` 干净落地；`ninja` **307/307** 通过；LES 路径给出 `total[decode] miss=5044 bytes=9148.8 MiB pread=14303 ms`、单层 1.2~3.9 GiB/s、`zerocopy 99.5%` | Ubuntu 24.04 / WSL2、gcc 13.3.0、ext4 NVMe、`version: 313 (3a51920)` |
+
+**Linux 侧一并报的吞吐口径**（每格 3 次、`n=32`、`t=6`、遥测关）：常驻 8.60 t/s、LES 4.30 t/s（−50%）；
+同机 Windows 常驻 9.60、LES 6.40（−33%）。9.1 GB 模型能被页缓存吃住的 regime 下 LES 是净损失，
+与 `notes/04` 的低内存判据互补——这次是在两个操作系统上分别复现的。旧数字 2.5~2.9 t/s 是开着
+`LLAMA_MOE_LOG_EVERY_STEP=1` 测的，已作废。
 
 **一处必须一起报的坑**：默认 PPL 考卷是同一句重复，`-c 512` 得 1.8184、`-c 1024` 得 **1.0013**——分数掉 45%
 只因重复句被锁定。换 12 002 字散文后四格全 **18.1383**。所以绝对 PPL 必须连考卷一起报。
@@ -64,13 +71,13 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 | 路径 | 内容 |
 |---|---|
 | `patches/` | `0001` 移植（MinGW 可移植性 / CPU alloc-only buft），`0002` 流式时关 CPU 权重重排 |
-| `scripts/` | 门禁 `gate_ts.py`、追踪分析 `analyze_trace.py`、冷/暖比 `cold_ratio.py`、低内存 `lowmem_cold.py`、判据回归 `judge_prefetch.py`、预取 ABBA `prefetch_hold.py`、发布 `publish_modelscope.py`，以及历史探针 |
+| `scripts/` | 门禁 `gate_ts.py`、追踪分析 `analyze_trace.py`、冷/暖比 `cold_ratio.py`、低内存 `lowmem_cold.py`、判据回归 `judge_prefetch.py`、预取 ABBA `prefetch_hold.py`、发布 `publish_modelscope.py`、跨 OS 对撞 `xos_compare.py` 与复跑汇总 `xos_bench_summary.py`，以及历史探针 |
 | `notebooks/` | `les_gate_repro.ipynb`：12 例判决逻辑回归 + 读回真实门禁报告 + 判据相图，不需要模型 |
 | `studio/` | 魔搭创空间源码：`app.py`（Gradio）+ `gate_logic.py`（纯函数，可单测） |
 | `modelscope/` | 模型侧模型卡 |
 | `notes/` | 01 构建与基线 · 02 上游反馈草稿 · 03 换盘与复现 · 04 测量装置加固（6.1~6.13） |
-| `evidence/` | 原始 JSON/日志：九轮门禁报告、冷/暖比、低内存、PPL 考卷对照，附 `CHECKSUMS.txt` |
-| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法 |
+| `evidence/` | 原始 JSON/日志：九轮门禁报告、冷/暖比、低内存、PPL 考卷对照、`xos/`（跨 OS 四跑日志 + `summary.json` + 对撞输出），附 `CHECKSUMS.txt` |
+| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法、`xos-consistency.md` 跨 OS 一致性实测 |
 | `.github/workflows/gate.yml` | CI 只守判决逻辑（12 例 selftest），不测模型 |
 
 ## 我们特意没做的事
@@ -82,7 +89,9 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 - **`--les-experts` 量化路径**走不通：产出 `@@@` 填充且缺 LES 元数据，只能走 `convert_les_gguf.py pack`。
 - **`--direct-io` 在 Windows 是空操作**（`src/llama-mmap.cpp:86`），控缓存只能靠冲刷或 hold 内存。
 - **cap 32 反快 cap 48** 那组已撤回：是 page cache 噪声。
-- **Linux 构建未验证**：`0001` 是给 MinGW 写的；`0002` 平台无关。
+- **跨 OS bitwise 一致**：已实测否定，不要再承诺。同一份源码、同一颗 CPU、同一组 flags，换编译器就在第 61
+  个字符分叉（见 `docs/xos-consistency.md`）。能承诺的是"同构建产物内逐 token 相同"。
+- **开着 `LLAMA_MOE_LOG_EVERY_STEP=1` 测吞吐**：每步一行 `[les] decode ...` 会吃掉一半吞吐（Windows 6.4 → 2.5 t/s）。
 
 ## 上游归属
 
@@ -96,5 +105,7 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 
 用于魔搭 AI 公开赛 2027 · 方向七 端侧 AI · 课题 7.3「端侧 MoE 专家流式推理的软硬协同优化」。
 当前进度：移植与一致性已收口，测量装置已能出四态判决；魔搭与 GitHub 两侧均已发布、互附链接；
+**Linux 侧已从"未验证"变为"已构建、已跑通"**（两枚补丁干净落地、`llama-cli`/`llama-perplexity` 构建通过，
+跨 OS 对撞给出"同平台相同、跨平台第 61 字符分叉"的明确口径，见 `docs/xos-consistency.md`）；
 下一步是把 `LLAMA_MOE_SWEEP` 的 trace 做成离线仿真器的输入，做"内存预算 → 最优配置"的决策表。
 路线见 `notes/04` 与仓库 issue。

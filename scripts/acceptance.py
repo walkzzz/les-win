@@ -20,22 +20,26 @@ import re
 import subprocess
 import sys
 
-CLI = r"D:\les\build\bin\llama-cli.exe"
-PPL = r"D:\les\build\bin\llama-perplexity.exe"
-RES = r"D:\les\models\MiniCPM5-15B-A2.5B-Q4_K_M.gguf"
-LES = r"D:\les\models\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf"
-OUT = r"D:\les\runs\acceptance"
+CLI = os.environ.get("LES_CLI_BIN", r"D:\les\build\bin\llama-cli.exe")
+PPL = os.environ.get("LES_PPL_BIN", r"D:\les\build\bin\llama-perplexity.exe")
+RES = os.environ.get("LES_MODEL", r"D:\les\models\MiniCPM5-15B-A2.5B-Q4_K_M.gguf")
+LES = os.environ.get("LES_MODEL_LES", r"D:\les\models\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf")
+OUT = os.environ.get("LES_OUT", r"D:\les\runs\acceptance")
 
 PINNED = ["-p", "The sky is", "-c", "1024", "--temp", "0", "--seed", "42",
           "--no-warmup", "--no-jinja", "--chat-template", "chatml",
           "-t", "6", "--no-repack"]
+# NOTE (Linux): do NOT add "-no-cnv" here. This build rejects it ("--no-conversation is not
+# supported by llama-cli"), and because the harness compares whatever text came back, the
+# rejection message reads as a 82-char "IDENTICAL" pair -- a false green. If llama-cli ever
+# loops on a non-TTY stdin, feed "/exit\n" (as generate() does) instead of a flag.
 BATCH = 512  # pinned; overridden by --batch
 LES_LINE = re.compile(r"(?m)^\[les\].*$\n?")
 NOISE = re.compile(r"llama-cli\.exe\s*:|CategoryInfo|FullyQualifiedErrorId|RemoteException"
                    r"|所在位置|^\s*\+|^\s*$")
 
 
-def strip_les_noise(text):
+def strip_les_noise(text, prompt="The sky is"):
     body = text.split("[ Prompt:")[0]
     body = LES_LINE.sub("", body)
     lines = body.splitlines()
@@ -48,7 +52,18 @@ def strip_les_noise(text):
         if NOISE.search(line) or ".gguf" in line or "/exit" in line or "Ctrl+C" in line:
             continue
         keep.append(line)
-    return "".join(keep)
+    out = "".join(keep)
+    if out.strip():
+        return out
+    # Fallback for builds that do not print "Loading model" (e.g. the Linux binary):
+    # the generated text is what follows the last echo of the prompt.
+    marker = body.rfind(prompt)
+    if marker == -1:
+        return out
+    tail = body[marker + len(prompt):]
+    return "".join(l for l in tail.splitlines()
+                   if not NOISE.search(l) and ".gguf" not in l
+                   and "/exit" not in l and "Ctrl+C" not in l)
 
 
 def generate(model, extra, env_extra, n, tag, batch):

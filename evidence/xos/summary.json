@@ -1,0 +1,115 @@
+{
+  "runs": {
+    "win-base-r1": {
+      "platform": "windows",
+      "config": "resident",
+      "prompt_tps": 18.0,
+      "gen_tps": 9.6,
+      "source": ".tmp_xos\\win-rep\\win-base-r1.log"
+    },
+    "win-base-r2": {
+      "platform": "windows",
+      "config": "resident",
+      "prompt_tps": 18.6,
+      "gen_tps": 9.5,
+      "source": ".tmp_xos\\win-rep\\win-base-r2.log"
+    },
+    "win-base-r3": {
+      "platform": "windows",
+      "config": "resident",
+      "prompt_tps": 19.2,
+      "gen_tps": 9.6,
+      "source": ".tmp_xos\\win-rep\\win-base-r3.log"
+    },
+    "win-les-r1": {
+      "platform": "windows",
+      "config": "les",
+      "prompt_tps": 2.0,
+      "gen_tps": 4.7,
+      "source": ".tmp_xos\\win-rep\\win-les-r1.log"
+    },
+    "win-les-r2": {
+      "platform": "windows",
+      "config": "les",
+      "prompt_tps": 5.1,
+      "gen_tps": 6.4,
+      "source": ".tmp_xos\\win-rep\\win-les-r2.log"
+    },
+    "win-les-r3": {
+      "platform": "windows",
+      "config": "les",
+      "prompt_tps": 6.5,
+      "gen_tps": 6.4,
+      "source": ".tmp_xos\\win-rep\\win-les-r3.log"
+    },
+    "lin-base-r1": {
+      "platform": "linux",
+      "config": "resident",
+      "prompt_tps": 18.4,
+      "gen_tps": 8.6,
+      "source": ".tmp_xos\\rep\\lin-base-r1.out"
+    },
+    "lin-base-r2": {
+      "platform": "linux",
+      "config": "resident",
+      "prompt_tps": 33.3,
+      "gen_tps": 9.3,
+      "source": ".tmp_xos\\rep\\lin-base-r2.out"
+    },
+    "lin-base-r3": {
+      "platform": "linux",
+      "config": "resident",
+      "prompt_tps": 41.4,
+      "gen_tps": 8.4,
+      "source": ".tmp_xos\\rep\\lin-base-r3.out"
+    },
+    "lin-les-r1": {
+      "platform": "linux",
+      "config": "les",
+      "prompt_tps": 3.3,
+      "gen_tps": 4.3,
+      "source": ".tmp_xos\\rep\\lin-les-r1.out"
+    },
+    "lin-les-r2": {
+      "platform": "linux",
+      "config": "les",
+      "prompt_tps": 5.1,
+      "gen_tps": 4.2,
+      "source": ".tmp_xos\\rep\\lin-les-r2.out"
+    },
+    "lin-les-r3": {
+      "platform": "linux",
+      "config": "les",
+      "prompt_tps": 3.2,
+      "gen_tps": 4.5,
+      "source": ".tmp_xos\\rep\\lin-les-r3.out"
+    }
+  },
+  "groups": {
+    "windows/resident": {
+      "gen_tps_median": 9.6,
+      "gen_tps_min": 9.5,
+      "gen_tps_max": 9.6,
+      "n": 3
+    },
+    "windows/les": {
+      "gen_tps_median": 6.4,
+      "gen_tps_min": 4.7,
+      "gen_tps_max": 6.4,
+      "n": 3
+    },
+    "linux/resident": {
+      "gen_tps_median": 8.6,
+      "gen_tps_min": 8.4,
+      "gen_tps_max": 9.3,
+      "n": 3
+    },
+    "linux/les": {
+      "gen_tps_median": 4.3,
+      "gen_tps_min": 4.2,
+      "gen_tps_max": 4.5,
+      "n": 3
+    }
+  },
+  "note": "gen_tps is tokens/s reported by llama-cli at exit; LLAMA_MOE_LOG_EVERY_STEP=0 for every run in this table"
+}

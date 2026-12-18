@@ -24,6 +24,9 @@ __pycache__/
 # staging for the ModelScope upload (rebuilt by scripts/publish_modelscope.py)
 dist/
 
+# scratch runs from experiments (logs worth keeping go to evidence/)
+.tmp_*
+
 # editor / OS
 .vscode/
 .idea/

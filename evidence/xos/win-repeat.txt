@@ -1,0 +1,6 @@
+win-base-r1 [ Prompt: 18.0 t/s | Generation: 9.6 t/s ]
+win-base-r2 [ Prompt: 18.6 t/s | Generation: 9.5 t/s ]
+win-base-r3 [ Prompt: 19.2 t/s | Generation: 9.6 t/s ]
+win-les-r1 [ Prompt: 2.0 t/s | Generation: 4.7 t/s ]
+win-les-r2 [ Prompt: 5.1 t/s | Generation: 6.4 t/s ]
+win-les-r3 [ Prompt: 6.5 t/s | Generation: 6.4 t/s ]

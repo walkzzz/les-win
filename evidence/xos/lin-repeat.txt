@@ -1,0 +1,6 @@
+lin-base-r1 [ Prompt: 18.4 t/s | Generation: 8.6 t/s ]
+lin-les-r1 [ Prompt: 3.3 t/s | Generation: 4.3 t/s ]
+lin-base-r2 [ Prompt: 33.3 t/s | Generation: 9.3 t/s ]
+lin-les-r2 [ Prompt: 5.1 t/s | Generation: 4.2 t/s ]
+lin-base-r3 [ Prompt: 41.4 t/s | Generation: 8.4 t/s ]
+lin-les-r3 [ Prompt: 3.2 t/s | Generation: 4.5 t/s ]

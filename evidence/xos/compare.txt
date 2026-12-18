@@ -1,0 +1,16 @@
+run       chars  sha16             continuation
+win-base  136    bf129d0f7bd006b2  'We need answer. User says"The sky is"incomplete. Need likely ask'
+win-les   136    bf129d0f7bd006b2  'We need answer. User says"The sky is"incomplete. Need likely ask'
+lin-base  141    5c6a92f0e5b94578  'We need answer. User says"The sky is"incomplete. Need likely con'
+lin-les   141    5c6a92f0e5b94578  'We need answer. User says"The sky is"incomplete. Need likely con'
+
+win-les vs win-base: IDENTICAL (136 chars, sha16 bf129d0f7bd006b2)
+lin-base vs win-base: DIVERGED at char 61
+    win-base: ...'mplete. Need likely ask? We need respond maybe complete sent'
+    lin-base: ...'mplete. Need likely continue? We need respond maybe ask clar'
+lin-les vs win-base: DIVERGED at char 61
+    win-base: ...'mplete. Need likely ask? We need respond maybe complete sent'
+    lin-les: ...'mplete. Need likely continue? We need respond maybe ask clar'
+
+distinct continuations: 2 / 4
+

@@ -219,7 +219,9 @@ Get-ChildItem \*.py | ForEach-Object {
 
 * ~~**GitHub 侧只有一个本地分支。**~~ **已上线（2026-12-18）。** 分支 `w1/portability-gcc-windows` 推在 `github.com/walkzzz/llama.cpp-omni`（upstream `tc-mb/llama.cpp-omni` 的 fork，基线 `76819dd`），四个提交：`port:` 移植 → `les:` 流式关 repack → `les-win:` 证据目录与 workflow → `les-win:` 判据可执行化。`les-win/` 里是与代码同仓的补丁、门禁脚本与四份笔记。**CI 已真跑通两次**：`gate-selftest` 在 `windows-latest` 上跑 `gate_ts.py --selftest`，run #1 / #2 均 success（`actions/runs/50301359512`、`50302930001`）。注意 push 到分支时上游自带的 `build-cann` / `build-sycl` 会因缺自托管 runner 失败，那是上游 workflow，与本分支无关。
 
-* **Linux 未验证。** 三处补丁里 `patch_portability.py` 是给 MinGW 写的；`patch_cpu_alloc_only.py` 平台无关，Linux 反而更需要。
+* ~~**Linux 未验证。**~~ **已补（2026-12-18，`docs/xos-consistency.md`）。** Ubuntu 24.04/WSL2 + gcc 13.3：两枚补丁 `git apply --check` CLEAN、`git am` 干净落地（`3a51920` → `01e146b` → `76819dd`），`ninja` **307/307** 通过；LES 路径真跑出 `total[decode] miss=5044 bytes=9148.8 MiB pread=14303 ms`、单层 1.2~3.9 GiB/s、`zerocopy 99.5%`。顺带把**跨 OS 一致性**这条也结了：同平台 LES 与常驻逐字符相同（Win `bf129d0f…` 136 字符；Linux `5c6a92f0…` 141 字符），**跨平台在第 61 字符分叉**（`ask?` vs `continue?`），且常驻与 LES 同步分叉——分叉来自编译器/SIMD 的浮点归约顺序，不是 LES。口径从此写成"同构建产物内逐 token 相同，跨 OS 只承诺语义级"。复跑用 `scripts/xos_compare.py`，吞吐汇总用 `scripts/xos_bench_summary.py`（`evidence/xos/`）。
+
+* **三个新踩的坑（Linux 侧会反复咬人）。** ① Linux 下非 TTY 的 `llama-cli` 不往 stdout 写正文，管道进 `wc` 只会看到 0 字节，必须 `script -qec "..." /dev/null` 给 pty；② 本构建**不支持 `-no-cnv`**，报错 82 字符会被比对逻辑当成"IDENTICAL"——假绿，单轮请用 `-st`；③ prompt 会被回显两次（`> The sky is` 与模型自己引用的 `"The sky is"`），用 `rfind` 锚定会截掉前半句。另外 `LLAMA_MOE_LOG_EVERY_STEP=1` 会吃掉一半吞吐（Windows 6.4 → 2.5 t/s），**测吞吐必须关遥测并在数字旁标注**。
 
 * ~~**真实 NVMe 未测。**~~ **已补（2026-12-18，`notes/03-nvme-and-repro.md`）。** 换成 1.9 GB/s 的 NVMe 重跑四组：冷态 3.9~5.8 t/s（HDD 是 0.80），预取重新变成正收益，没有反号。结论修正为："预取反向"是机械盘饱和的产物，判据应写成带宽阈值而不是机型黑白名单。日志在 `runs/nvme/`。
 
