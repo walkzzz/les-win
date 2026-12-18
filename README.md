@@ -46,17 +46,31 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 > 那里的哈希和 `notes/01` 记的不一样，**这是对的**：Release 构建把源文件路径编进断言字符串，换个 checkout
 > 目录产物就不同。SHA256 只用来回答"这次测的是哪个产物"，不能跨机器/跨目录当同一份二进制的证据。
 
-完整复现（含模型、盘、内存 hold）见 [`QUICKSTART.md`](QUICKSTART.md)。
+完整复现（含模型、盘、内存 hold）见 [`QUICKSTART.md`](QUICKSTART.md)。不想碰权重就先开
+[`notebooks/les_gate_repro.ipynb`](notebooks/les_gate_repro.ipynb)：5 个单元，CPU 几分钟，验证判决逻辑与已录证据自洽。
+
+## 两处落点（赛事要求双开源、互附链接）
+
+| 位置 | 是什么 |
+|---|---|
+| GitHub `walkzzz/les-win`（本仓） | 主仓：补丁、脚本、证据、文档、CI |
+| 魔搭 `MScope622614/les-win-repro` | 模型侧落点：模型卡 + `les-win-repro-pack.zip`（1.95 MB，523 文件）+ 单独 notebook；不托管 9.1 GB 权重 |
+| 魔搭 `MScope622614/les-win-gate` | 创空间：**不跑模型**的「预取判决器」demo，把与门判据摊开给人按（CPU basic 即可） |
+
+发布用一条命令，见 [`docs/modelscope.md`](docs/modelscope.md)：`python scripts\publish_modelscope.py`。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
 | `patches/` | `0001` 移植（MinGW 可移植性 / CPU alloc-only buft），`0002` 流式时关 CPU 权重重排 |
-| `scripts/` | 门禁 `gate_ts.py`、追踪分析 `analyze_trace.py`、冷/暖比 `cold_ratio.py`、低内存 `lowmem_cold.py`、判据回归 `judge_prefetch.py`、预取 ABBA `prefetch_hold.py`，以及历史探针 |
+| `scripts/` | 门禁 `gate_ts.py`、追踪分析 `analyze_trace.py`、冷/暖比 `cold_ratio.py`、低内存 `lowmem_cold.py`、判据回归 `judge_prefetch.py`、预取 ABBA `prefetch_hold.py`、发布 `publish_modelscope.py`，以及历史探针 |
+| `notebooks/` | `les_gate_repro.ipynb`：12 例判决逻辑回归 + 读回真实门禁报告 + 判据相图，不需要模型 |
+| `studio/` | 魔搭创空间源码：`app.py`（Gradio）+ `gate_logic.py`（纯函数，可单测） |
+| `modelscope/` | 模型侧模型卡 |
 | `notes/` | 01 构建与基线 · 02 上游反馈草稿 · 03 换盘与复现 · 04 测量装置加固（6.1~6.13） |
 | `evidence/` | 原始 JSON/日志：九轮门禁报告、冷/暖比、低内存、PPL 考卷对照，附 `CHECKSUMS.txt` |
-| `docs-handover.md` | 操作者交接：五步换机复现、四条白忙坑、没做完的事 |
+| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法 |
 | `.github/workflows/gate.yml` | CI 只守判决逻辑（12 例 selftest），不测模型 |
 
 ## 我们特意没做的事

@@ -3,6 +3,10 @@
 三步能跑判决逻辑，五步能出新数据。默认按 `D:\les` 布局；换路径用 `LES_*` 环境变量覆盖
 （`LES_MODEL` / `LES_CLI_BIN` / `LES_PPL_BIN` / `LES_OUT` / `LES_PPL_TEXT` / `LES_MINGW`）。
 
+**只想先看看它是怎么回事**：不用装工具链、不用下模型，开
+[`notebooks/les_gate_repro.ipynb`](notebooks/les_gate_repro.ipynb)（CPU 几分钟），
+或者点魔搭创空间 [les-win-gate](https://modelscope.cn/studios/MScope622614/les-win-gate) 按那个判决器。
+
 ## 0. 前置
 
 | 项 | 本仓库验证过的配置 |

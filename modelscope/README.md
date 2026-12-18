@@ -1,0 +1,65 @@
+---
+license: mit
+tags:
+  - moe
+  - edge-ai
+  - llama.cpp
+  - streaming
+  - measurement
+---
+
+# les-win-repro：LES 端侧专家流式推理的复现资产
+
+**这不是权重仓库。** 这里放的是一套可复现的**补丁、脚本、证据与判据**，用来回答一个问题：
+
+> MoE 的专家权重放不进端侧内存时，从闪存流式读取到底能做到多少吞吐，以及**缓存、预取、调度该怎么定**。
+
+权重（MiniCPM5-15B-A2.5B，Q4_K_M，9.1 GB）不在这里——那是上游的事，本仓库不托管 9 GB 二进制。
+
+- 代码主仓（GitHub，赛事交付形态）：<https://github.com/walkzzz/les-win>
+- 交互 demo（创空间）：<https://modelscope.cn/studios/MScope622614/les-win-gate>
+- 上游：`tc-mb/llama.cpp-omni` @ `76819dd4b11132bc73cb0a5c0855571a6ea3999f`（MIT）
+
+## 包里是什么
+
+| 路径 | 内容 |
+|---|---|
+| `patches/` | 两枚补丁：①移植到非 Apple 主机（三处根因修复）②流式期间关闭 CPU 权重重排 |
+| `scripts/` | 46 个脚本：`gate_ts.py`（四态门禁）、`analyze_trace.py`（专家读盘追踪）、`cold_ratio.py`、`judge_prefetch.py` 等 |
+| `evidence/` | 一次完整实验的原始日志、门禁 JSON、`CHECKSUMS.txt`（可逐文件校验） |
+| `notebooks/les_gate_repro.ipynb` | 不开模型就能跑：12 例判决逻辑回归 + 读回真实门禁报告 + 判据相图 |
+| `docs/` | `HANDOVER.md`（口径与负结果）、`repro-clean-clone.md`（干净目录复现记录） |
+
+## 三分钟验证（不需要权重）
+
+```bash
+git clone https://github.com/walkzzz/les-win
+cd les-win
+python scripts/gate_ts.py --selftest     # 12 例判决逻辑，退出码 0
+```
+
+或者直接打开 `les_gate_repro.ipynb`。这两件事都不碰模型、不碰盘，只验证**判决逻辑与已录证据自洽**。
+
+## 关键结果（随条件报，勿外推）
+
+| 量 | 值 | 条件 |
+|---|---|---|
+| 逐 token 一致 | 四配置 `chars=1089` 全 `IDENTICAL` | 同机、同构建、greedy、seed 42 |
+| PPL 差 | −0.16%（1.8419 → 1.8389） | 散文考卷，`-c 1024` |
+| 冷态吞吐 | 0.80 t/s | HDD |
+| 冷态吞吐 | 3.9~5.8 t/s | NVMe |
+| 内存受限（12 GiB hold） | 0.2~0.5 t/s | 仅量级可读，0.1 t/s 打印分辨率不足以比大小 |
+| 预取判据 | 读盘/计算 > 10 **且** 可用 < 1.5× 常驻 才关 | 8 组条件回归，0 冲突 |
+
+## 特意没做的事（写在明处，免得后来者重走）
+
+- 没做 Linux 构建（只有 x86/Windows 走过全链）；
+- 没做预训练预测器（数据量不够，拟合不出可信曲线）；
+- 没做按层窗口（`LLAMA_MOE_LAYER_WINDOWS` 必须在 `LLAMA_MOE_DECODE_WINDOW` 已开时才有意义，单独设会静默全程 miss）；
+- 没有 Windows 冷读（`--direct-io` 在 Windows 上是空操作，绕不过页缓存）；
+- 没定 cap 24 字节口径（证据不足，宁可不写）。
+
+## 引用与归属
+
+补丁是对 `tc-mb/llama.cpp-omni`（MIT）的派生，版权归上游作者；本仓库新增的脚本、证据与文档同样以 MIT 发布，
+见 `LICENSE` / `NOTICE`。如果你用这套装置做端侧测量，欢迎开 issue 报你的盘与内存组合——**尤其是与这里结论相反的情况**。
