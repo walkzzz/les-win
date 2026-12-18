@@ -54,8 +54,8 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 | 位置 | 是什么 |
 |---|---|
 | GitHub `walkzzz/les-win`（本仓） | 主仓：补丁、脚本、证据、文档、CI |
-| 魔搭 `MScope622614/les-win-repro` | 模型侧落点：模型卡 + `les-win-repro-pack.zip`（1.95 MB，523 文件）+ 单独 notebook；不托管 9.1 GB 权重 |
-| 魔搭 `MScope622614/les-win-gate` | 创空间：**不跑模型**的「预取判决器」demo，把与门判据摊开给人按（CPU basic 即可） |
+| 魔搭 [`MScope622614/les-win-repro`](https://modelscope.cn/models/MScope622614/les-win-repro) | 模型侧落点（已发布、public/MIT）：模型卡 + `les-win-repro-pack.zip`（2.05 MB，523 文件）+ 单独 notebook；不托管 9.1 GB 权重 |
+| 魔搭 [`MScope622614/les-win-gate`](https://modelscope.cn/studios/MScope622614/les-win-gate) | 创空间（已部署运行）：**不跑模型**的「预取判决器」demo，把与门判据摊开给人按（CPU basic 即可） |
 
 发布用一条命令，见 [`docs/modelscope.md`](docs/modelscope.md)：`python scripts\publish_modelscope.py`。
 
@@ -95,5 +95,6 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 ## 状态
 
 用于魔搭 AI 公开赛 2027 · 方向七 端侧 AI · 课题 7.3「端侧 MoE 专家流式推理的软硬协同优化」。
-当前进度：移植与一致性已收口，测量装置已能出四态判决；下一步是把 `LLAMA_MOE_SWEEP` 的 trace 做成
-离线仿真器的输入，做"内存预算 → 最优配置"的决策表。路线见 `notes/04` 与仓库 issue。
+当前进度：移植与一致性已收口，测量装置已能出四态判决；魔搭与 GitHub 两侧均已发布、互附链接；
+下一步是把 `LLAMA_MOE_SWEEP` 的 trace 做成离线仿真器的输入，做"内存预算 → 最优配置"的决策表。
+路线见 `notes/04` 与仓库 issue。

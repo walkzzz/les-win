@@ -79,19 +79,26 @@ def stage_studio(ns: str) -> str:
 def publish(token: str, ns: str, model_id: str, studio_id: str, model_dir: str, studio_dir: str):
     from modelscope.hub.api import HubApi
 
+    # 不要用 GET /api/v1/users/me 校验令牌：它不吃 Bearer（新签的写令牌也回 400 10010104001）。
+    # 直接调要用的接口，让真实错误暴露出来。
     api = HubApi(token=token)
-    me = api.get_user_info() if hasattr(api, "get_user_info") else None
-    print("[auth] token accepted" + (f" as {me}" if me else ""))
 
     for repo_id, rtype, folder, kwargs in (
         (model_id, "model", model_dir, dict(license="mit", chinese_name="LES 端侧专家流式推理复现资产")),
         (studio_id, "studio", studio_dir, dict(chinese_name="LES 预取判决器")),
     ):
-        print(f"[repo] create {rtype} {repo_id}")
-        api.create_repo(repo_id, repo_type=rtype, visibility=5, exist_ok=True, **kwargs)
-        print(f"[push] {folder} -> {repo_id}")
-        api.upload_folder(repo_id, folder_path=folder, repo_type=rtype,
-                          commit_message="les-win: repro pack + prefetch-gate demo")
+        try:
+            print(f"[repo] create {rtype} {repo_id}")
+            api.create_repo(repo_id, repo_type=rtype, visibility=5, exist_ok=True, **kwargs)
+            print(f"[push] {folder} -> {repo_id}")
+            api.upload_folder(repo_id, folder_path=folder, repo_type=rtype,
+                              commit_message="les-win: repro pack + prefetch-gate demo")
+        except Exception as e:  # noqa: BLE001
+            msg = str(e)
+            hint = ("401 -> 令牌无效/过期；403 -> 令牌对该 namespace 没有建仓权限"
+                    if any(k in msg for k in ("401", "403", "unauthorized", "Unauthorized")) else "")
+            print(f"[fail] {repo_id}: {type(e).__name__}: {msg[:300]}\n       {hint}", file=sys.stderr)
+            raise
 
     print("\nmodel  : https://modelscope.cn/models/" + model_id)
     print("studio : https://modelscope.cn/studios/" + studio_id)
