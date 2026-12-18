@@ -79,7 +79,7 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 | `modelscope/` | 模型侧模型卡 |
 | `notes/` | 01 构建与基线 · 02 上游反馈草稿 · 03 换盘与复现 · 04 测量装置加固（6.1~6.13） |
 | `evidence/` | 原始 JSON/日志：九轮门禁报告、冷/暖比、低内存、PPL 考卷对照、`xos/`（跨 OS 四跑日志 + `summary.json` + 对撞输出），附 `CHECKSUMS.txt` |
-| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法、`xos-consistency.md` 跨 OS 一致性实测、`linux-lowmem-regime.md` 4 GiB 下的反超实验 |
+| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法、`xos-consistency.md` 跨 OS 一致性实测、`linux-lowmem-regime.md` 4 GiB 下的反超实验、`android-smoke.md` 安卓侧"能编不能跑"的边界 |
 | `.github/workflows/gate.yml` | CI 只守判决逻辑（12 例 selftest），不测模型 |
 
 ## 我们特意没做的事
