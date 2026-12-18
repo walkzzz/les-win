@@ -50,10 +50,17 @@ python scripts/gate_ts.py --selftest     # 12 例判决逻辑，退出码 0
 | 冷态吞吐 | 3.9~5.8 t/s | NVMe |
 | 内存受限（12 GiB hold） | 0.2~0.5 t/s | 仅量级可读，0.1 t/s 打印分辨率不足以比大小 |
 | 预取判据 | 读盘/计算 > 10 **且** 可用 < 1.5× 常驻 才关 | 8 组条件回归，0 冲突 |
+| Linux 可移植 | 两补丁 CLEAN 落地、`ninja` 307/307；LES 单层 1.2~3.9 GiB/s、`zerocopy 99.5%` | Ubuntu 24.04/WSL2、gcc 13.3、ext4 NVMe |
+| 跨 OS 一致性 | **同平台相同、跨平台不同**：Win 136 字符 / Linux 141 字符，第 61 字符分叉 | 同一颗 CPU、同一组 flags，只换编译器（MinGW 15.2 vs gcc 13.3） |
+| Linux 低内存 | LES **3.4 t/s** vs 常驻 **1.6 t/s**（2.13×），主缺页 2.6 k vs 56 k | cgroup 4 GiB 限内存、9.1 GB 模型装不下、各 3 次取中位数 |
+
+内存充裕时方向相反（Linux 常驻 8.60 / LES 4.30 t/s）——所以口径是：**LES 不是更快，是内存装不下时更不烂。**
 
 ## 特意没做的事（写在明处，免得后来者重走）
 
-- 没做 Linux 构建（只有 x86/Windows 走过全链）；
+- ~~没做 Linux 构建~~ **已补**：两枚补丁在 Linux 上干净落地、`llama-cli`/`llama-perplexity` 构建通过，LES 路径真跑出统计；
+  但**跨 OS bitwise 一致已被实测否定**（同一份源码换编译器就在第 61 个字符分叉），所以只承诺"同构建产物内逐 token 相同"；
+- Android 只做到"能编"（NDK 27.2 / api-28 / bionic / 297/297），**没有 emulator 也就没有运行验证**，不作为性能证据；
 - 没做预训练预测器（数据量不够，拟合不出可信曲线）；
 - 没做按层窗口（`LLAMA_MOE_LAYER_WINDOWS` 必须在 `LLAMA_MOE_DECODE_WINDOW` 已开时才有意义，单独设会静默全程 miss）；
 - 没有 Windows 冷读（`--direct-io` 在 Windows 上是空操作，绕不过页缓存）；
