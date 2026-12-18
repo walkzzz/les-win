@@ -1,0 +1,7 @@
+﻿llama-cli.exe : error: invalid argument: --no-extra-bufts
+所在位置 行:3 字符: 11
++ "/exit" | & D:\les\build\bin\llama-cli.exe -m D:\les\models\MiniCPM5- ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: invalid ...-no-extra-bufts:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

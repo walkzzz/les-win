@@ -1,0 +1,39 @@
+
+Loading model... 
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b1-76819dd
+model      : MiniCPM5-15B-A2.5B-Q4_K_M.gguf
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+> Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute.
+
+<think>
+We need answer. Need explain in three sentences why on-device MoE decoding limited by storage bandwidth rather than compute. Need concise. Need likely:
+
+[ Prompt: 25.0 t/s | Generation: 8.2 t/s ]
+
+> 
+
+> 
+
+> 
+
+Exiting...
+[0m

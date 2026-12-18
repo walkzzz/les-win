@@ -1,0 +1,34 @@
+NOTICE
+======
+
+les-win — portability patches, an expert-read tracer, and a measurement gate for
+Layer-wise Expert Streaming (LES) in llama.cpp-omni on x86/Windows.
+
+Upstream
+--------
+llama.cpp-omni : https://github.com/tc-mb/llama.cpp-omni  (MIT)
+  baseline commit applied against: 76819dd4b11132bc73cb0a5c0855571a6ea3999f
+  The two patches in patches/ are derived from changes to these upstream files:
+    ggml/src/ggml-cpu/ggml-cpu.cpp
+    src/llama-model-loader.cpp
+    src/llama-model.cpp
+    src/llama-moe-slot.cpp
+    tools/omni/omni.h
+  All such modifications are provided under the upstream MIT terms. The patch files
+  keep their original git authorship headers and commit messages.
+
+llama.cpp : https://github.com/ggml-org/llama.cpp  (MIT, upstream of the above)
+
+Model
+-----
+MiniCPM5-15B-A2.5B by OpenBMB (面壁智能). Not distributed here; the scripts expect the
+GGUF at a local path (LES_* environment variables / D:\les layout by default).
+
+Not included
+------------
+- No model weights, no build artifacts.
+- evidence/ contains measurement output from two hosts (SATA HDD and NVMe) and should be
+  read together with the conditions stated in notes/03 and notes/04.
+
+Third-party trademarks belong to their owners. This project is not affiliated with or
+endorsed by the upstream maintainers.

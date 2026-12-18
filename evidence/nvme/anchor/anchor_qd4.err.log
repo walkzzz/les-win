@@ -1,0 +1,15 @@
+[31;1mMethodInvocationException: [0mD:\les\src\w1-scripts\run_anchor_qd4.ps1:48[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m  48 | [0m     [36;1m$g = [regex]::Match((Get-Content "D:\les\runs\anchor\resident_r$r[0m бн[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mException calling "Match" with "2" argument(s): "Value cannot be null. (Parameter 'input')"[0m
+[31;1mMethodInvocationException: [0mD:\les\src\w1-scripts\run_anchor_qd4.ps1:48[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m  48 | [0m     [36;1m$g = [regex]::Match((Get-Content "D:\les\runs\anchor\resident_r$r[0m бн[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mException calling "Match" with "2" argument(s): "Value cannot be null. (Parameter 'input')"[0m
+[31;1mMethodInvocationException: [0mD:\les\src\w1-scripts\run_anchor_qd4.ps1:48[0m
+[31;1m[0m[36;1mLine |[0m
+[31;1m[0m[36;1m[36;1m  48 | [0m     [36;1m$g = [regex]::Match((Get-Content "D:\les\runs\anchor\resident_r$r[0m бн[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m     | [31;1m     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[31;1m[0m[36;1m[36;1m[0m[36;1m[0m[36;1m[31;1m[31;1m[36;1m     | [31;1mException calling "Match" with "2" argument(s): "Value cannot be null. (Parameter 'input')"[0m

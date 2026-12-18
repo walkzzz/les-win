@@ -1,0 +1,6 @@
+res_t1_b32             ppl=1.8184    49.7s
+res_t6_b32             ppl=1.8184    15.6s
+les_c32_t6_b32         ppl=1.8184   107.6s
+les_c48_t1_b32         ppl=1.8184   120.9s
+les_c48_t6_b32         ppl=1.8184   100.1s
+les_c96_t6_b32         ppl=1.8184    93.1s

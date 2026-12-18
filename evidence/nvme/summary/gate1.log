@@ -1,0 +1,15 @@
+artifact : D:\les\build\bin\llama-cli.exe
+sha256   : 7a7ddd620b88426173da7c9c5b8dfcdd18e39ae0bc9806650891f464dd58b880
+n        : 128 tokens, batch 512, threads 6, greedy, seed 42
+
+baseline : 1068 chars
+
+c48-nopf   cache=48  pf=0   bank=48   chars=1068  IDENTICAL
+c48-pf16   cache=48  pf=16  bank=64   chars=1068  IDENTICAL
+c32-pf16   cache=32  pf=16  bank=48   chars=1068  IDENTICAL
+c96-nopf   cache=96  pf=0   bank=96   chars=1068  IDENTICAL
+
+ppl(b=32): baseline 1.8184 | les 1.8184 | gap +0.000%
+
+report   : D:\les\runs\gates\gate_20261218_102711_n128.json
+verdict  : PASS

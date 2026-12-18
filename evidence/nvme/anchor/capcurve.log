@@ -1,0 +1,16 @@
+config         mode   gen t/s  MiB/token  pread/tok hit%    
+------------------------------------------------------------------
+c24nopf        warm   4.70     338.7      290.8     58.7    
+c24nopf        cold   0.00     0.0        0.0       0.0     
+c32nopf        warm   3.90     643.7      556.8     21.6    
+c32nopf        cold   0.00     0.0        0.0       0.0     
+c40nopf        warm   5.00     599.2      570.1     27.0    
+c40nopf        cold   0.00     0.0        0.0       0.0     
+c48nopf        warm   4.60     520.3      465.5     36.6    
+c48nopf        cold   0.00     0.0        0.0       0.0     
+c64nopf        warm   4.70     460.0      406.6     43.9    
+c64nopf        cold   0.00     0.0        0.0       0.0     
+c96nopf        warm   5.10     407.8      400.2     50.3    
+c96nopf        cold   0.00     0.0        0.0       0.0     
+
+done -> D:\les\runs\coldhot

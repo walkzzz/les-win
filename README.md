@@ -1,0 +1,79 @@
+# les-win
+
+**把 `llama.cpp-omni` 的分层专家流式推理（LES, Layer-wise Expert Streaming）从 Apple 独占搬到 x86/Windows，
+并给"它到底跑得多快"这件事配一套可判定的测量装置。**
+
+上游 LES 只在 macOS/Apple Silicon 上被验证过；在 Linux/Windows 上连编译都过不去，更没有任何工具能回答
+"每 token 到底从盘上读了多少专家、命中率多少、预取值不值得开"。本仓库给出三件事：
+
+| # | 产出 | 一句话 |
+|---|---|---|
+| 1 | `patches/` | 两枚补丁（三处修复）让 GCC/MinGW 下能构建、能加载 LES、流式时数值路径不被 CPU 权重重排打断 |
+| 2 | `scripts/analyze_trace.py` | 上游有 `LLAMA_MOE_SWEEP` 的 dump，但**没有配套分析脚本**（文档提到的 `analyze_hits.py` 并不在仓库里）——这里补上 |
+| 3 | `scripts/gate_ts.py` | 四态判决门禁：`PASS / FAIL / UNCERTAIN / PARTIAL`，退出码 `0/2/3/4`，装置没起来返回 `5` 且**不写报告** |
+
+它不是"跑分脚本集合"。核心主张是：**在端侧，性能数字的可信度低于测量装置的可信度**，所以先把装置做实，
+再谈优化。
+
+## 关键结果（同机内比较，条件随数字一起报）
+
+| 项 | 值 | 条件 |
+|---|---|---|
+| 逐 token 输出一致性 | 18 组对撞全 IDENTICAL，`text_sha = b64d117c192e6a46` | 同构建产物内（`llama-cli.exe` SHA256 `7a7ddd62…58b880`） |
+| 冷态吞吐 | SATA HDD **0.80 t/s** ／ NVMe **3.9~5.8 t/s** | 换盘前后同一份代码，冷 = 写穿 20 GiB + fsync |
+| 冷/暖比 | 0.688 / 0.690 / 0.692 / 0.730（四格） | 2 rep、ABBA；θ_cold = 0.35 |
+| 读锚点 | 顺序热 4719 ／ 冲刷后立即 1025 ／ 静置 25 s 1466 ／ 随机 2 MiB QD1 414 MiB/s | NVMe 1.9 TB |
+| 预取收益 | 暖态 cap32 **+28%**，cap48 **+1%**（噪声） | 冷态符号见 `notes/03` 4.2，已撤回首轮的 +16% |
+| 争抢下预取 | 带宽压到 274 MiB/s（−93%）仍是 **+10%** | 说明"带宽单项"压不出负收益 |
+| 判据 | `读盘时间÷计算时间 > 10` **且** `可用内存 < 1.5×常驻` 才关预取 | 8 条件回归 0 冲突 |
+
+**一处必须一起报的坑**：默认 PPL 考卷是同一句重复，`-c 512` 得 1.8184、`-c 1024` 得 **1.0013**——分数掉 45%
+只因重复句被锁定。换 12 002 字散文后四格全 **18.1383**。所以绝对 PPL 必须连考卷一起报。
+
+## 快速开始
+
+```powershell
+git clone https://github.com/walkzzz/les-win.git
+cd les-win
+python scripts\apply_patches.py --upstream https://github.com/tc-mb/llama.cpp-omni --dest D:\les\src\llama.cpp-omni
+powershell -File scripts\build.ps1 -Src D:\les\src\llama.cpp-omni -Build D:\les\build
+python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不需要模型
+```
+
+完整复现（含模型、盘、内存 hold）见 [`QUICKSTART.md`](QUICKSTART.md)。
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| `patches/` | `0001` 移植（MinGW 可移植性 / CPU alloc-only buft），`0002` 流式时关 CPU 权重重排 |
+| `scripts/` | 门禁 `gate_ts.py`、追踪分析 `analyze_trace.py`、冷/暖比 `cold_ratio.py`、低内存 `lowmem_cold.py`、判据回归 `judge_prefetch.py`、预取 ABBA `prefetch_hold.py`，以及历史探针 |
+| `notes/` | 01 构建与基线 · 02 上游反馈草稿 · 03 换盘与复现 · 04 测量装置加固（6.1~6.13） |
+| `evidence/` | 原始 JSON/日志：九轮门禁报告、冷/暖比、低内存、PPL 考卷对照，附 `CHECKSUMS.txt` |
+| `docs-handover.md` | 操作者交接：五步换机复现、四条白忙坑、没做完的事 |
+| `.github/workflows/gate.yml` | CI 只守判决逻辑（12 例 selftest），不测模型 |
+
+## 我们特意没做的事
+
+负结果全部留在 `notes/` 里，因为它们比结论更能说明边界：
+
+- **按层窗口**（`LLAMA_MOE_LAYER_WINDOWS`）不投入：只在 `LLAMA_MOE_DECODE_WINDOW` 已开时生效，且只设前者会
+  "decode-cache: off" 然后全程 miss 照跑（0.7 t/s），不报错。
+- **`--les-experts` 量化路径**走不通：产出 `@@@` 填充且缺 LES 元数据，只能走 `convert_les_gguf.py pack`。
+- **`--direct-io` 在 Windows 是空操作**（`src/llama-mmap.cpp:86`），控缓存只能靠冲刷或 hold 内存。
+- **cap 32 反快 cap 48** 那组已撤回：是 page cache 噪声。
+- **Linux 构建未验证**：`0001` 是给 MinGW 写的；`0002` 平台无关。
+
+## 上游归属
+
+本项目**不是** `llama.cpp` / `llama.cpp-omni` 的 fork，而是以补丁 + 工具形式叠加在上游之上的独立项目：
+
+- 上游：`https://github.com/tc-mb/llama.cpp-omni`（基线 commit `76819dd`），MIT。
+- 补丁里的改动按上游条款同样以 MIT 提供；`patches/` 保留 `git format-patch` 的原始署名与提交信息。
+- 模型：`MiniCPM5-15B-A2.5B`（面壁智能），不在本仓库分发。
+
+## 状态
+
+用于魔搭 AI 公开赛 2027 · 方向七 端侧 AI · 课题 7.3「端侧 MoE 专家流式推理的软硬协同优化」。
+当前进度：移植与一致性已收口，测量装置已能出四态判决；下一步是把 `LLAMA_MOE_SWEEP` 的 trace 做成
+离线仿真器的输入，做"内存预算 → 最优配置"的决策表。路线见 `notes/04` 与仓库 issue。

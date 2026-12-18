@@ -1,0 +1,6 @@
+cold_c48_pf0_r1  gen=3.3  host_cpu=5%
+cold_c48_pf16_r1  gen=4.5  host_cpu=4%
+cold_c48_pf0_r2  gen=4.0  host_cpu=20%
+cold_c48_pf16_r2  gen=4.5  host_cpu=27%
+cold_c48_pf0_r3  gen=4.3  host_cpu=20%
+cold_c48_pf16_r3  gen=4.5  host_cpu=52%

@@ -1,0 +1,8 @@
+resident_c512  ppl=1.8184    14.3s
+les48_c512     ppl=1.8184   100.0s
+resident_c1024 ppl=1.0013    50.6s
+les48_c1024    ppl=1.0013   215.8s
+
+exam       resident    les48      gap
+-c 512       1.8184   1.8184   0.000%
+-c 1024      1.0013   1.0013   0.000%

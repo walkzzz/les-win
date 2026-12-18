@@ -1,0 +1,37 @@
+
+Loading model... 
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b2-737e32e
+model      : MiniCPM5-15B-A2.5B-Q4_K_M.gguf
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+> 中国的首都是
+
+<think>
+我们需要回答用户中文问题：“中国的首都是”。需要直接回答：北京。可以简洁。注意用户可能只是问首都。回答“北京。”即可。
+</think>
+
+北京。
+
+[ Prompt: 17.2 t/s | Generation: 7.0 t/s ]
+
+> 
+
+Exiting...

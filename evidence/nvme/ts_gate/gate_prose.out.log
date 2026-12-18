@@ -1,0 +1,20 @@
+preflight ok: version: 313 (a79aad3)
+warmup   c32-nopf   tps= 4.90  sha=b64d117c192e6a46
+warmup   c48-nopf   tps= 5.40  sha=b64d117c192e6a46
+warmup   c32-pf16   tps= 5.70  sha=b64d117c192e6a46
+warmup   c48-pf16   tps= 6.00  sha=b64d117c192e6a46
+c32-nopf   rep1  tps= 3.60  MiB/tok= 643.7  sha=b64d117c192e6a46
+c48-nopf   rep1  tps= 4.00  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-pf16   rep1  tps= 4.50  MiB/tok= 590.0  sha=b64d117c192e6a46
+c48-pf16   rep1  tps= 6.10  MiB/tok= 514.8  sha=b64d117c192e6a46
+c48-pf16   rep2  tps= 4.90  MiB/tok= 515.5  sha=b64d117c192e6a46
+c32-pf16   rep2  tps= 6.20  MiB/tok= 593.3  sha=b64d117c192e6a46
+c48-nopf   rep2  tps= 5.10  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-nopf   rep2  tps= 5.60  MiB/tok= 643.7  sha=b64d117c192e6a46
+PPL  resident=18.1383  legs={"c32-nopf": 18.1383, "c48-nopf": 18.1383, "c32-pf16": 18.1383, "c48-pf16": 18.1383}
+     gaps={"c32-nopf": 0.0, "c48-nopf": 0.0, "c32-pf16": 0.0, "c48-pf16": 0.0}  worst=c32-nopf  reps=4  spread=0.000%  cfg_aligned=True
+R4 c48-nopf   warm= 3.90 cold= 3.40 ratio=0.872 flush=26.1s same_text=True
+
+S = {"instrument_ok": true, "identical_text": true, "text_sha": ["b64d117c192e6a46"], "cells_repeatable": false, "cells_out_of_tolerance": ["c32-nopf", "c32-pf16"], "warmup_passes": 4, "rep_medians": {"1": 4.25, "2": 5.35}, "ppl_gap": 0.0, "ppl_equal": true, "ppl_spread": 0.0, "ppl_cfg_aligned": true, "ppl_reps": 4, "ppl": {"resident": 18.1383, "les_c48": 18.1383, "les_all_cells": {"c32-nopf": 18.1383, "c48-nopf": 18.1383, "c32-pf16": 18.1383, "c48-pf16": 18.1383}, "gaps": {"c32-nopf": 0.0, "c48-nopf": 0.0, "c32-pf16": 0.0, "c48-pf16": 0.0}, "worst_cell": "c32-nopf"}, "ppl_cfg": {"resident": {"batch": 32, "threads": 6, "ubatch": 32, "clamped": false}, "les": {"c32-nopf": {"batch": 32, "threads": 6, "ubatch": 2, "clamped": true}, "c48-nopf": {"batch": 32, "threads": 6, "ubatch": 3, "clamped": true}, "c32-pf16": {"batch": 32, "threads": 6, "ubatch": 3, "clamped": true}, "c48-pf16": {"batch": 32, "threads": 6, "ubatch": 4, "clamped": true}}}, "cold_ratio": 0.872, "cold_warm": 3.9, "cold_cold": 3.4, "cold_cell": "c48-nopf", "cold_same_text": true, "storage_bound": false, "tps_by_cell": {"c32-nopf": 4.6, "c48-nopf": 4.55, "c32-pf16": 5.35, "c48-pf16": 5.5}, "worst_spread": 0.435}
+verdict: UNCERTAIN  -> D:\les\runs\ts_gate\ts_gate_20261218_200821.json
+F: 提高 reps 或换独占机器后重跑：c32-nopf, c32-pf16 的自重复性超出 ±25%。在此之前这些格子的 t/s 只能报区间，不能进结论。

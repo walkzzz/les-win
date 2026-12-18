@@ -1,0 +1,6 @@
+0.00.601.287 E llama_model_load: error loading model: expert carrier 'blk.1.moe_exps_packed.weight': mapping an LES model in place is not supported with buffer type CPU_REPACK (load it with a slot bank instead)
+0.00.601.307 E llama_model_load_from_file_impl: failed to load model
+0.00.601.359 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model
+0.01.182.519 E llama_model_load: error loading m
+Loading model... 
+Failed to load the model

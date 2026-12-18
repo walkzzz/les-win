@@ -1,0 +1,15 @@
+c32-nopf   rep1  warm= 4.10  cold= 3.20  ratio=0.780  flush=31.1s  sha b64d117c192e6a46/b64d117c192e6a46
+c48-nopf   rep1  warm= 5.20  cold= 3.80  ratio=0.731  flush=35.0s  sha b64d117c192e6a46/b64d117c192e6a46
+c32-pf16   rep1  warm= 5.80  cold= 4.00  ratio=0.690  flush=43.8s  sha b64d117c192e6a46/b64d117c192e6a46
+c48-pf16   rep1  warm= 5.60  cold= 3.60  ratio=0.643  flush=45.5s  sha b64d117c192e6a46/b64d117c192e6a46
+c48-pf16   rep2  warm= 6.10  cold= 4.50  ratio=0.738  flush=51.4s  sha b64d117c192e6a46/b64d117c192e6a46
+c32-pf16   rep2  warm= 7.00  cold= 4.80  ratio=0.686  flush=45.5s  sha b64d117c192e6a46/b64d117c192e6a46
+c48-nopf   rep2  warm= 6.40  cold= 4.20  ratio=0.656  flush=42.4s  sha b64d117c192e6a46/b64d117c192e6a46
+c32-nopf   rep2  warm= 5.90  cold= 4.10  ratio=0.695  flush=113.5s  sha b64d117c192e6a46/b64d117c192e6a46
+
+cell           warm     cold   ratio
+c32-nopf       5.00     3.65   0.730
+c48-nopf       5.80     4.00   0.690
+c32-pf16       6.40     4.40   0.688
+c48-pf16       5.85     4.05   0.692
+text_sha_count=1 -> D:\les\runs\cold_ratio\cold_ratio_20261218_193017.json

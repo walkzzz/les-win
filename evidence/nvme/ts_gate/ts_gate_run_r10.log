@@ -1,0 +1,15 @@
+preflight ok: version: 313 (a79aad3)
+c32-nopf   rep1  tps= 3.40  MiB/tok= 643.7  sha=b64d117c192e6a46
+c48-nopf   rep1  tps= 5.40  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-pf16   rep1  tps= 4.70  MiB/tok= 592.1  sha=b64d117c192e6a46
+c48-pf16   rep1  tps= 5.30  MiB/tok= 517.0  sha=b64d117c192e6a46
+c48-pf16   rep2  tps= 6.20  MiB/tok= 517.4  sha=b64d117c192e6a46
+c32-pf16   rep2  tps= 6.30  MiB/tok= 592.5  sha=b64d117c192e6a46
+c48-nopf   rep2  tps= 5.80  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-nopf   rep2  tps= 5.50  MiB/tok= 643.7  sha=b64d117c192e6a46
+PPL  resident=1.8184  legs={"c32-nopf": 1.8184, "c48-nopf": 1.8184, "c32-pf16": 1.8184, "c48-pf16": 1.8184}
+     gaps={"c32-nopf": 0.0, "c48-nopf": 0.0, "c32-pf16": 0.0, "c48-pf16": 0.0}  worst=c32-nopf  reps=8  spread=0.000%  cfg_aligned=True
+
+S = {"instrument_ok": true, "identical_text": true, "text_sha": ["b64d117c192e6a46"], "cells_repeatable": false, "cells_out_of_tolerance": ["c32-nopf", "c32-pf16"], "ppl_gap": 0.0, "ppl_equal": true, "ppl_spread": 0.0, "ppl_cfg_aligned": true, "ppl_reps": 8, "ppl": {"resident": 1.8184, "les_c48": 1.8184, "les_all_cells": {"c32-nopf": 1.8184, "c48-nopf": 1.8184, "c32-pf16": 1.8184, "c48-pf16": 1.8184}, "gaps": {"c32-nopf": 0.0, "c48-nopf": 0.0, "c32-pf16": 0.0, "c48-pf16": 0.0}, "worst_cell": "c32-nopf"}, "ppl_cfg": {"resident": {"batch": 32, "threads": 6, "ubatch": 32, "clamped": false}, "les": {"c32-nopf": {"batch": 32, "threads": 6, "ubatch": 2, "clamped": true}, "c48-nopf": {"batch": 32, "threads": 6, "ubatch": 3, "clamped": true}, "c32-pf16": {"batch": 32, "threads": 6, "ubatch": 3, "clamped": true}, "c48-pf16": {"batch": 32, "threads": 6, "ubatch": 4, "clamped": true}}}, "tps_by_cell": {"c32-nopf": 4.45, "c48-nopf": 5.6, "c32-pf16": 5.5, "c48-pf16": 5.75}, "worst_spread": 0.472}
+verdict: UNCERTAIN  -> D:\les\runs\ts_gate\ts_gate_20261218_172740.json
+F: 提高 reps 或换独占机器后重跑：c32-nopf, c32-pf16 的自重复性超出 ±25%。在此之前这些格子的 t/s 只能报区间，不能进结论。

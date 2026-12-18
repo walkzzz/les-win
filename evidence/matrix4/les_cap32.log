@@ -1,0 +1,119 @@
+[les] init pack=on pack_layers=27/27 bank=48 shared=on experts=160 io_threads=4 stride0=2039808 preadv=on park_window=on
+[les] lookahead-prefetch: on depth=16 reserved=[16,48)
+[les] decode-cache: 预读与缓存共用一个 LRU 窗口（窗口 48 slot，K=16）
+[les] decode-cache: 按层宽度 off（均匀）（前几个 MoE 层 0:48 1:48 2:48 3:48 4:48 5:48 ）
+[les] decode-cache: 窗口覆盖批宽 1..1（只服务单 token decode）
+[les] decode-cache: 预读保留，改为写进目标层窗口（depth=16）
+[les] decode-cache: on cache=32 + prefetch=16 slots/layer × 27 层 = 864 slots (0 MiB，与 48-slot 的 prefill 共享 bank 同处一块 base)
+[les] decode-cache: 27 层绑定 decode 张量（基础 cache 32 + prefetch 16 slot，pack 27/27）
+[les] sweep: 记录到 D:\les\runs\matrix4\les_cap32.trace（每 decode 步每层一行）
+[les] init pack=on pack_layers=27/27 bank=48 shared=on experts=160 io_threads=4 stride0=2039808 preadv=on park_window=on
+[les] lookahead-prefetch: on depth=16 reserved=[16,48)
+[les] decode-cache: 预读与缓存共用一个 LRU 窗口（窗口 48 slot，K=16）
+[les] decode-cache: 按层宽度 off（均匀）（前几个 MoE 层 0:48 1:48 2:48 3:48 4:48 5:48 ）
+[les] decode-cache: 窗口覆盖批宽 1..1（只服务单 token decode）
+[les] decode-cache: 预读保留，改为写进目标层窗口（depth=16）
+[les] decode-cache: on cache=32 + prefetch=16 slots/layer × 27 层 = 864 slots (0 MiB，与 48-slot 的 prefill 共享 bank 同处一块 base)
+[les] decode-cache: 27 层绑定 decode 张量（基础 cache 32 + prefetch 16 slot，pack 27/27）
+[les] sweep: 记录到 D:\les\runs\matrix4\les_cap32.trace（每 decode 步每层一行）
+[les] layer l=1 tok=2 used=16 unique=17 miss=17 hit=0 pack=1 nth=4 pread_wall=232.5ms pread_sum=922.9ms pread_max=231.9ms bytes=33.1MiB par=3.97
+[les] layer l=13 tok=2 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=263.0ms pread_sum=873.8ms pread_max=262.6ms bytes=27.0MiB par=3.32
+[les] layer l=27 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=373.9ms pread_sum=1248.5ms pread_max=373.3ms bytes=31.1MiB par=3.34
+[les] decode #0 tok=2 used=16 layers=27 unique/l=16 miss=436 hit=0 pack=27/27 nth=4 pread_wall=10112ms pread_sum=37085ms bytes=790MiB par=3.67 io=78MiB/s readall=790MiB calls=436 realio=78MiB/s span=1 pmgmt=9738.7ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=435 avg_run=1.0 max_run=2 zerocopy=100%
+[les] layer l=1 tok=3 used=16 unique=41 miss=41 hit=0 pack=1 nth=4 pread_wall=211.3ms pread_sum=836.9ms pread_max=210.6ms bytes=79.8MiB par=3.96
+[les] layer l=13 tok=3 used=16 unique=20 miss=20 hit=0 pack=1 nth=4 pread_wall=50.1ms pread_sum=197.0ms pread_max=49.8ms bytes=33.8MiB par=3.93
+[les] prefill #2 tok=3 used=16 layers=26 unique/l=24 miss=633 hit=0 pack=26/26 nth=4 pread_wall=4423ms pread_sum=17313ms bytes=1148MiB par=3.91 io=259MiB/s readall=1231MiB calls=676 realio=278MiB/s span=2 pmgmt=4797.5ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=672 avg_run=1.0 max_run=2 zerocopy=100%
+[les] prefill #3 tok=3 used=16 layers=26 unique/l=33 miss=848 hit=0 pack=26/26 nth=4 pread_wall=10960ms pread_sum=42606ms bytes=1537MiB par=3.89 io=140MiB/s readall=1531MiB calls=845 realio=140MiB/s span=1 pmgmt=10960.8ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=838 avg_run=1.0 max_run=2 zerocopy=100%
+[les] prefill #4 tok=3 used=16 layers=26 unique/l=32 miss=819 hit=0 pack=26/26 nth=4 pread_wall=6724ms pread_sum=25577ms bytes=1483MiB par=3.80 io=221MiB/s readall=1487MiB calls=821 realio=221MiB/s span=1 pmgmt=6724.6ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=817 avg_run=1.0 max_run=2 zerocopy=100%
+[les] prefill #5 tok=3 used=16 layers=26 unique/l=33 miss=859 hit=0 pack=26/26 nth=4 pread_wall=9186ms pread_sum=36011ms bytes=1554MiB par=3.92 io=169MiB/s readall=1550MiB calls=857 realio=169MiB/s span=1 pmgmt=9186.1ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=847 avg_run=1.0 max_run=2 zerocopy=100%
+[les] prefill #6 tok=3 used=16 layers=26 unique/l=29 miss=765 hit=0 pack=26/26 nth=4 pread_wall=4980ms pread_sum=19243ms bytes=1388MiB par=3.86 io=279MiB/s readall=1384MiB calls=763 realio=278MiB/s span=1 pmgmt=4981.1ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=760 avg_run=1.0 max_run=2 zerocopy=100%
+[les] prefill #7 tok=3 used=16 layers=26 unique/l=31 miss=804 hit=0 pack=26/26 nth=4 pread_wall=3962ms pread_sum=15518ms bytes=1457MiB par=3.92 io=368MiB/s readall=1461MiB calls=806 realio=369MiB/s span=1 pmgmt=3962.8ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=801 avg_run=1.0 max_run=2 zerocopy=100%
+[les] prefill #8 tok=3 used=16 layers=26 unique/l=31 miss=806 hit=0 pack=26/26 nth=4 pread_wall=1917ms pread_sum=7454ms bytes=1458MiB par=3.89 io=760MiB/s readall=1463MiB calls=809 realio=763MiB/s span=1 pmgmt=1917.6ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=808 avg_run=1.0 max_run=2 zerocopy=100%
+[les] prefill #9 tok=3 used=16 layers=26 unique/l=32 miss=820 hit=0 pack=26/26 nth=4 pread_wall=1220ms pread_sum=4773ms bytes=1480MiB par=3.91 io=1213MiB/s readall=1464MiB calls=812 realio=1200MiB/s span=1 pmgmt=1220.5ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=809 avg_run=1.0 max_run=3 zerocopy=100%
+[les] prefill #10 tok=3 used=16 layers=26 unique/l=34 miss=885 hit=0 pack=26/26 nth=4 pread_wall=1318ms pread_sum=5002ms bytes=1599MiB par=3.80 io=1213MiB/s readall=1601MiB calls=886 realio=1215MiB/s span=1 pmgmt=1318.4ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=881 avg_run=1.0 max_run=2 zerocopy=100%
+[les] layer l=27 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=295.8ms pread_sum=1138.8ms pread_max=295.4ms bytes=31.1MiB par=3.85
+[les] decode #0 tok=3 used=16 layers=27 unique/l=34 miss=913 hit=0 pack=27/27 nth=4 pread_wall=2363ms pread_sum=9218ms bytes=1648MiB par=3.90 io=698MiB/s readall=1578MiB calls=877 realio=668MiB/s span=1 pmgmt=2067.5ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=873 avg_run=1.0 max_run=2 zerocopy=100%
+
+Loading model... 
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b1-76819dd
+model      : MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+> Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute.
+
+<think>[les] layer l=1 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=10.8ms pread_sum=38.5ms pread_max=10.5ms bytes=31.1MiB par=3.58
+[les] layer l=13 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=9.5ms pread_sum=33.2ms pread_max=9.2ms bytes=27.0MiB par=3.49
+[les] layer l=27 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=126.7ms pread_sum=500.6ms pread_max=126.2ms bytes=31.1MiB par=3.95
+[les] decode #1 tok=1 used=16 layers=27 unique/l=16 miss=383 hit=49 pack=27/27 nth=4 pread_wall=1084ms pread_sum=4039ms bytes=695MiB par=3.73 io=641MiB/s readall=968MiB calls=534 realio=893MiB/s span=1 pmgmt=1253.6ms pfskip=13 pfwait=0/0.0ms pfread=150 pfpub=150 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=380 avg_run=1.0 max_run=2 zerocopy=100%
+
+[les] layer l=1 tok=1 used=16 unique=16 miss=9 hit=7 pack=1 nth=4 pread_wall=8.9ms pread_sum=30.4ms pread_max=8.6ms bytes=17.5MiB par=3.42
+[les] layer l=13 tok=1 used=16 unique=16 miss=2 hit=14 pack=1 nth=2 pread_wall=1.7ms pread_sum=2.3ms pread_max=1.4ms bytes=3.4MiB par=1.40
+[les] layer l=27 tok=1 used=16 unique=16 miss=11 hit=5 pack=1 nth=4 pread_wall=52.6ms pread_sum=203.2ms pread_max=52.3ms bytes=21.4MiB par=3.87
+[les] decode #2 tok=1 used=16 layers=27 unique/l=16 miss=139 hit=293 pack=27/27 nth=4 pread_wall=783ms pread_sum=2682ms bytes=257MiB par=3.42 io=328MiB/s readall=443MiB calls=242 realio=566MiB/s span=1 pmgmt=858.2ms pfskip=12 pfwait=0/0.0ms pfread=104 pfpub=104 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=242 usedpf=10 runs=138 avg_run=1.0 max_run=2 zerocopy=100%
+We[les] decode #3 tok=1 used=16 layers=27 unique/l=16 miss=113 hit=319 pack=27/27 nth=4 pread_wall=783ms pread_sum=2391ms bytes=207MiB par=3.05 io=265MiB/s readall=367MiB calls=200 realio=469MiB/s span=1 pmgmt=675.3ms pfskip=11 pfwait=0/0.0ms pfread=83 pfpub=83 pfhit=0 pfpredict=0 pevsave=1 pevforced=0 pfcached=520 usedpf=58 runs=113 avg_run=1.0 max_run=1 zerocopy=100%
+ need[les] decode #4 tok=1 used=16 layers=27 unique/l=16 miss=95 hit=337 pack=27/27 nth=4 pread_wall=422ms pread_sum=1270ms bytes=172MiB par=3.01 io=408MiB/s readall=330MiB calls=181 realio=781MiB/s span=1 pmgmt=528.6ms pfskip=7 pfwait=0/0.0ms pfread=90 pfpub=90 pfhit=0 pfpredict=0 pevsave=24 pevforced=0 pfcached=828 usedpf=143 runs=94 avg_run=1.0 max_run=2 zerocopy=100%
+ answer[les] decode #5 tok=1 used=16 layers=27 unique/l=16 miss=113 hit=319 pack=27/27 nth=4 pread_wall=510ms pread_sum=1167ms bytes=207MiB par=2.29 io=407MiB/s readall=347MiB calls=190 realio=680MiB/s span=1 pmgmt=495.0ms pfskip=11 pfwait=0/0.0ms pfread=77 pfpub=77 pfhit=0 pfpredict=0 pevsave=62 pevforced=0 pfcached=1119 usedpf=277 runs=113 avg_run=1.0 max_run=1 zerocopy=100%
+.[les] decode #6 tok=1 used=16 layers=27 unique/l=16 miss=49 hit=383 pack=27/27 nth=4 pread_wall=251ms pread_sum=451ms bytes=91MiB par=1.80 io=361MiB/s readall=188MiB calls=102 realio=750MiB/s span=1 pmgmt=321.5ms pfskip=6 pfwait=0/0.0ms pfread=53 pfpub=53 pfhit=0 pfpredict=0 pevsave=88 pevforced=0 pfcached=1473 usedpf=353 runs=47 avg_run=1.0 max_run=2 zerocopy=100%
+ Need[les] decode #7 tok=1 used=16 layers=27 unique/l=16 miss=50 hit=382 pack=27/27 nth=4 pread_wall=190ms pread_sum=352ms bytes=93MiB par=1.85 io=488MiB/s readall=185MiB calls=101 realio=970MiB/s span=1 pmgmt=140.2ms pfskip=5 pfwait=0/0.0ms pfread=50 pfpub=50 pfhit=0 pfpredict=0 pevsave=122 pevforced=0 pfcached=1838 usedpf=469 runs=50 avg_run=1.0 max_run=1 zerocopy=100%
+ explain[les] decode #8 tok=1 used=16 layers=27 unique/l=16 miss=76 hit=356 pack=27/27 nth=4 pread_wall=402ms pread_sum=913ms bytes=137MiB par=2.27 io=342MiB/s readall=295MiB calls=162 realio=733MiB/s span=1 pmgmt=346.0ms pfskip=6 pfwait=0/0.0ms pfread=84 pfpub=84 pfhit=0 pfpredict=0 pevsave=174 pevforced=0 pfcached=2154 usedpf=634 runs=76 avg_run=1.0 max_run=1 zerocopy=100%
+[les] total[decode]: miss=10300 bytes=18664.9 MiB pread=238582ms
+ in[les] decode #9 tok=1 used=16 layers=27 unique/l=16 miss=92 hit=340 pack=27/27 nth=4 pread_wall=363ms pread_sum=1092ms bytes=168MiB par=3.01 io=464MiB/s readall=342MiB calls=188 realio=941MiB/s span=1 pmgmt=472.5ms pfskip=8 pfwait=0/0.0ms pfread=99 pfpub=99 pfhit=0 pfpredict=0 pevsave=257 pevforced=0 pfcached=2451 usedpf=779 runs=92 avg_run=1.0 max_run=1 zerocopy=100%
+ three[les] decode #10 tok=1 used=16 layers=27 unique/l=16 miss=101 hit=331 pack=27/27 nth=4 pread_wall=576ms pread_sum=1321ms bytes=184MiB par=2.29 io=320MiB/s readall=358MiB calls=197 realio=622MiB/s span=1 pmgmt=493.3ms pfskip=9 pfwait=0/0.0ms pfread=92 pfpub=92 pfhit=0 pfpredict=0 pevsave=354 pevforced=0 pfcached=2729 usedpf=920 runs=101 avg_run=1.0 max_run=1 zerocopy=100%
+ sentences[les] decode #11 tok=1 used=16 layers=27 unique/l=16 miss=46 hit=386 pack=27/27 nth=4 pread_wall=196ms pread_sum=284ms bytes=85MiB par=1.45 io=432MiB/s readall=221MiB calls=121 realio=1128MiB/s span=1 pmgmt=279.8ms pfskip=4 pfwait=0/0.0ms pfread=79 pfpub=79 pfhit=0 pfpredict=0 pevsave=396 pevforced=0 pfcached=3067 usedpf=1062 runs=46 avg_run=1.0 max_run=1 zerocopy=100%
+ why[les] decode #12 tok=1 used=16 layers=27 unique/l=16 miss=104 hit=328 pack=27/27 nth=4 pread_wall=508ms pread_sum=1557ms bytes=191MiB par=3.07 io=377MiB/s readall=394MiB calls=215 realio=776MiB/s span=1 pmgmt=346.6ms pfskip=6 pfwait=0/0.0ms pfread=108 pfpub=108 pfhit=0 pfpredict=0 pevsave=500 pevforced=0 pfcached=3350 usedpf=1195 runs=102 avg_run=1.0 max_run=2 zerocopy=96%
+ on[les] decode #13 tok=1 used=16 layers=27 unique/l=16 miss=175 hit=257 pack=27/27 nth=4 pread_wall=422ms pread_sum=1352ms bytes=316MiB par=3.20 io=747MiB/s readall=548MiB calls=303 realio=1297MiB/s span=1 pmgmt=477.8ms pfskip=12 pfwait=0/0.0ms pfread=127 pfpub=127 pfhit=0 pfpredict=0 pevsave=673 pevforced=0 pfcached=3555 usedpf=1350 runs=174 avg_run=1.0 max_run=2 zerocopy=99%
+-de[les] decode #14 tok=1 used=16 layers=27 unique/l=16 miss=138 hit=294 pack=27/27 nth=4 pread_wall=713ms pread_sum=2360ms bytes=254MiB par=3.31 io=356MiB/s readall=469MiB calls=258 realio=658MiB/s span=1 pmgmt=610.4ms pfskip=10 pfwait=0/0.0ms pfread=123 pfpub=123 pfhit=0 pfpredict=0 pevsave=800 pevforced=0 pfcached=3802 usedpf=1499 runs=138 avg_run=1.0 max_run=1 zerocopy=100%
+vice[les] decode #15 tok=1 used=16 layers=27 unique/l=16 miss=60 hit=372 pack=27/27 nth=4 pread_wall=403ms pread_sum=907ms bytes=112MiB par=2.25 io=277MiB/s readall=262MiB calls=142 realio=650MiB/s span=1 pmgmt=514.3ms pfskip=6 pfwait=0/0.0ms pfread=79 pfpub=79 pfhit=0 pfpredict=0 pevsave=859 pevforced=0 pfcached=4120 usedpf=1637 runs=59 avg_run=1.0 max_run=2 zerocopy=97%
+ Mo[les] decode #16 tok=1 used=16 layers=27 unique/l=16 miss=82 hit=350 pack=27/27 nth=4 pread_wall=243ms pread_sum=627ms bytes=151MiB par=2.58 io=622MiB/s readall=328MiB calls=180 realio=1349MiB/s span=1 pmgmt=323.6ms pfskip=7 pfwait=0/0.0ms pfread=102 pfpub=102 pfhit=0 pfpredict=0 pevsave=939 pevforced=0 pfcached=4417 usedpf=1784 runs=82 avg_run=1.0 max_run=1 zerocopy=100%
+[les] total[decode]: miss=11904 bytes=21587.4 MiB pread=252668ms
+E[les] decode #17 tok=1 used=16 layers=27 unique/l=16 miss=58 hit=374 pack=27/27 nth=4 pread_wall=233ms pread_sum=400ms bytes=108MiB par=1.72 io=463MiB/s readall=257MiB calls=140 realio=1102MiB/s span=1 pmgmt=217.0ms pfskip=6 pfwait=0/0.0ms pfread=82 pfpub=82 pfhit=0 pfpredict=0 pevsave=995 pevforced=0 pfcached=4739 usedpf=1917 runs=58 avg_run=1.0 max_run=1 zerocopy=100%
+ decoding[les] decode #18 tok=1 used=16 layers=27 unique/l=16 miss=75 hit=357 pack=27/27 nth=4 pread_wall=351ms pread_sum=631ms bytes=138MiB par=1.80 io=392MiB/s readall=269MiB calls=146 realio=766MiB/s span=1 pmgmt=367.7ms pfskip=9 pfwait=0/0.0ms pfread=69 pfpub=69 pfhit=0 pfpredict=0 pevsave=1070 pevforced=0 pfcached=5057 usedpf=2049 runs=74 avg_run=1.0 max_run=2 zerocopy=97%
+ limited[les] decode #19 tok=1 used=16 layers=27 unique/l=16 miss=122 hit=310 pack=27/27 nth=4 pread_wall=223ms pread_sum=614ms bytes=220MiB par=2.75 io=988MiB/s readall=446MiB calls=246 realio=2000MiB/s span=1 pmgmt=217.2ms pfskip=9 pfwait=0/0.0ms pfread=123 pfpub=123 pfhit=0 pfpredict=0 pevsave=1190 pevforced=0 pfcached=5305 usedpf=2203 runs=122 avg_run=1.0 max_run=1 zerocopy=100%
+ by[les] decode #20 tok=1 used=16 layers=27 unique/l=16 miss=67 hit=365 pack=27/27 nth=4 pread_wall=181ms pread_sum=410ms bytes=124MiB par=2.26 io=687MiB/s readall=284MiB calls=155 realio=1572MiB/s span=1 pmgmt=178.8ms pfskip=6 pfwait=0/0.0ms pfread=91 pfpub=91 pfhit=0 pfpredict=0 pevsave=1254 pevforced=0 pfcached=5619 usedpf=2352 runs=66 avg_run=1.0 max_run=2 zerocopy=97%
+ storage[les] decode #21 tok=1 used=16 layers=27 unique/l=16 miss=41 hit=391 pack=27/27 nth=4 pread_wall=176ms pread_sum=587ms bytes=76MiB par=3.34 io=435MiB/s readall=200MiB calls=109 realio=1139MiB/s span=1 pmgmt=187.5ms pfskip=3 pfwait=0/0.0ms pfread=68 pfpub=68 pfhit=0 pfpredict=0 pevsave=1295 pevforced=0 pfcached=5968 usedpf=2497 runs=41 avg_run=1.0 max_run=1 zerocopy=100%
+ bandwidth[les] decode #22 tok=1 used=16 layers=27 unique/l=16 miss=36 hit=396 pack=27/27 nth=4 pread_wall=188ms pread_sum=284ms bytes=66MiB par=1.51 io=351MiB/s readall=173MiB calls=95 realio=917MiB/s span=1 pmgmt=177.8ms pfskip=4 pfwait=0/0.0ms pfread=58 pfpub=58 pfhit=0 pfpredict=0 pevsave=1331 pevforced=0 pfcached=6328 usedpf=2639 runs=36 avg_run=1.0 max_run=1 zerocopy=100%
+ rather[les] decode #23 tok=1 used=16 layers=27 unique/l=16 miss=92 hit=340 pack=27/27 nth=4 pread_wall=353ms pread_sum=904ms bytes=166MiB par=2.56 io=471MiB/s readall=323MiB calls=179 realio=913MiB/s span=1 pmgmt=383.8ms pfskip=9 pfwait=0/0.0ms pfread=88 pfpub=88 pfhit=0 pfpredict=0 pevsave=1422 pevforced=0 pfcached=6625 usedpf=2784 runs=92 avg_run=1.0 max_run=1 zerocopy=100%
+ than[les] decode #24 tok=1 used=16 layers=27 unique/l=16 miss=31 hit=401 pack=27/27 nth=4 pread_wall=109ms pread_sum=161ms bytes=58MiB par=1.47 io=528MiB/s readall=146MiB calls=80 realio=1337MiB/s span=1 pmgmt=109.7ms pfskip=4 pfwait=0/0.0ms pfread=49 pfpub=49 pfhit=0 pfpredict=0 pevsave=1451 pevforced=0 pfcached=6994 usedpf=2926 runs=31 avg_run=1.0 max_run=1 zerocopy=100%
+[les] total[decode]: miss=13054 bytes=23685.6 MiB pread=260383ms
+ compute[les] decode #25 tok=1 used=16 layers=27 unique/l=16 miss=65 hit=367 pack=27/27 nth=4 pread_wall=394ms pread_sum=1144ms bytes=121MiB par=2.90 io=306MiB/s readall=233MiB calls=127 realio=590MiB/s span=1 pmgmt=376.1ms pfskip=5 pfwait=0/0.0ms pfread=58 pfpub=58 pfhit=0 pfpredict=0 pevsave=1516 pevforced=0 pfcached=7341 usedpf=3083 runs=64 avg_run=1.0 max_run=2 zerocopy=97%
+.[les] decode #26 tok=1 used=16 layers=27 unique/l=16 miss=215 hit=217 pack=27/27 nth=4 pread_wall=358ms pread_sum=1240ms bytes=388MiB par=3.47 io=1086MiB/s readall=630MiB calls=348 realio=1762MiB/s span=1 pmgmt=371.8ms pfskip=13 pfwait=0/0.0ms pfread=137 pfpub=137 pfhit=0 pfpredict=0 pevsave=1730 pevforced=0 pfcached=7500 usedpf=3220 runs=215 avg_run=1.0 max_run=1 zerocopy=100%
+ Need[les] decode #27 tok=1 used=16 layers=27 unique/l=16 miss=107 hit=325 pack=27/27 nth=4 pread_wall=304ms pread_sum=1015ms bytes=194MiB par=3.33 io=639MiB/s readall=397MiB calls=220 realio=1304MiB/s span=1 pmgmt=311.2ms pfskip=9 pfwait=0/0.0ms pfread=112 pfpub=112 pfhit=0 pfpredict=0 pevsave=1834 pevforced=0 pfcached=7751 usedpf=3353 runs=106 avg_run=1.0 max_run=2 zerocopy=98%
+ likely[les] decode #28 tok=1 used=16 layers=27 unique/l=16 miss=60 hit=372 pack=27/27 nth=4 pread_wall=144ms pread_sum=319ms bytes=110MiB par=2.22 io=764MiB/s readall=258MiB calls=141 realio=1791MiB/s span=1 pmgmt=142.9ms pfskip=5 pfwait=0/0.0ms pfread=82 pfpub=82 pfhit=0 pfpredict=0 pevsave=1890 pevforced=0 pfcached=8077 usedpf=3482 runs=60 avg_run=1.0 max_run=1 zerocopy=100%
+:[les] decode #29 tok=1 used=16 layers=27 unique/l=16 miss=86 hit=346 pack=27/27 nth=4 pread_wall=484ms pread_sum=1091ms bytes=156MiB par=2.25 io=323MiB/s readall=269MiB calls=148 realio=554MiB/s span=1 pmgmt=455.5ms pfskip=10 pfwait=0/0.0ms pfread=61 pfpub=61 pfhit=0 pfpredict=0 pevsave=1974 pevforced=0 pfcached=8398 usedpf=3629 runs=85 avg_run=1.0 max_run=2 zerocopy=100%
+ Mo[les] decode #30 tok=1 used=16 layers=27 unique/l=16 miss=185 hit=247 pack=27/27 nth=4 pread_wall=494ms pread_sum=904ms bytes=340MiB par=1.83 io=687MiB/s readall=528MiB calls=291 realio=1068MiB/s span=1 pmgmt=510.4ms pfskip=13 pfwait=0/0.0ms pfread=107 pfpub=107 pfhit=0 pfpredict=0 pevsave=2151 pevforced=0 pfcached=8605 usedpf=3793 runs=184 avg_run=1.0 max_run=2 zerocopy=99%
+E[les] decode #31 tok=1 used=16 layers=27 unique/l=16 miss=98 hit=334 pack=27/27 nth=4 pread_wall=209ms pread_sum=603ms bytes=179MiB par=2.89 io=856MiB/s readall=368MiB calls=203 realio=1765MiB/s span=1 pmgmt=163.9ms pfskip=6 pfwait=0/0.0ms pfread=101 pfpub=101 pfhit=0 pfpredict=0 pevsave=2244 pevforced=0 pfcached=8873 usedpf=3938 runs=98 avg_run=1.0 max_run=1 zerocopy=100%
+ decoding[les] park expert memory: 0 metal buffer(s)
+
+
+[ Prompt: 0.6 t/s | Generation: 2.0 t/s ]
+
+> 
+
+> 
+
+> 
+
+> 
+
+> 
+
+Exiting...
+[0m

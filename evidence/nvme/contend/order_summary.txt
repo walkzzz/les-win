@@ -1,0 +1,8 @@
+=== half hold12 cap32 pf16 (reversed order) ===
+
+[7mrep0[0m  gen=2.80   t/s  MiB/tok=601.6    pread/tok=2548.8   ms  steps=23  wall=20s
+[7mrep1[0m  gen=2.90   t/s  MiB/tok=598.9    pread/tok=1722.7   ms  steps=23  wall=15s
+=== half hold12 cap32 pf0 (reversed order) ===
+[7mrep0[0m  gen=0.80   t/s  MiB/tok=643.7    pread/tok=6334.4   ms  steps=23  wall=51s
+[7mrep1[0m  gen=0.80   t/s  MiB/tok=643.7    pread/tok=6147.1   ms  steps=23  wall=48s
+

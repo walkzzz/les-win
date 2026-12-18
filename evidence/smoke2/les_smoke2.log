@@ -1,0 +1,50 @@
+﻿llama-cli.exe : [les] init pack=on pack_layers=27/27 bank=48 shared=on experts=160 io_threads=4 stride0=2039808 preadv=
+on park_window=on
+所在位置 行:6 字符: 1
++ & D:\les\build\bin\llama-cli.exe -m D:\les\models\MiniCPM5-15B-A2.5B- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([les] init pack... park_window=on:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[les] lookahead-prefetch: on depth=16 reserved=[16,48)
+[les] decode-cache: 预读与缓存共用一个 LRU 窗口（窗口 48 slot，K=16）
+[les] decode-cache: 按层宽度 off（均匀）（前几个 MoE 层 0:48 1:48 2:48 3:48 4:48 5:48 ）
+[les] decode-cache: 窗口覆盖批宽 1..1（只服务单 token decode）
+[les] decode-cache: 预读保留，改为写进目标层窗口（depth=16）
+[les] decode-cache: on cache=32 + prefetch=16 slots/layer × 27 层 = 864 slots (0 MiB，与 48-slot 的 prefill 共享 bank 同处一块 ba
+se)
+[les] decode-cache: 27 层绑定 decode 张量（基础 cache 32 + prefetch 16 slot，pack 27/27）
+[les] init pack=on pack_layers=27/27 bank=48 shared=on experts=160 io_threads=4 stride0=2039808 preadv=on park_window=o
+n
+[les] lookahead-prefetch: on depth=16 reserved=[16,48)
+[les] decode-cache: 预读与缓存共用一个 LRU 窗口（窗口 48 slot，K=16）
+[les] decode-cache: 按层宽度 off（均匀）（前几个 MoE 层 0:48 1:48 2:48 3:48 4:48 5:48 ）
+[les] decode-cache: 窗口覆盖批宽 1..1（只服务单 token decode）
+[les] decode-cache: 预读保留，改为写进目标层窗口（depth=16）
+[les] decode-cache: on cache=32 + prefetch=16 slots/layer × 27 层 = 864 slots (0 MiB，与 48-slot 的 prefill 共享 bank 同处一块 ba
+se)
+[les] decode-cache: 27 层绑定 decode 张量（基础 cache 32 + prefetch 16 slot，pack 27/27）
+[les] layer l=1 tok=2 used=16 unique=17 miss=17 hit=0 pack=1 nth=4 pread_wall=717.5ms pread_sum=2655.2ms pread_max=716.
+9ms bytes=33.1MiB par=3.70
+[les] layer l=13 tok=2 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=7.9ms pread_sum=27.3ms pread_max=7.5ms b
+ytes=27.0MiB par=3.46
+[les] layer l=27 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=7.9ms pread_sum=27.0ms pread_max=7.6ms b
+ytes=31.1MiB par=3.41
+[les] decode #0 tok=2 used=16 layers=27 unique/l=16 miss=436 hit=0 pack=27/27 nth=4 pread_wall=5707ms pread_sum=20899ms
+ bytes=790MiB par=3.66 io=138MiB/s readall=790MiB calls=436 realio=138MiB/s span=1 pmgmt=5699.5ms pfskip=0 pfwait=0/0.0
+ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=435 avg_run=1.0 max_run=2 zeroco
+py=100%
+0.13.979.400 E common_chat_templates_init: error: Unknown statement: endif
+0.13.979.407 E common_chat_templates_init: failed to initialize chat template
+0.13.979.408 E common_chat_templates_init: please consider disabling jinja via --no-jinja, or using another chat templa
+te
+0.13.979.726 E srv          init: init: chat template parsing error: std::exception
+0.13.979.727 E srv          init: init: please consider disabling jinja via --no-jinja, or use a custom chat template v
+ia --chat-template
+0.13.979.727 E srv          init: init: for example: --no-jinja --chat-template chatml
+[les] total[final]: miss=436 bytes=790.4 MiB pread=20899ms
+[les] merge-scan: experts=436 runs=435 avg_run=1.00 max_run=2 zerocopy=100.0% scatter_experts=0 syscalls=99.8% of curre
+nt (avg read = 1.00 experts)
+
+Loading model... 
+Failed to load the model

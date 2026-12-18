@@ -1,0 +1,15 @@
+holding 12 GiB ...
+c48-nopf   rep0  gen= 3.80 t/s  pread=   1645 ms/tok  steps=7
+c48-pf16   rep0  gen= 1.70 t/s  pread=   3388 ms/tok  steps=7
+c48-pf16   rep1  gen= 1.50 t/s  pread=   6361 ms/tok  steps=7
+c48-nopf   rep1  gen= 4.00 t/s  pread=   3926 ms/tok  steps=7
+c48-nopf   rep2  gen= 4.80 t/s  pread=   1205 ms/tok  steps=7
+c48-pf16   rep2  gen= 3.50 t/s  pread=   1934 ms/tok  steps=7
+c48-pf16   rep3  gen= 4.90 t/s  pread=   1267 ms/tok  steps=7
+c48-nopf   rep3  gen= 3.90 t/s  pread=   1404 ms/tok  steps=7
+
+cell         median    pread     reps
+c48-nopf       3.95     1525 3.80/4.00/4.80/3.90
+c48-pf16       2.60     2661 1.70/1.50/3.50/4.90
+
+prefetch gain with tight memory = -34.2%  (contradicts than the rule's prediction of 'on')

@@ -1,0 +1,8 @@
+max      pf0   wall= 72.4s  gen=0.7    avg_realio=   274 MiB/s
+max      pf16  wall= 32.1s  gen=1.5    avg_realio=   616 MiB/s
+half     pf0   wall= 35.8s  gen=1.6    avg_realio= 1,022 MiB/s
+half     pf16  wall= 11.5s  gen=3.4    avg_realio= 3,024 MiB/s
+quarter  pf0   wall=  8.1s  gen=5.2    avg_realio= 3,602 MiB/s
+quarter  pf16  wall=  7.2s  gen=5.8    avg_realio= 6,213 MiB/s
+none     pf0   wall=  7.9s  gen=5.4    avg_realio= 3,734 MiB/s
+none     pf16  wall=  6.8s  gen=6.3    avg_realio= 7,577 MiB/s

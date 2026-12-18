@@ -1,0 +1,19 @@
+{
+  "model": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf",
+  "resident_model": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+  "n_predict": 24,
+  "direct_io": false,
+  "runs": [
+    {
+      "run": "resident",
+      "cmd": "D:\\les\\build\\bin\\llama-cli.exe -m D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M.gguf -p The sky is -n 24 -c 1024 --temp 0 --seed 42 --no-warmup --no-jinja --chat-template chatml -t 6",
+      "env": {},
+      "exit": 0,
+      "wall_s": 71.8,
+      "prompt_tps": 15.7,
+      "gen_tps": 6.3,
+      "tok_s": 6.3,
+      "ok": true
+    }
+  ]
+}

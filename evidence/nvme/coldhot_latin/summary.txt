@@ -1,0 +1,8 @@
+cold_c32_pf0_p1  gen=1.9  host_cpu=39%
+cold_c48_pf0_p1  gen=3.4  host_cpu=41%
+cold_c48_pf16_p1  gen=2.9  host_cpu=41%
+cold_c32_pf16_p1  gen=2.7  host_cpu=32%
+cold_c32_pf16_p2  gen=4.0  host_cpu=29%
+cold_c48_pf16_p2  gen=4.2  host_cpu=40%
+cold_c48_pf0_p2  gen=3.7  host_cpu=37%
+cold_c32_pf0_p2  gen=3.1  host_cpu=0%

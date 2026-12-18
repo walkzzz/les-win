@@ -1,0 +1,13 @@
+lang   config         base chars les chars  common     verdict
+--------------------------------------------------------------------------
+en     c48-nopf       1068       1068       1068       IDENTICAL
+en     c48-pf16       1068       1068       1068       IDENTICAL
+en     c32-pf16       1068       1068       1068       IDENTICAL
+zh     c48-nopf       606        606        606        IDENTICAL
+zh     c48-pf16       606        606        606        IDENTICAL
+zh     c32-pf16       606        606        606        IDENTICAL
+code   c48-nopf       1120       1120       1120       IDENTICAL
+code   c48-pf16       1120       1120       1120       IDENTICAL
+code   c32-pf16       1120       1120       1120       IDENTICAL
+
+summary : 9/9 identical

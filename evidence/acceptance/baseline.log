@@ -1,0 +1,46 @@
+
+Loading model... 
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b2-737e32e
+model      : MiniCPM5-15B-A2.5B-Q4_K_M.gguf
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+> The sky is
+
+<think>
+We need answer. User says "The sky is" likely incomplete. Need maybe continue? We need infer maybe they want completion? Could be a prompt. We need respond appropriately. Maybe ask clarification? We can say "The sky is..." maybe complete poetic. Need decide. Since no explicit question. We can respond with a completion or ask what they mean. We need be helpful. Maybe "The sky is..." is a sentence starter. Could be asking to complete. We can provide a few possible completions. But maybe they expect "The sky is blue" etc. We can answer creatively. Need maybe mention if they want a poem, story, etc. Let's craft concise: "The sky is..." Could be "The sky is a canvas..." etc. Maybe ask: "Do you want me to complete it, or are you asking a question?" But final should be useful. We can say: "The sky is..." then offer options. Maybe "The sky is what it is—blue by day, black by night, full of clouds, stars, and whatever you're feeling." Hmm.
+
+Need maybe consider if user is testing? They might want continuation. We can answer with a poetic completion. Let's produce a short, evocative completion and invite further. Maybe: "The sky is a vast, quiet room where clouds drift in and out of conversation, and at night it becomes a theater for stars." That's nice. But maybe too much. We can also mention "If you meant a question, tell me more." Let's final: "The sky is..." then a few possible completions. Maybe ask if they want a specific tone. Let's craft final with options: poetic, scientific, simple. But maybe overkill.  We can give a few.
+
+Maybe final: "The sky is..." 
+- Simple: "The sky is blue during the day and black at night."
+- Poetic: "The sky is a vast, quiet room where clouds drift in and out of conversation, and at night it becomes a theater for stars."
+- Scientific: "The sky is Earth's atmosphere, scattering sunlight and making us see blue by day and dark by night."
+- If you're asking a question: "The sky is..."? Hmm.
+
+Maybe final answer: "The sky is..." and then "What would you like it to be?" That might be best. But user likely wants completion. Let's answer with a completion and ask if they want more. 
+
+Could
+
+[ Prompt: 18.3 t/s | Generation: 8.4 t/s ]
+
+> 
+
+Exiting...

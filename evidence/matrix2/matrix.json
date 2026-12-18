@@ -1,0 +1,42 @@
+{
+  "model": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf",
+  "n_predict": 24,
+  "runs": [
+    {
+      "run": "les_cap32",
+      "cmd": "D:\\les\\build\\bin\\llama-cli.exe -m D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf -p Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute. -n 24 -c 2048 --temp 0 --seed 42 --no-warmup --no-jinja -t 6 --moe-slot-bank 48",
+      "env": {
+        "LLAMA_MOE_DECODE_WINDOW": "32",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH": "1",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH": "16",
+        "LLAMA_MOE_LOG_EVERY_STEP": "1"
+      },
+      "exit": 1,
+      "wall_s": 1.9,
+      "les_steps": 1,
+      "les_miss_total": 436,
+      "les_mib_total": 790.0,
+      "les_par_avg": 3.44,
+      "notes": [
+        "[les] lookahead-prefetch: on depth=16 reserved=[16,48)",
+        "[les] decode-cache: \u9884\u8bfb\u4e0e\u7f13\u5b58\u5171\u7528\u4e00\u4e2a LRU \u7a97\u53e3\uff08\u7a97\u53e3 48 slot\uff0cK=16\uff09",
+        "[les] decode-cache: \u6309\u5c42\u5bbd\u5ea6 off\uff08\u5747\u5300\uff09\uff08\u524d\u51e0\u4e2a MoE \u5c42 0:48 1:48 2:48 3:48 4:48 5:48 \uff09",
+        "[les] decode-cache: \u7a97\u53e3\u8986\u76d6\u6279\u5bbd 1..1\uff08\u53ea\u670d\u52a1\u5355 token decode\uff09",
+        "[les] decode-cache: \u9884\u8bfb\u4fdd\u7559\uff0c\u6539\u4e3a\u5199\u8fdb\u76ee\u6807\u5c42\u7a97\u53e3\uff08depth=16\uff09",
+        "[les] decode-cache: on cache=32 + prefetch=16 slots/layer \u00d7 27 \u5c42 = 864 slots (0 MiB\uff0c\u4e0e 48-slot \u7684 prefill \u5171\u4eab bank \u540c\u5904\u4e00\u5757 base)",
+        "[les] decode-cache: 27 \u5c42\u7ed1\u5b9a decode \u5f20\u91cf\uff08\u57fa\u7840 cache 32 + prefetch 16 slot\uff0cpack 27/27\uff09",
+        "[les] sweep: \u8bb0\u5f55\u5230 D:\\les\\runs\\matrix2\\les_cap32.trace\uff08\u6bcf decode \u6b65\u6bcf\u5c42\u4e00\u884c\uff09"
+      ],
+      "trace": "D:\\les\\runs\\matrix2\\les_cap32.trace",
+      "trace_mib": 0.0,
+      "error_tail": [
+        "0.01.728.482 E srv          init: init: please consider disabling jinja via --no-jinja, or use a custom chat template via --chat-template",
+        "0.01.728.482 E srv          init: init: for example: --no-jinja --chat-template chatml",
+        "[les] total[final]: miss=436 bytes=790.4 MiB pread=1011ms",
+        "[les] merge-scan: experts=436 runs=435 avg_run=1.00 max_run=2 zerocopy=100.0% scatter_experts=0 syscalls=99.8% of current (avg read = 1.00 experts)",
+        "Loading model... ",
+        "Failed to load the model"
+      ]
+    }
+  ]
+}

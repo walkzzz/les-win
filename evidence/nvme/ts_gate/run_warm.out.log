@@ -1,0 +1,17 @@
+preflight ok: version: 313 (a79aad3)
+warmup   c32-nopf   tps= 5.50  sha=b64d117c192e6a46
+warmup   c48-nopf   tps= 5.70  sha=b64d117c192e6a46
+warmup   c32-pf16   tps= 6.40  sha=b64d117c192e6a46
+warmup   c48-pf16   tps= 6.30  sha=b64d117c192e6a46
+c32-nopf   rep1  tps= 5.40  MiB/tok= 643.7  sha=b64d117c192e6a46
+c48-nopf   rep1  tps= 5.70  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-pf16   rep1  tps= 6.60  MiB/tok= 590.9  sha=b64d117c192e6a46
+c48-pf16   rep1  tps= 6.60  MiB/tok= 517.3  sha=b64d117c192e6a46
+c48-pf16   rep2  tps= 6.50  MiB/tok= 517.6  sha=b64d117c192e6a46
+c32-pf16   rep2  tps= 6.40  MiB/tok= 593.6  sha=b64d117c192e6a46
+c48-nopf   rep2  tps= 5.90  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-nopf   rep2  tps= 5.40  MiB/tok= 643.7  sha=b64d117c192e6a46
+
+S = {"instrument_ok": true, "identical_text": true, "text_sha": ["b64d117c192e6a46"], "cells_repeatable": true, "cells_out_of_tolerance": [], "warmup_passes": 4, "rep_medians": {"1": 6.15, "2": 6.15}, "ppl_gap": null, "ppl_equal": null, "ppl_spread": 0.0, "ppl_cfg_aligned": true, "ppl_reps": null, "ppl": {"resident": null, "les_c48": null, "les_all_cells": null, "gaps": null, "worst_cell": null}, "ppl_cfg": null, "tps_by_cell": {"c32-nopf": 5.4, "c48-nopf": 5.8, "c32-pf16": 6.5, "c48-pf16": 6.55}, "worst_spread": 0.034}
+verdict: PARTIAL  -> D:\les\runs\ts_gate\ts_gate_20261218_180540.json
+F: 只跑了生成腿（--no-ppl）：R1/R2 通过，但量化等价没有验，这个 PASS 不能当'正确性已闭环'引用。

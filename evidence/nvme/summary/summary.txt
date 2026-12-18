@@ -1,0 +1,4 @@
+c32pf0  wall=15.4s  load=  reported_gen=4.4  pread_total=38743ms
+c32pf16  wall=16.2s  load=  reported_gen=4.4  pread_total=41028ms
+c48pf0  wall=16.6s  load=  reported_gen=3.9  pread_total=38160ms
+c48pf16  wall=11.9s  load=  reported_gen=5.4  pread_total=28970ms

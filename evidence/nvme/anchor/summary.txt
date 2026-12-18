@@ -1,0 +1,14 @@
+SEQ       739 MiB/s  (2.0 GiB in 2.8s)
+RND       678 MiB/s  IOPS=339  avg_lat=2.95ms  (120 x 2 MiB)
+CAP24 r1  wall=  21.3s  gen=2.7    pmgmt/tok=  401ms  steps=37
+CAP32 r1  wall=   9.5s  gen=4.7    pmgmt/tok=  185ms  steps=25
+CAP48 r1  wall=  10.4s  gen=4.2    pmgmt/tok=  190ms  steps=25
+CAP64 r1  wall=   6.5s  gen=6.3    pmgmt/tok=  106ms  steps=25
+CAP24 r2  wall=   7.4s  gen=5.8    pmgmt/tok=   77ms  steps=37
+CAP32 r2  wall=   7.6s  gen=5.6    pmgmt/tok=  137ms  steps=25
+CAP48 r2  wall=   6.9s  gen=6.1    pmgmt/tok=  116ms  steps=25
+CAP64 r2  wall=   6.9s  gen=5.8    pmgmt/tok=  115ms  steps=25
+CAP24 r3  wall=   8.1s  gen=5.3    pmgmt/tok=   89ms  steps=37
+CAP32 r3  wall=   8.4s  gen=5.0    pmgmt/tok=  156ms  steps=25
+CAP48 r3  wall=   8.2s  gen=5.0    pmgmt/tok=  138ms  steps=25
+CAP64 r3  wall=   7.6s  gen=5.5    pmgmt/tok=  126ms  steps=25

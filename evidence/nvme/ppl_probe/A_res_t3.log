@@ -1,0 +1,24 @@
+﻿llama-perplexity.exe : 0.00.011.764 I common_init_result: fitting params to device memory ...
+所在位置 D:\les\src\w1-scripts\run_ppl_probe.ps1:26 字符: 5
++     & $EXE -m $model -f $TXT -c 512 -b 32 --chunks 1 -t $threads --no ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (0.00.011.764 I ...vice memory ...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+0.00.011.780 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose
+ logs if the bug only occurs with -fit on)
+0.00.388.483 I common_params_fit_impl: projected to use 8719 MiB of host memory vs. 32597 MiB of total host memory
+0.01.639.712 W llama_context: n_ctx_seq (512) < n_ctx_train (524288) -- the full capacity of the model will not be util
+ized
+0.01.651.772 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disabl
+e)
+0.03.701.965 I 
+0.03.701.998 I system_info: n_threads = 3 (n_threads_batch = 3) / 16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI 
+= 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.03.702.003 I perplexity: tokenizing the input ..
+0.03.703.810 I perplexity: tokenization took 1.801 ms
+0.03.703.824 I perplexity: calculating perplexity over 1 chunks, n_ctx=512, batch_size=32, n_seq=1
+0.28 minutes
+[1]1.8184,
+0.21.145.814 I perplexity: 17.44 seconds per pass - ETA 0.21.319.335 I Final estimate: PPL = 1.8184 +/- 0.16770
+

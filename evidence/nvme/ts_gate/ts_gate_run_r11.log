@@ -1,0 +1,9 @@
+preflight ok: version: 313 (a79aad3)
+c32-nopf   rep1  tps= 4.30  MiB/tok= 643.7  sha=b64d117c192e6a46
+c48-nopf   rep1  tps= 4.90  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-pf16   rep1  tps= 5.40  MiB/tok= 595.6  sha=b64d117c192e6a46
+c48-pf16   rep1  tps= 5.50  MiB/tok= 521.3  sha=b64d117c192e6a46
+c48-pf16   rep2  tps= 5.60  MiB/tok= 521.3  sha=b64d117c192e6a46
+c32-pf16   rep2  tps= 5.60  MiB/tok= 598.4  sha=b64d117c192e6a46
+c48-nopf   rep2  tps= 5.00  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-nopf   rep2  tps= 4.50  MiB/tok= 643.7  sha=b64d117c192e6a46

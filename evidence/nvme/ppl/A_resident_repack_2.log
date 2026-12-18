@@ -1,0 +1,14 @@
+0.17 minutes
+[1]1.8255,
+
+0.00.004.628 I common_init_result: fitting params to device memory ...
+0.00.004.633 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.00.257.981 I common_params_fit_impl: projected to use 2403 MiB of host memory vs. 32544 MiB of total host memory
+0.06.345.648 W llama_context: n_ctx_seq (512) < n_ctx_train (524288) -- the full capacity of the model will not be utilized
+0.06.355.925 I common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.07.364.597 I 
+0.07.364.629 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | AVX512 = 1 | AVX512_VBMI = 1 | AVX512_VNNI = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.07.364.635 I perplexity: tokenizing the input ..
+0.07.367.753 I perplexity: tokenization took 3.106 ms
+0.07.367.778 I perplexity: calculating perplexity over 1 chunks, n_ctx=512, batch_size=512, n_seq=1
+0.17.470.911 I perplexity: 10.10 seconds per pass - ETA 0.17.502.001 I Final estimate: PPL = 1.8255 +/- 0.16646

@@ -1,0 +1,5 @@
+SEQ warm(cache)       4,719 MiB/s
+SEQ cold immediate    1,025 MiB/s
+SEQ cold settled      1,466 MiB/s
+RND cold 2MiB           414 MiB/s  IOPS=207  lat=4.83ms
+RND cold 512KiB           0 MiB/s  IOPS=3,371  lat=0.30ms

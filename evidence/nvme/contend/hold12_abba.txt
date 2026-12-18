@@ -1,0 +1,10 @@
+=== hold12 cap32 pf16 ===
+
+[7mrep0[0m  gen=6.00   t/s  MiB/tok=594.0    pread/tok=583.7    ms  steps=23  wall=7s
+=== hold12 cap32 pf0 ===
+[7mrep0[0m  gen=5.30   t/s  MiB/tok=643.7    pread/tok=554.5    ms  steps=23  wall=8s
+=== hold12 cap32 pf16 ===
+[7mrep0[0m  gen=6.60   t/s  MiB/tok=592.0    pread/tok=525.3    ms  steps=23  wall=7s
+=== hold12 cap32 pf0 ===
+[7mrep0[0m  gen=5.60   t/s  MiB/tok=643.7    pread/tok=523.9    ms  steps=23  wall=8s
+

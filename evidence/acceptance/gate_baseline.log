@@ -1,0 +1,34 @@
+
+Loading model... 
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b2-737e32e
+model      : MiniCPM5-15B-A2.5B-Q4_K_M.gguf
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+> The sky is
+
+<think>
+We need answer. User says "The sky is" likely incomplete. Need maybe continue? We need infer maybe they want completion? Could be a prompt. We need respond appropriately. Maybe ask clarification? We can say "The sky is..." maybe complete poetic. Need decide. Since no explicit question. We can respond with a completion or ask what they mean. We need be helpful. Maybe "The sky is..." is a sentence starter. Could be asking to complete. We can provide a few possible completions. But maybe they expect "The sky is blue" etc. We can answer creatively. Need maybe mention if they want
+
+[ Prompt: 0.3 t/s | Generation: 2.7 t/s ]
+
+> 
+
+Exiting...

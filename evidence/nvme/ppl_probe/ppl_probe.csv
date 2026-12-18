@@ -1,0 +1,7 @@
+﻿phase,tag,threads,cold,ppl,wall_s,stamp
+threads,A_res_t6,6,0,1.8184,51,182201
+threads,A_res_t3,3,0,1.8184,22.5,182224
+threads,A_res_t1,1,0,1.8184,102.4,182406
+cache,B_les_cold,6,1,1.8184,125.9,182631
+cache,B_res_cold,6,1,1.8184,21.6,182742
+cache,B_les_warm_again,6,0,1.8184,105,182927

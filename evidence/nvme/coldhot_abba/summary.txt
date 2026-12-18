@@ -1,0 +1,6 @@
+cold_c32_pf0_r1  gen=3.8
+cold_c32_pf16_r1  gen=3.2
+cold_c32_pf0_r2  gen=2.9
+cold_c32_pf16_r2  gen=2.8
+cold_c32_pf0_r3  gen=3.1
+cold_c32_pf16_r3  gen=4.0

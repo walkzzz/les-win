@@ -1,0 +1,43 @@
+{
+  "model": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf",
+  "resident_model": "",
+  "n_predict": 12,
+  "direct_io": false,
+  "runs": [
+    {
+      "run": "les_cap48",
+      "cmd": "D:\\les\\build\\bin\\llama-cli.exe -m D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf -p The sky is -n 12 -c 512 --temp 0 --seed 42 --no-warmup --no-jinja --chat-template chatml -t 6 --moe-slot-bank 64",
+      "env": {
+        "LLAMA_MOE_DECODE_WINDOW": "48",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH": "1",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH": "16",
+        "LLAMA_MOE_LOG_EVERY_STEP": "1"
+      },
+      "exit": 0,
+      "wall_s": 96.4,
+      "prompt_tps": 0.3,
+      "gen_tps": 0.4,
+      "tok_s": 0.4,
+      "decode_steps": 11,
+      "decode_miss": 1473,
+      "decode_hit_rate": 0.6900252525252525,
+      "decode_mib": 2683.0,
+      "decode_mib_per_token": 243.9,
+      "decode_pread_wall_ms_per_token": 2334.8,
+      "prefill_mib": 5903.0,
+      "notes": [
+        "[les] lookahead-prefetch: on depth=16 reserved=[32,64)",
+        "[les] decode-cache: \u9884\u8bfb\u4e0e\u7f13\u5b58\u5171\u7528\u4e00\u4e2a LRU \u7a97\u53e3\uff08\u7a97\u53e3 64 slot\uff0cK=16\uff09",
+        "[les] decode-cache: \u6309\u5c42\u5bbd\u5ea6 off\uff08\u5747\u5300\uff09\uff08\u524d\u51e0\u4e2a MoE \u5c42 0:64 1:64 2:64 3:64 4:64 5:64 \uff09",
+        "[les] decode-cache: \u7a97\u53e3\u8986\u76d6\u6279\u5bbd 1..1\uff08\u53ea\u670d\u52a1\u5355 token decode\uff09",
+        "[les] decode-cache: \u9884\u8bfb\u4fdd\u7559\uff0c\u6539\u4e3a\u5199\u8fdb\u76ee\u6807\u5c42\u7a97\u53e3\uff08depth=16\uff09",
+        "[les] decode-cache: on cache=48 + prefetch=16 slots/layer \u00d7 27 \u5c42 = 1296 slots (0 MiB\uff0c\u4e0e 64-slot \u7684 prefill \u5171\u4eab bank \u540c\u5904\u4e00\u5757 base)",
+        "[les] decode-cache: 27 \u5c42\u7ed1\u5b9a decode \u5f20\u91cf\uff08\u57fa\u7840 cache 48 + prefetch 16 slot\uff0cpack 27/27\uff09",
+        "[les] lookahead-prefetch: on depth=16 reserved=[32,64)",
+        "[les] decode-cache: \u9884\u8bfb\u4e0e\u7f13\u5b58\u5171\u7528\u4e00\u4e2a LRU \u7a97\u53e3\uff08\u7a97\u53e3 64 slot\uff0cK=16\uff09",
+        "[les] decode-cache: \u6309\u5c42\u5bbd\u5ea6 off\uff08\u5747\u5300\uff09\uff08\u524d\u51e0\u4e2a MoE \u5c42 0:64 1:64 2:64 3:64 4:64 5:64 \uff09"
+      ],
+      "ok": true
+    }
+  ]
+}

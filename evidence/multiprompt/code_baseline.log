@@ -1,0 +1,36 @@
+
+Loading model... 
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b2-737e32e
+model      : MiniCPM5-15B-A2.5B-Q4_K_M.gguf
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+> def quicksort(arr):
+
+<think>
+We need answer user. Need infer request? User wrote "def quicksort(arr):" likely wants implementation? We need respond. Need maybe provide Python quicksort function. Need decide. They just gave function signature. We should provide complete implementation. Need maybe explain. We need be careful. We can provide quicksort in Python. Could include in-place version and functional version. Need maybe mention pivot choice, complexity. Since user only wrote def quicksort(arr):, likely wants code. We can answer with implementation.
+
+Need maybe ask clarifying? But likely they want quicksort. We can provide code. We
+
+[ Prompt: 16.1 t/s | Generation: 8.1 t/s ]
+
+> 
+
+Exiting...

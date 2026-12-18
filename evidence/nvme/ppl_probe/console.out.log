@@ -1,0 +1,7 @@
+phase=threads tag=A_res_t6 t=6 cold=0 ppl=1.8184 ubatch= wall=51s
+phase=threads tag=A_res_t3 t=3 cold=0 ppl=1.8184 ubatch= wall=22.5s
+phase=threads tag=A_res_t1 t=1 cold=0 ppl=1.8184 ubatch= wall=102.4s
+phase=cache tag=B_les_cold t=6 cold=1 ppl=1.8184 ubatch=3 wall=125.9s
+phase=cache tag=B_res_cold t=6 cold=1 ppl=1.8184 ubatch= wall=21.6s
+phase=cache tag=B_les_warm_again t=6 cold=0 ppl=1.8184 ubatch=3 wall=105s
+done

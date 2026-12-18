@@ -1,0 +1,165 @@
+{
+  "generated": "2026-12-18 15:45:28",
+  "wall_seconds": 167.3,
+  "theta": {
+    "tolerance_spread": 0.25,
+    "tolerance_ppl_gap": 0.001,
+    "rules": [
+      "R1 identical text across all cells",
+      "R2 per-cell spread <= theta",
+      "R3 |PPL_les - PPL_resident| / PPL_resident <= theta_ppl"
+    ]
+  },
+  "O_object": {
+    "cli": {
+      "path": "D:\\les\\build\\bin\\llama-cli.exe",
+      "sha256": "7a7ddd620b88426173da7c9c5b8dfcdd18e39ae0bc9806650891f464dd58b880",
+      "size": 14582121,
+      "mtime": "2026-12-18 10:16:01"
+    },
+    "les_model": {
+      "path": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf",
+      "size": 9115987968,
+      "mtime": "2026-12-18 10:21:14"
+    },
+    "resident_model": {
+      "path": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+      "size": 9115883936,
+      "mtime": "2026-12-18 10:20:03"
+    },
+    "pinned": {
+      "prompt": "The sky is",
+      "greedy": true,
+      "seed": 42,
+      "threads": 6,
+      "batch": 512,
+      "n_predict": 24,
+      "no_repack": true,
+      "ctx": 1024
+    },
+    "host": {
+      "platform": "win32",
+      "cpu_count": 16,
+      "load_pct": 45.0
+    },
+    "reps": 2
+  },
+  "M_measurements": [
+    {
+      "tps": 5.0,
+      "mib_per_tok": 643.7,
+      "pread_ms_per_tok": 529.7,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "cell": "c32-nopf",
+      "cap": 32,
+      "pf": 0,
+      "rep": 1
+    },
+    {
+      "tps": 5.8,
+      "mib_per_tok": 520.3,
+      "pread_ms_per_tok": 425.2,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "cell": "c48-nopf",
+      "cap": 48,
+      "pf": 0,
+      "rep": 1
+    },
+    {
+      "tps": 6.7,
+      "mib_per_tok": 592.7,
+      "pread_ms_per_tok": 472.8,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "cell": "c32-pf16",
+      "cap": 32,
+      "pf": 16,
+      "rep": 1
+    },
+    {
+      "tps": 6.3,
+      "mib_per_tok": 516.2,
+      "pread_ms_per_tok": 485.6,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "cell": "c48-pf16",
+      "cap": 48,
+      "pf": 16,
+      "rep": 1
+    },
+    {
+      "tps": 6.3,
+      "mib_per_tok": 515.3,
+      "pread_ms_per_tok": 455.8,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "cell": "c48-pf16",
+      "cap": 48,
+      "pf": 16,
+      "rep": 2
+    },
+    {
+      "tps": 6.4,
+      "mib_per_tok": 593.1,
+      "pread_ms_per_tok": 493.9,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "cell": "c32-pf16",
+      "cap": 32,
+      "pf": 16,
+      "rep": 2
+    },
+    {
+      "tps": 5.8,
+      "mib_per_tok": 520.3,
+      "pread_ms_per_tok": 426.4,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "cell": "c48-nopf",
+      "cap": 48,
+      "pf": 0,
+      "rep": 2
+    },
+    {
+      "tps": 5.4,
+      "mib_per_tok": 643.7,
+      "pread_ms_per_tok": 510.9,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "cell": "c32-nopf",
+      "cap": 32,
+      "pf": 0,
+      "rep": 2
+    }
+  ],
+  "M_ppl": {
+    "resident": 1.8184,
+    "les_c48": 1.8184,
+    "gap": 0.0
+  },
+  "S_state": {
+    "identical_text": true,
+    "text_sha": [
+      "b64d117c192e6a46"
+    ],
+    "cells_repeatable": true,
+    "cells_out_of_tolerance": [],
+    "ppl_gap": 0.0,
+    "ppl_equal": true,
+    "ppl": {
+      "resident": 1.8184,
+      "les_c48": 1.8184
+    },
+    "tps_by_cell": {
+      "c32-nopf": 5.2,
+      "c48-nopf": 5.8,
+      "c32-pf16": 6.55,
+      "c48-pf16": 6.3
+    },
+    "worst_spread": 0.077
+  },
+  "G_verdict": "PASS",
+  "F_feedback": "R1/R2 均通过，本轮的 t/s 与 MiB/token 可以作为同产物证据引用。"
+}

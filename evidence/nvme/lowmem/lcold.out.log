@@ -1,0 +1,8 @@
+holding 12 GiB ...
+held in 3.7s
+c48-nopf   warm= 2.20 (2287.3 ms/tok)  cold= 2.80 (2070.5 ms/tok)  ratio=1.273  flush=19.9s
+c32-pf16   warm= 2.80 (1826.4 ms/tok)  cold= 4.20 (1845.3 ms/tok)  ratio=1.500  flush=35.0s
+
+cell           warm     cold   ratio  pread w/c
+c48-nopf       2.20     2.80   1.273   2287/2071 ms
+c32-pf16       2.80     4.20   1.500   1826/1845 ms

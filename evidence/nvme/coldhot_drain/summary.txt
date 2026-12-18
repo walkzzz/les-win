@@ -1,0 +1,8 @@
+drain_c32_pf0_r1  gen=5.6  host_cpu=18%
+drain_c48_pf0_r1  gen=4.1  host_cpu=11%
+drain_c48_pf16_r1  gen=3.5  host_cpu=29%
+drain_c32_pf16_r1  gen=4.3  host_cpu=26%
+drain_c32_pf0_r2  gen=4.0  host_cpu=5%
+drain_c48_pf0_r2  gen=2.1  host_cpu=21%
+drain_c48_pf16_r2  gen=4.3  host_cpu=39%
+drain_c32_pf16_r2  gen=1.6  host_cpu=6%

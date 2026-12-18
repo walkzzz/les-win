@@ -1,0 +1,4 @@
+RND QD4 2MiB cold       895 MiB/s  IOPS=447  (4 threads x 60)
+RESIDENT r1  wall=  0.2s  gen=
+RESIDENT r2  wall=  0.1s  gen=
+RESIDENT r3  wall=  0.1s  gen=

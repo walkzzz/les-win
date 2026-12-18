@@ -1,0 +1,31 @@
+# build output
+build/
+upstream/
+.tmp_upstream/
+.tmp_build/
+*.o
+*.obj
+*.exe
+*.dll
+*.lib
+*.a
+
+# models and traces (hundreds of MB, never in git)
+*.gguf
+*.gguf.part
+trace*.csv
+_flush.tmp
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# keep the curated evidence set
+!evidence/**

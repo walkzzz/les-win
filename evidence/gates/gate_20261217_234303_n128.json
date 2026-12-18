@@ -1,0 +1,82 @@
+{
+  "generated": "2026-12-17 23:43:03",
+  "host": "WIN-916N9Q4ITBP",
+  "artifacts": {
+    "cli": {
+      "path": "D:\\les\\build\\bin\\llama-cli.exe",
+      "size": 14103889,
+      "mtime": "2026-12-17 23:15:42",
+      "sha256": "449204c89733f2876dda63dc56583aecf8cccdb8726d9455c5385859b9ff539a"
+    },
+    "ppl": {
+      "path": "D:\\les\\build\\bin\\llama-perplexity.exe",
+      "size": 11502466,
+      "mtime": "2026-12-17 19:15:49",
+      "sha256": "bf9c199f2b7c9533bce3548192e802f44d0187909225865a770e652aa9e5efbc"
+    },
+    "model_resident": {
+      "path": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+      "size": 9115883936,
+      "mtime": "2026-12-15 14:09:46"
+    },
+    "model_les": {
+      "path": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf",
+      "size": 9115987968,
+      "mtime": "2026-12-17 17:25:47"
+    }
+  },
+  "pinned": {
+    "prompt": "The sky is",
+    "greedy": true,
+    "seed": 42,
+    "threads": 6,
+    "batch": 512,
+    "n_predict": 128,
+    "no_repack": true,
+    "ctx": 1024
+  },
+  "configs": [
+    {
+      "name": "c48-nopf",
+      "cache": 48,
+      "prefetch": 0,
+      "bank": 48,
+      "chars": 1089,
+      "common": 1089,
+      "verdict": "IDENTICAL"
+    },
+    {
+      "name": "c48-pf16",
+      "cache": 48,
+      "prefetch": 16,
+      "bank": 64,
+      "chars": 1089,
+      "common": 1089,
+      "verdict": "IDENTICAL"
+    },
+    {
+      "name": "c32-pf16",
+      "cache": 32,
+      "prefetch": 16,
+      "bank": 48,
+      "chars": 1089,
+      "common": 1089,
+      "verdict": "IDENTICAL"
+    },
+    {
+      "name": "c96-nopf",
+      "cache": 96,
+      "prefetch": 0,
+      "bank": 96,
+      "chars": 1089,
+      "common": 1089,
+      "verdict": "IDENTICAL"
+    }
+  ],
+  "ppl": {
+    "baseline": 1.8419,
+    "les": 1.8389,
+    "gap_pct": -0.16287529181823734
+  },
+  "verdict": "PASS"
+}

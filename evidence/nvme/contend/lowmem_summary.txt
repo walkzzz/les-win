@@ -1,0 +1,14 @@
+=== max hold12 cap32 pf0 ===
+
+[7mrep[0m0  gen=0.60   t/s  MiB/tok=643.7    pread/tok=10502.5  ms  steps=23  wall=79s
+[7mrep[0m1  gen=0.50   t/s  MiB/tok=643.7    pread/tok=10743.1  ms  steps=23  wall=80s
+=== max hold12 cap32 pf16 ===
+[7mrep[0m0  gen=0.70   t/s  MiB/tok=618.5    pread/tok=9713.4   ms  steps=23  wall=71s
+[7mrep[0m1  gen=0.80   t/s  MiB/tok=617.7    pread/tok=9977.6   ms  steps=23  wall=65s
+=== half hold12 cap32 pf0 ===
+[7mrep[0m0  gen=2.80   t/s  MiB/tok=643.7    pread/tok=2491.8   ms  steps=23  wall=22s
+[7mrep[0m1  gen=3.00   t/s  MiB/tok=643.7    pread/tok=1374.7   ms  steps=23  wall=14s
+=== half hold12 cap32 pf16 ===
+[7mrep[0m0  gen=0.90   t/s  MiB/tok=616.3    pread/tok=8235.6   ms  steps=23  wall=59s
+[7mrep[0m1  gen=0.80   t/s  MiB/tok=616.7    pread/tok=8013.1   ms  steps=23  wall=53s
+

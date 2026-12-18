@@ -1,0 +1,8 @@
+max    pf16  gen=  2.5 t/s
+max    pf0   gen=  2.0 t/s
+max    pf16  gen=  1.8 t/s
+max    pf0   gen=  1.9 t/s
+none   pf16  gen=  5.7 t/s
+none   pf0   gen=  5.7 t/s
+none   pf16  gen=  6.5 t/s
+none   pf0   gen=  5.7 t/s

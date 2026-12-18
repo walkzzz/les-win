@@ -1,0 +1,34 @@
+﻿--no-conversation is not supported by llama-cli
+please use llama-completion instead
+
+Loading model... 
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b1-76819dd
+model      : MiniCPM5-15B-A2.5B-Q4_K_M.gguf
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+> Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute.
+
+[Start thinking]
+We need answer. Need explain in three sentences why on-device MoE decoding limited by storage bandwidth rather than compute. Need likely: MoE decoding activates only subset of experts per token, but all expert weights must be loaded from memory/storage to compute; compute is relatively small per token, so memory bandwidth to fetch weights dominates. On-device memory bandwidth is bottleneck, not arithmetic throughput. Need three sentences. Ensure concise. Maybe mention storage bandwidth? On-device MoE decoding: model parameters stored in memory, only active experts fetched/loaded; compute for selected experts is low, but weight loading requires moving large tensors through limited memory
+
+[ Prompt: 4.3 t/s | Generation: 5.8 t/s ]
+
+Exiting...

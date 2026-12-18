@@ -1,0 +1,241 @@
+{
+  "generated": "2026-12-18 18:05:40",
+  "wall_seconds": 86.1,
+  "theta": {
+    "tolerance_spread": 0.25,
+    "tolerance_ppl_gap": 0.001,
+    "rules": [
+      "R1 identical text across all cells",
+      "R2 per-cell spread <= theta",
+      "R3 |median PPL_les - median PPL_resident| / median <= theta_ppl",
+      "R3b each PPL leg's own spread <= theta_ppl, else UNCERTAIN",
+      "R3c both legs must share batch/threads, else FAIL is not a quantitative claim"
+    ]
+  },
+  "O_object": {
+    "cli": {
+      "path": "D:\\les\\build\\bin\\llama-cli.exe",
+      "sha256": "7a7ddd620b88426173da7c9c5b8dfcdd18e39ae0bc9806650891f464dd58b880",
+      "size": 14582121,
+      "mtime": "2026-12-18 10:16:01"
+    },
+    "les_model": {
+      "path": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf",
+      "size": 9115987968,
+      "mtime": "2026-12-18 10:21:14"
+    },
+    "resident_model": {
+      "path": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M.gguf",
+      "size": 9115883936,
+      "mtime": "2026-12-18 10:20:03"
+    },
+    "pinned": {
+      "prompt": "The sky is",
+      "greedy": true,
+      "seed": 42,
+      "threads": 6,
+      "batch": 512,
+      "n_predict": 24,
+      "no_repack": true,
+      "ctx": 1024
+    },
+    "host": {
+      "platform": "win32",
+      "cpu_count": 16,
+      "load_pct": 34.0
+    },
+    "reps": 2,
+    "preflight": {
+      "ok": true,
+      "rc": 0,
+      "head": "version: 313 (a79aad3)"
+    }
+  },
+  "M_measurements": [
+    {
+      "tps": 5.5,
+      "mib_per_tok": 643.7,
+      "pread_ms_per_tok": 544.0,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c32-nopf",
+      "cap": 32,
+      "pf": 0,
+      "rep": 0,
+      "warmup": true
+    },
+    {
+      "tps": 5.7,
+      "mib_per_tok": 520.3,
+      "pread_ms_per_tok": 474.0,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c48-nopf",
+      "cap": 48,
+      "pf": 0,
+      "rep": 0,
+      "warmup": true
+    },
+    {
+      "tps": 6.4,
+      "mib_per_tok": 592.3,
+      "pread_ms_per_tok": 534.0,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c32-pf16",
+      "cap": 32,
+      "pf": 16,
+      "rep": 0,
+      "warmup": true
+    },
+    {
+      "tps": 6.3,
+      "mib_per_tok": 517.1,
+      "pread_ms_per_tok": 492.2,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c48-pf16",
+      "cap": 48,
+      "pf": 16,
+      "rep": 0,
+      "warmup": true
+    },
+    {
+      "tps": 5.4,
+      "mib_per_tok": 643.7,
+      "pread_ms_per_tok": 545.2,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c32-nopf",
+      "cap": 32,
+      "pf": 0,
+      "rep": 1
+    },
+    {
+      "tps": 5.7,
+      "mib_per_tok": 520.3,
+      "pread_ms_per_tok": 457.0,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c48-nopf",
+      "cap": 48,
+      "pf": 0,
+      "rep": 1
+    },
+    {
+      "tps": 6.6,
+      "mib_per_tok": 590.9,
+      "pread_ms_per_tok": 528.9,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c32-pf16",
+      "cap": 32,
+      "pf": 16,
+      "rep": 1
+    },
+    {
+      "tps": 6.6,
+      "mib_per_tok": 517.3,
+      "pread_ms_per_tok": 474.7,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c48-pf16",
+      "cap": 48,
+      "pf": 16,
+      "rep": 1
+    },
+    {
+      "tps": 6.5,
+      "mib_per_tok": 517.6,
+      "pread_ms_per_tok": 480.0,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c48-pf16",
+      "cap": 48,
+      "pf": 16,
+      "rep": 2
+    },
+    {
+      "tps": 6.4,
+      "mib_per_tok": 593.6,
+      "pread_ms_per_tok": 540.6,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c32-pf16",
+      "cap": 32,
+      "pf": 16,
+      "rep": 2
+    },
+    {
+      "tps": 5.9,
+      "mib_per_tok": 520.3,
+      "pread_ms_per_tok": 455.4,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c48-nopf",
+      "cap": 48,
+      "pf": 0,
+      "rep": 2
+    },
+    {
+      "tps": 5.4,
+      "mib_per_tok": 643.7,
+      "pread_ms_per_tok": 544.2,
+      "text_sha": "b64d117c192e6a46",
+      "chars": 607,
+      "ok": true,
+      "cell": "c32-nopf",
+      "cap": 32,
+      "pf": 0,
+      "rep": 2
+    }
+  ],
+  "M_ppl": null,
+  "S_state": {
+    "instrument_ok": true,
+    "identical_text": true,
+    "text_sha": [
+      "b64d117c192e6a46"
+    ],
+    "cells_repeatable": true,
+    "cells_out_of_tolerance": [],
+    "warmup_passes": 4,
+    "rep_medians": {
+      "1": 6.15,
+      "2": 6.15
+    },
+    "ppl_gap": null,
+    "ppl_equal": null,
+    "ppl_spread": 0.0,
+    "ppl_cfg_aligned": true,
+    "ppl_reps": null,
+    "ppl": {
+      "resident": null,
+      "les_c48": null,
+      "les_all_cells": null,
+      "gaps": null,
+      "worst_cell": null
+    },
+    "ppl_cfg": null,
+    "tps_by_cell": {
+      "c32-nopf": 5.4,
+      "c48-nopf": 5.8,
+      "c32-pf16": 6.5,
+      "c48-pf16": 6.55
+    },
+    "worst_spread": 0.034
+  },
+  "G_verdict": "PARTIAL",
+  "F_feedback": "只跑了生成腿（--no-ppl）：R1/R2 通过，但量化等价没有验，这个 PASS 不能当'正确性已闭环'引用。"
+}

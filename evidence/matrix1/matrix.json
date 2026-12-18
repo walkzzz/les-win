@@ -1,0 +1,26 @@
+{
+  "model": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf",
+  "n_predict": 64,
+  "runs": [
+    {
+      "run": "les_cap32",
+      "cmd": "D:\\les\\build\\bin\\llama-cli.exe -m D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf -p Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute. -n 64 -c 2048 --temp 0 --seed 42 -no-cnv -st --no-warmup -t 6 --moe-slot-bank 48",
+      "env": {
+        "LLAMA_MOE_DECODE_WINDOW": "32",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH": "1",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH": "16",
+        "LLAMA_MOE_LOG_EVERY_STEP": "1"
+      },
+      "exit": 1,
+      "wall_s": 0.8,
+      "error_tail": [
+        "0.00.625.096 E common_init_from_params: failed to load model 'D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf'",
+        "0.00.625.686 E srv    load_model: failed to load model, 'D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf'",
+        "--no-conversation is not supported by llama-cli",
+        "please use llama-completion instead",
+        "Loading model... ",
+        "Failed to load the model"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "model": "D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf",
+  "n_predict": 32,
+  "runs": [
+    {
+      "run": "resident",
+      "cmd": "D:\\les\\build\\bin\\llama-cli.exe -m D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf -p Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute. -n 32 -c 2048 --temp 0 --seed 42 --no-warmup --no-jinja --chat-template chatml -t 6",
+      "env": {},
+      "exit": 1,
+      "wall_s": 0.6,
+      "ok": false,
+      "error_tail": [
+        "0.00.294.275 E llama_model_load: error loading model: expert carrier 'blk.1.moe_exps_packed.weight': mapping an LES model in place is not supported with buffer type CPU_REPACK (load it with a slot bank instead)",
+        "0.00.294.283 E llama_model_load_from_file_impl: failed to load model",
+        "0.00.294.320 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model",
+        "0.00.596.303 E llama_model_load: e",
+        "Loading model... ",
+        "Failed to load the model"
+      ]
+    },
+    {
+      "run": "les_cap16",
+      "cmd": "D:\\les\\build\\bin\\llama-cli.exe -m D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf -p Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute. -n 32 -c 2048 --temp 0 --seed 42 --no-warmup --no-jinja --chat-template chatml -t 6 --moe-slot-bank 32",
+      "env": {
+        "LLAMA_MOE_DECODE_WINDOW": "16",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH": "1",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH": "16",
+        "LLAMA_MOE_LOG_EVERY_STEP": "1"
+      },
+      "exit": -2,
+      "wall_s": 18.9,
+      "driver_note": "KeyboardInterrupt",
+      "prompt_tps": 4.5,
+      "gen_tps": 3.1,
+      "tok_s": 3.1,
+      "les_steps": 47,
+      "les_miss_total": 23252,
+      "les_mib_total": 42111.0,
+      "les_par_avg": 3.52,
+      "notes": [
+        "[les] lookahead-prefetch: off, bank 32 too small for depth 16",
+        "[les] decode-cache: \u9884\u8bfb\u4e0e\u7f13\u5b58\u5171\u7528\u4e00\u4e2a LRU \u7a97\u53e3\uff08\u7a97\u53e3 16 slot\uff0cK=0\uff09",
+        "[les] decode-cache: \u6309\u5c42\u5bbd\u5ea6 off\uff08\u5747\u5300\uff09\uff08\u524d\u51e0\u4e2a MoE \u5c42 0:16 1:16 2:16 3:16 4:16 5:16 \uff09",
+        "[les] decode-cache: \u7a97\u53e3\u8986\u76d6\u6279\u5bbd 1..1\uff08\u53ea\u670d\u52a1\u5355 token decode\uff09",
+        "[les] decode-cache: on cache=16 + prefetch=0 slots/layer \u00d7 27 \u5c42 = 432 slots (0 MiB\uff0c\u4e0e 32-slot \u7684 prefill \u5171\u4eab bank \u540c\u5904\u4e00\u5757 base)",
+        "[les] decode-cache: \u7ed1\u5b9a\u5931\u8d25\uff0c\u56de\u9000\u5230\u5171\u4eab bank\uff08\u7a97\u53e3\u5173\u95ed\uff09\u3002\u539f\u56e0: layer 1 family gate: name=blk.1.ffn_gate_exps.weight.dec ne2=32 nbytes=18874368 win=16 :: invalid virtual slot tensor 'blk.1.ffn_gate_exps.weight.dec'",
+        "[les] sweep: \u8bb0\u5f55\u5230 D:\\les\\runs\\matrix3\\les_cap16.trace\uff08\u6bcf decode \u6b65\u6bcf\u5c42\u4e00\u884c\uff09",
+        "[les] lookahead-prefetch: off, bank 32 too small for depth 16"
+      ],
+      "trace": "D:\\les\\runs\\matrix3\\les_cap16.trace",
+      "trace_mib": 0.07,
+      "ok": true
+    },
+    {
+      "run": "les_cap32",
+      "cmd": "D:\\les\\build\\bin\\llama-cli.exe -m D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf -p Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute. -n 32 -c 2048 --temp 0 --seed 42 --no-warmup --no-jinja --chat-template chatml -t 6 --moe-slot-bank 48",
+      "env": {
+        "LLAMA_MOE_DECODE_WINDOW": "32",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH": "1",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH": "16",
+        "LLAMA_MOE_LOG_EVERY_STEP": "1"
+      },
+      "exit": -2,
+      "wall_s": 14.1,
+      "driver_note": "KeyboardInterrupt",
+      "prompt_tps": 5.8,
+      "gen_tps": 4.5,
+      "tok_s": 4.5,
+      "les_steps": 42,
+      "les_miss_total": 11401,
+      "les_mib_total": 20690.0,
+      "les_par_avg": 2.71,
+      "notes": [
+        "[les] lookahead-prefetch: on depth=16 reserved=[16,48)",
+        "[les] decode-cache: \u9884\u8bfb\u4e0e\u7f13\u5b58\u5171\u7528\u4e00\u4e2a LRU \u7a97\u53e3\uff08\u7a97\u53e3 48 slot\uff0cK=16\uff09",
+        "[les] decode-cache: \u6309\u5c42\u5bbd\u5ea6 off\uff08\u5747\u5300\uff09\uff08\u524d\u51e0\u4e2a MoE \u5c42 0:48 1:48 2:48 3:48 4:48 5:48 \uff09",
+        "[les] decode-cache: \u7a97\u53e3\u8986\u76d6\u6279\u5bbd 1..1\uff08\u53ea\u670d\u52a1\u5355 token decode\uff09",
+        "[les] decode-cache: \u9884\u8bfb\u4fdd\u7559\uff0c\u6539\u4e3a\u5199\u8fdb\u76ee\u6807\u5c42\u7a97\u53e3\uff08depth=16\uff09",
+        "[les] decode-cache: on cache=32 + prefetch=16 slots/layer \u00d7 27 \u5c42 = 864 slots (0 MiB\uff0c\u4e0e 48-slot \u7684 prefill \u5171\u4eab bank \u540c\u5904\u4e00\u5757 base)",
+        "[les] decode-cache: 27 \u5c42\u7ed1\u5b9a decode \u5f20\u91cf\uff08\u57fa\u7840 cache 32 + prefetch 16 slot\uff0cpack 27/27\uff09",
+        "[les] sweep: \u8bb0\u5f55\u5230 D:\\les\\runs\\matrix3\\les_cap32.trace\uff08\u6bcf decode \u6b65\u6bcf\u5c42\u4e00\u884c\uff09"
+      ],
+      "trace": "D:\\les\\runs\\matrix3\\les_cap32.trace",
+      "trace_mib": 0.11,
+      "ok": true
+    },
+    {
+      "run": "les_cap32_nopf",
+      "cmd": "D:\\les\\build\\bin\\llama-cli.exe -m D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf -p Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute. -n 32 -c 2048 --temp 0 --seed 42 --no-warmup --no-jinja --chat-template chatml -t 6 --moe-slot-bank 32",
+      "env": {
+        "LLAMA_MOE_DECODE_WINDOW": "32",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH": "0",
+        "LLAMA_MOE_LOG_EVERY_STEP": "1"
+      },
+      "exit": -2,
+      "wall_s": 16.0,
+      "driver_note": "KeyboardInterrupt",
+      "prompt_tps": 4.5,
+      "gen_tps": 4.4,
+      "tok_s": 4.4,
+      "les_steps": 47,
+      "les_miss_total": 15387,
+      "les_mib_total": 27901.0,
+      "les_par_avg": 3.03,
+      "notes": [
+        "[les] lookahead-prefetch: off (LLAMA_MOE_LOOKAHEAD_PREFETCH=0)",
+        "[les] decode-cache: \u9884\u8bfb\u4e0e\u7f13\u5b58\u5171\u7528\u4e00\u4e2a LRU \u7a97\u53e3\uff08\u7a97\u53e3 32 slot\uff0cK=0\uff09",
+        "[les] decode-cache: \u6309\u5c42\u5bbd\u5ea6 off\uff08\u5747\u5300\uff09\uff08\u524d\u51e0\u4e2a MoE \u5c42 0:32 1:32 2:32 3:32 4:32 5:32 \uff09",
+        "[les] decode-cache: \u7a97\u53e3\u8986\u76d6\u6279\u5bbd 1..1\uff08\u53ea\u670d\u52a1\u5355 token decode\uff09",
+        "[les] decode-cache: on cache=32 + prefetch=0 slots/layer \u00d7 27 \u5c42 = 864 slots (0 MiB\uff0c\u4e0e 32-slot \u7684 prefill \u5171\u4eab bank \u540c\u5904\u4e00\u5757 base)",
+        "[les] decode-cache: 27 \u5c42\u7ed1\u5b9a decode \u5f20\u91cf\uff08\u57fa\u7840 cache 32 + prefetch 0 slot\uff0cpack 27/27\uff09",
+        "[les] lookahead-prefetch: off (LLAMA_MOE_LOOKAHEAD_PREFETCH=0)",
+        "[les] decode-cache: \u9884\u8bfb\u4e0e\u7f13\u5b58\u5171\u7528\u4e00\u4e2a LRU \u7a97\u53e3\uff08\u7a97\u53e3 32 slot\uff0cK=0\uff09"
+      ],
+      "ok": true
+    },
+    {
+      "run": "les_cap48",
+      "cmd": "D:\\les\\build\\bin\\llama-cli.exe -m D:\\les\\models\\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf -p Explain in three sentences why on-device MoE decoding is limited by storage bandwidth rather than by compute. -n 32 -c 2048 --temp 0 --seed 42 --no-warmup --no-jinja --chat-template chatml -t 6 --moe-slot-bank 64",
+      "env": {
+        "LLAMA_MOE_DECODE_WINDOW": "48",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH": "1",
+        "LLAMA_MOE_LOOKAHEAD_PREFETCH_DEPTH": "16",
+        "LLAMA_MOE_LOG_EVERY_STEP": "1"
+      },
+      "exit": -2,
+      "wall_s": 14.5,
+      "driver_note": "KeyboardInterrupt",
+      "prompt_tps": 5.6,
+      "gen_tps": 4.5,
+      "tok_s": 4.5,
+      "les_steps": 40,
+      "les_miss_total": 10134,
+      "les_mib_total": 18384.0,
+      "les_par_avg": 2.46,
+      "notes": [
+        "[les] lookahead-prefetch: on depth=16 reserved=[32,64)",
+        "[les] decode-cache: \u9884\u8bfb\u4e0e\u7f13\u5b58\u5171\u7528\u4e00\u4e2a LRU \u7a97\u53e3\uff08\u7a97\u53e3 64 slot\uff0cK=16\uff09",
+        "[les] decode-cache: \u6309\u5c42\u5bbd\u5ea6 off\uff08\u5747\u5300\uff09\uff08\u524d\u51e0\u4e2a MoE \u5c42 0:64 1:64 2:64 3:64 4:64 5:64 \uff09",
+        "[les] decode-cache: \u7a97\u53e3\u8986\u76d6\u6279\u5bbd 1..1\uff08\u53ea\u670d\u52a1\u5355 token decode\uff09",
+        "[les] decode-cache: \u9884\u8bfb\u4fdd\u7559\uff0c\u6539\u4e3a\u5199\u8fdb\u76ee\u6807\u5c42\u7a97\u53e3\uff08depth=16\uff09",
+        "[les] decode-cache: on cache=48 + prefetch=16 slots/layer \u00d7 27 \u5c42 = 1296 slots (0 MiB\uff0c\u4e0e 64-slot \u7684 prefill \u5171\u4eab bank \u540c\u5904\u4e00\u5757 base)",
+        "[les] decode-cache: 27 \u5c42\u7ed1\u5b9a decode \u5f20\u91cf\uff08\u57fa\u7840 cache 48 + prefetch 16 slot\uff0cpack 27/27\uff09",
+        "[les] sweep: \u8bb0\u5f55\u5230 D:\\les\\runs\\matrix3\\les_cap48.trace\uff08\u6bcf decode \u6b65\u6bcf\u5c42\u4e00\u884c\uff09"
+      ],
+      "trace": "D:\\les\\runs\\matrix3\\les_cap48.trace",
+      "trace_mib": 0.1,
+      "ok": true
+    }
+  ]
+}

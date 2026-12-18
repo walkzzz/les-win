@@ -1,0 +1,14 @@
+preflight ok: version: 313 (a79aad3)
+c32-nopf   rep1  tps= 5.40  MiB/tok= 643.7  sha=b64d117c192e6a46
+c48-nopf   rep1  tps= 5.80  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-pf16   rep1  tps= 6.40  MiB/tok= 592.3  sha=b64d117c192e6a46
+c48-pf16   rep1  tps= 6.40  MiB/tok= 517.3  sha=b64d117c192e6a46
+c48-pf16   rep2  tps= 6.60  MiB/tok= 516.6  sha=b64d117c192e6a46
+c32-pf16   rep2  tps= 6.60  MiB/tok= 591.4  sha=b64d117c192e6a46
+c48-nopf   rep2  tps= 5.90  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-nopf   rep2  tps= 5.60  MiB/tok= 643.7  sha=b64d117c192e6a46
+PPL  resident=1.8184  les_c48=1.8184  gap=+0.0000%  reps=2  spread=0.000%  cfg_aligned=True
+
+S = {"instrument_ok": true, "identical_text": true, "text_sha": ["b64d117c192e6a46"], "cells_repeatable": true, "cells_out_of_tolerance": [], "ppl_gap": 0.0, "ppl_equal": true, "ppl_spread": 0.0, "ppl_cfg_aligned": true, "ppl_reps": 2, "ppl": {"resident": 1.8184, "les_c48": 1.8184}, "ppl_cfg": {"resident": {"batch": 32, "threads": 6, "ubatch": 32, "clamped": false}, "les": {"batch": 32, "threads": 6, "ubatch": 3, "clamped": true}}, "tps_by_cell": {"c32-nopf": 5.5, "c48-nopf": 5.85, "c32-pf16": 6.5, "c48-pf16": 6.5}, "worst_spread": 0.036}
+verdict: PASS  -> D:\les\runs\ts_gate\ts_gate_20261218_161515.json
+F: R1/R2/R3 均通过，本轮的 t/s、MiB/token 与 PPL 可以作为同产物证据引用。

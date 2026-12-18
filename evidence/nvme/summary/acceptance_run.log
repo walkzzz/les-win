@@ -1,0 +1,6 @@
+prompt      : 'The sky is', greedy, seed 42, t=6, b=512, --no-repack
+baseline    : 1644 chars (resident mmap)
+les         : 1644 chars (streamed, cache 48, prefetch 0)
+common      : 1644 chars
+verdict     : IDENTICAL
+ppl (b=32)  : baseline 1.8184 | les 1.8184 | gap 0.000%

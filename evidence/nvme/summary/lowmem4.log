@@ -1,0 +1,16 @@
+holding 12 GiB ...
+held in 2.4s
+rep0  gen=3.90   t/s  MiB/tok=643.7    pread/tok=611.7    ms  steps=23  wall=10s
+rep1  gen=4.20   t/s  MiB/tok=643.7    pread/tok=665.2    ms  steps=23  wall=10s
+holding 12 GiB ...
+held in 2.8s
+rep0  gen=5.10   t/s  MiB/tok=592.9    pread/tok=610.0    ms  steps=23  wall=8s
+rep1  gen=5.10   t/s  MiB/tok=593.4    pread/tok=610.9    ms  steps=23  wall=8s
+holding 12 GiB ...
+held in 2.9s
+rep0  gen=4.80   t/s  MiB/tok=520.3    pread/tok=544.6    ms  steps=23  wall=9s
+rep1  gen=4.70   t/s  MiB/tok=520.3    pread/tok=521.1    ms  steps=23  wall=9s
+holding 12 GiB ...
+held in 2.5s
+rep0  gen=5.40   t/s  MiB/tok=514.9    pread/tok=523.4    ms  steps=23  wall=8s
+rep1  gen=5.40   t/s  MiB/tok=516.0    pread/tok=575.4    ms  steps=23  wall=8s

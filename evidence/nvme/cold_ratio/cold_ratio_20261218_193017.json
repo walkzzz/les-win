@@ -1,0 +1,106 @@
+{
+  "generated": "2026-12-18 19:30:17",
+  "wall_seconds": 609.6,
+  "n": 24,
+  "flush_gib": 20,
+  "rows": [
+    {
+      "cell": "c32-nopf",
+      "rep": 1,
+      "warm": 4.1,
+      "cold": 3.2,
+      "flush_s": 31.1,
+      "sha_warm": "b64d117c192e6a46",
+      "sha_cold": "b64d117c192e6a46"
+    },
+    {
+      "cell": "c48-nopf",
+      "rep": 1,
+      "warm": 5.2,
+      "cold": 3.8,
+      "flush_s": 35.0,
+      "sha_warm": "b64d117c192e6a46",
+      "sha_cold": "b64d117c192e6a46"
+    },
+    {
+      "cell": "c32-pf16",
+      "rep": 1,
+      "warm": 5.8,
+      "cold": 4.0,
+      "flush_s": 43.8,
+      "sha_warm": "b64d117c192e6a46",
+      "sha_cold": "b64d117c192e6a46"
+    },
+    {
+      "cell": "c48-pf16",
+      "rep": 1,
+      "warm": 5.6,
+      "cold": 3.6,
+      "flush_s": 45.5,
+      "sha_warm": "b64d117c192e6a46",
+      "sha_cold": "b64d117c192e6a46"
+    },
+    {
+      "cell": "c48-pf16",
+      "rep": 2,
+      "warm": 6.1,
+      "cold": 4.5,
+      "flush_s": 51.4,
+      "sha_warm": "b64d117c192e6a46",
+      "sha_cold": "b64d117c192e6a46"
+    },
+    {
+      "cell": "c32-pf16",
+      "rep": 2,
+      "warm": 7.0,
+      "cold": 4.8,
+      "flush_s": 45.5,
+      "sha_warm": "b64d117c192e6a46",
+      "sha_cold": "b64d117c192e6a46"
+    },
+    {
+      "cell": "c48-nopf",
+      "rep": 2,
+      "warm": 6.4,
+      "cold": 4.2,
+      "flush_s": 42.4,
+      "sha_warm": "b64d117c192e6a46",
+      "sha_cold": "b64d117c192e6a46"
+    },
+    {
+      "cell": "c32-nopf",
+      "rep": 2,
+      "warm": 5.9,
+      "cold": 4.1,
+      "flush_s": 113.5,
+      "sha_warm": "b64d117c192e6a46",
+      "sha_cold": "b64d117c192e6a46"
+    }
+  ],
+  "summary": {
+    "c32-nopf": {
+      "warm": 5.0,
+      "cold": 3.65,
+      "ratio": 0.73
+    },
+    "c48-nopf": {
+      "warm": 5.800000000000001,
+      "cold": 4.0,
+      "ratio": 0.69
+    },
+    "c32-pf16": {
+      "warm": 6.4,
+      "cold": 4.4,
+      "ratio": 0.688
+    },
+    "c48-pf16": {
+      "warm": 5.85,
+      "cold": 4.05,
+      "ratio": 0.692
+    }
+  },
+  "text_sha_count": 1,
+  "text_shas": [
+    "b64d117c192e6a46"
+  ]
+}

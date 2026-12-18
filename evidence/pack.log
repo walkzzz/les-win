@@ -1,0 +1,4 @@
+﻿scrubbed 4 KV: quantize.imatrix.file, quantize.imatrix.dataset, quantize.imatrix.entries_count, quantize.imatrix.chunks_count
+arch=minicpm5_moe  resident_tensors=337  predictor_tensors=0  layers=27
+expert_bytes=7.64 GiB  output=D:\les\models\MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf (8.49 GiB)
+EXIT=0  s=975

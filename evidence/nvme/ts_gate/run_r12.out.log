@@ -1,0 +1,15 @@
+preflight ok: version: 313 (a79aad3)
+c32-nopf   rep1  tps= 4.30  MiB/tok= 643.7  sha=b64d117c192e6a46
+c48-nopf   rep1  tps= 4.90  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-pf16   rep1  tps= 4.90  MiB/tok= 595.5  sha=b64d117c192e6a46
+c48-pf16   rep1  tps= 5.50  MiB/tok= 517.9  sha=b64d117c192e6a46
+c48-pf16   rep2  tps= 5.50  MiB/tok= 519.2  sha=b64d117c192e6a46
+c32-pf16   rep2  tps= 5.60  MiB/tok= 595.9  sha=b64d117c192e6a46
+c48-nopf   rep2  tps= 5.00  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-nopf   rep2  tps= 4.50  MiB/tok= 643.7  sha=b64d117c192e6a46
+PPL  resident=1.8184  legs={"c32-nopf": 1.8184, "c48-nopf": 1.8184, "c32-pf16": 1.8184, "c48-pf16": 1.8184}
+     gaps={"c32-nopf": 0.0, "c48-nopf": 0.0, "c32-pf16": 0.0, "c48-pf16": 0.0}  worst=c32-nopf  reps=8  spread=0.000%  cfg_aligned=True
+
+S = {"instrument_ok": true, "identical_text": true, "text_sha": ["b64d117c192e6a46"], "cells_repeatable": true, "cells_out_of_tolerance": [], "ppl_gap": 0.0, "ppl_equal": true, "ppl_spread": 0.0, "ppl_cfg_aligned": true, "ppl_reps": 8, "ppl": {"resident": 1.8184, "les_c48": 1.8184, "les_all_cells": {"c32-nopf": 1.8184, "c48-nopf": 1.8184, "c32-pf16": 1.8184, "c48-pf16": 1.8184}, "gaps": {"c32-nopf": 0.0, "c48-nopf": 0.0, "c32-pf16": 0.0, "c48-pf16": 0.0}, "worst_cell": "c32-nopf"}, "ppl_cfg": {"resident": {"batch": 32, "threads": 6, "ubatch": 32, "clamped": false}, "les": {"c32-nopf": {"batch": 32, "threads": 6, "ubatch": 2, "clamped": true}, "c48-nopf": {"batch": 32, "threads": 6, "ubatch": 3, "clamped": true}, "c32-pf16": {"batch": 32, "threads": 6, "ubatch": 3, "clamped": true}, "c48-pf16": {"batch": 32, "threads": 6, "ubatch": 4, "clamped": true}}}, "tps_by_cell": {"c32-nopf": 4.4, "c48-nopf": 4.95, "c32-pf16": 5.25, "c48-pf16": 5.5}, "worst_spread": 0.133}
+verdict: PASS  -> D:\les\runs\ts_gate\ts_gate_20261218_175609.json
+F: R1/R2/R3 均通过，本轮的 t/s、MiB/token 与 PPL 可以作为同产物证据引用。

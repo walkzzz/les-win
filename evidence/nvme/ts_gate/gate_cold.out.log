@@ -1,0 +1,20 @@
+preflight ok: version: 313 (a79aad3)
+warmup   c32-nopf   tps= 6.10  sha=b64d117c192e6a46
+warmup   c48-nopf   tps= 6.30  sha=b64d117c192e6a46
+warmup   c32-pf16   tps= 6.60  sha=b64d117c192e6a46
+warmup   c48-pf16   tps= 7.00  sha=b64d117c192e6a46
+c32-nopf   rep1  tps= 5.90  MiB/tok= 643.7  sha=b64d117c192e6a46
+c48-nopf   rep1  tps= 6.30  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-pf16   rep1  tps= 7.00  MiB/tok= 592.2  sha=b64d117c192e6a46
+c48-pf16   rep1  tps= 7.10  MiB/tok= 513.3  sha=b64d117c192e6a46
+c48-pf16   rep2  tps= 7.20  MiB/tok= 514.6  sha=b64d117c192e6a46
+c32-pf16   rep2  tps= 7.00  MiB/tok= 591.1  sha=b64d117c192e6a46
+c48-nopf   rep2  tps= 6.30  MiB/tok= 520.3  sha=b64d117c192e6a46
+c32-nopf   rep2  tps= 5.90  MiB/tok= 643.7  sha=b64d117c192e6a46
+PPL  resident=1.8184  legs={"c32-nopf": 1.8184, "c48-nopf": 1.8184, "c32-pf16": 1.8184, "c48-pf16": 1.8184}
+     gaps={"c32-nopf": 0.0, "c48-nopf": 0.0, "c32-pf16": 0.0, "c48-pf16": 0.0}  worst=c32-nopf  reps=4  spread=0.000%  cfg_aligned=True
+R4 c48-nopf   warm= 5.20 cold= 4.20 ratio=0.808 flush=44.2s same_text=True
+
+S = {"instrument_ok": true, "identical_text": true, "text_sha": ["b64d117c192e6a46"], "cells_repeatable": true, "cells_out_of_tolerance": [], "warmup_passes": 4, "rep_medians": {"1": 6.65, "2": 6.65}, "ppl_gap": 0.0, "ppl_equal": true, "ppl_spread": 0.0, "ppl_cfg_aligned": true, "ppl_reps": 4, "ppl": {"resident": 1.8184, "les_c48": 1.8184, "les_all_cells": {"c32-nopf": 1.8184, "c48-nopf": 1.8184, "c32-pf16": 1.8184, "c48-pf16": 1.8184}, "gaps": {"c32-nopf": 0.0, "c48-nopf": 0.0, "c32-pf16": 0.0, "c48-pf16": 0.0}, "worst_cell": "c32-nopf"}, "ppl_cfg": {"resident": {"batch": 32, "threads": 6, "ubatch": 32, "clamped": false}, "les": {"c32-nopf": {"batch": 32, "threads": 6, "ubatch": 2, "clamped": true}, "c48-nopf": {"batch": 32, "threads": 6, "ubatch": 3, "clamped": true}, "c32-pf16": {"batch": 32, "threads": 6, "ubatch": 3, "clamped": true}, "c48-pf16": {"batch": 32, "threads": 6, "ubatch": 4, "clamped": true}}}, "cold_ratio": 0.808, "cold_warm": 5.2, "cold_cold": 4.2, "cold_cell": "c48-nopf", "cold_same_text": true, "storage_bound": false, "tps_by_cell": {"c32-nopf": 5.9, "c48-nopf": 6.3, "c32-pf16": 7.0, "c48-pf16": 7.15}, "worst_spread": 0.014}
+verdict: PASS  -> D:\les\runs\ts_gate\ts_gate_20261218_194043.json
+F: R1/R2/R3 均通过，本轮的 t/s、MiB/token 与 PPL 可以作为同产物证据引用。
