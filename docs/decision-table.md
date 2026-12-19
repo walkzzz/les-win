@@ -84,10 +84,13 @@
 | 创空间 `les-win-gate` | 两问交互 demo（滑杆 → 判决） | **上传后需重启空间才换代码**：容器不热加载，见下 |
 | notebook `les_gate_repro.ipynb` | 12 例回归 + 读回真实报告 + 判据相图 + 两问扫表 | 随仓库走，无部署环节 |
 
-时序这件事吃过一次：`/api/v1/studio/...` 的文件列表已经是新 `app.py`（sha 与本地一致、5 348 B），
-但 app host 的 `/config` 仍是旧版（14 788 B，没有第二问）。翻了 `status`（`Running`）、试了
+时序这件事吃过两次：第一次是 `/api/v1/studio/...` 的文件列表已经是新 `app.py`（sha 与本地一致、5 348 B），
+但 app host 的 `/config` 仍是旧版（14 788 B，没有第二问）。第二次换判据（0.75 → 0.5）后同样：
+仓库与压包里的 `gate_logic.py` 已逐字节是新版，线上 `/config` 还是 14 788 B。抬眼看了 `status`（`Running`）、试了
 `restart`/`start`/`stop`/`deploy`/`action` 六种路径全部 404——平台没有开放重启接口。**结论：改创空间代码后，
 要么在网页上点一次「重启」，要么等它空闲休眠后自然重建；不要拿"文件已上传"当"已生效"。**
+验收口径只有一个：`curl -s https://mscope622614-les-win-gate.ms.show/config | wc -c`，
+新版应约 **24.6 KB**（本地实测 24 628 B），旧版是 14 788 B。
 
 ## 六、怎么跑
 
