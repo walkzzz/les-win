@@ -1,0 +1,117 @@
+{
+  "6.0": {
+    "base": {
+      "n": 5,
+      "median": 2.7,
+      "min": 2.2,
+      "max": 3.2,
+      "majfault_median": 28846
+    },
+    "les": {
+      "n": 5,
+      "median": 2.7,
+      "min": 2.2,
+      "max": 3.0,
+      "majfault_median": 2654
+    },
+    "lespf": {
+      "n": 3,
+      "median": 2.0,
+      "min": 2.0,
+      "max": 3.5,
+      "majfault_median": 2650
+    }
+  },
+  "8.0": {
+    "base": {
+      "n": 5,
+      "median": 2.9,
+      "min": 2.3,
+      "max": 4.4,
+      "majfault_median": 8035
+    },
+    "les": {
+      "n": 5,
+      "median": 2.9,
+      "min": 2.4,
+      "max": 3.7,
+      "majfault_median": 2575
+    },
+    "lespf": {
+      "n": 4,
+      "median": 3.2,
+      "min": 3.1,
+      "max": 3.6,
+      "majfault_median": 2646.0
+    }
+  },
+  "10.0": {
+    "base": {
+      "n": 5,
+      "median": 4.8,
+      "min": 4.2,
+      "max": 5.6,
+      "majfault_median": 130
+    },
+    "les": {
+      "n": 5,
+      "median": 2.5,
+      "min": 2.3,
+      "max": 3.4,
+      "majfault_median": 2475
+    },
+    "lespf": {
+      "n": 4,
+      "median": 2.8,
+      "min": 2.5,
+      "max": 3.4,
+      "majfault_median": 2742.0
+    }
+  },
+  "12.0": {
+    "base": {
+      "n": 2,
+      "median": 6.85,
+      "min": 5.8,
+      "max": 7.9,
+      "majfault_median": 103.0
+    },
+    "les": {
+      "n": 2,
+      "median": 1.9,
+      "min": 1.5,
+      "max": 2.3,
+      "majfault_median": 2719.5
+    },
+    "lespf": {
+      "n": 1,
+      "median": 3.5,
+      "min": 3.5,
+      "max": 3.5,
+      "majfault_median": 2574
+    }
+  },
+  "14.0": {
+    "base": {
+      "n": 2,
+      "median": 5.7,
+      "min": 5.0,
+      "max": 6.4,
+      "majfault_median": 107.0
+    },
+    "les": {
+      "n": 2,
+      "median": 3.3499999999999996,
+      "min": 3.3,
+      "max": 3.4,
+      "majfault_median": 2661.5
+    },
+    "lespf": {
+      "n": 1,
+      "median": 2.3,
+      "min": 2.3,
+      "max": 2.3,
+      "majfault_median": 2797
+    }
+  }
+}

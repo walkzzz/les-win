@@ -29,6 +29,7 @@ tags:
 | `evidence/` | 一次完整实验的原始日志、门禁 JSON、`CHECKSUMS.txt`（可逐文件校验） |
 | `notebooks/les_gate_repro.ipynb` | 不开模型就能跑：12 例判决逻辑回归 + 读回真实门禁报告 + 判据相图 |
 | `docs/decision-table.md` | 两问拆解（该不该用 LES / 要不要预取）、常驻口径 8.48 vs RSS 12.7、一处已修的公开错误 |
+| `docs/linux-memsweep.md` | 6~14 GiB 内存扫描：换班点、打平档、预取符号、以及三条口径限制 |
 | `docs/` | `HANDOVER.md`（口径与负结果）、`repro-clean-clone.md`（干净目录复现记录） |
 
 ## 三分钟验证（不需要权重）
@@ -56,6 +57,7 @@ python scripts/gate_ts.py --selftest     # 12 例判决逻辑，退出码 0
 | Linux 低内存 | LES **3.4 t/s** vs 常驻 **1.6 t/s**（2.13×），主缺页 2.6 k vs 56 k | cgroup 4 GiB 限内存、9.1 GB 模型装不下、各 3 次取中位数 |
 | 紧内存开预取（反事实） | 同 4 GiB 下开预取 16 → **0.8 t/s（慢 4.25×）**，缺页 88 k（关预取 2.6 k 的 34 倍） | 判据"可用内存 < 1.5×常驻就关预取"的物理依据：符号由内存决定 |
 | 判决表（可执行） | 给定可用内存 + 读锚点 → regime / 推荐配置 / 预取开关 / **带出处的区间**；窄带与未测格显式标「外推」 | `python scripts/decide_config.py --avail-gib 4`；7 条 `--selftest` 进 CI |
+| 内存扫描（6~14 GiB） | 换班点在 4~6 GiB：4 GiB LES 3.4 vs 常驻 1.6（2.13×）、6~8 GiB 打平、10 GiB 常驻 4.8 vs 2.5；主缺页 8 k → 130 | `docs/linux-memsweep.md`，6/8/10 GiB 各 n=5 |
 
 内存充裕时方向相反（Linux 常驻 8.60 / LES 4.30 t/s）——所以口径是：**LES 不是更快，是内存装不下时更不烂。**
 
