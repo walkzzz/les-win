@@ -1,0 +1,6 @@
+lin4g-les-pf16-r1 rc=0 majfault=89928
+lin4g-les-pf16-r1 [ Prompt: 1.9 t/s | Generation: 0.8 t/s ]
+lin4g-les-pf16-r2 rc=0 majfault=88488
+lin4g-les-pf16-r2 [ Prompt: 3.2 t/s | Generation: 0.9 t/s ]
+lin4g-les-pf16-r3 rc=0 majfault=87905
+lin4g-les-pf16-r3 [ Prompt: 3.5 t/s | Generation: 0.7 t/s ]
