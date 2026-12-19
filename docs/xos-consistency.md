@@ -74,6 +74,28 @@ lin : ... incomplete. Need likely continue? We need respond maybe ask clarificat
 流式读取纯属额外开销。LES 的价值区间仍是"常驻装不下"的低内存端——与 `notes/04` 的判据一致，这次是在两个
 操作系统上分别复现的。
 
+## 附带战果：门禁本身也搬得动了
+
+把 `acceptance.py` / `gate_ts.py` 在 Linux 上真跑了一遍（不是 `--selftest`，是全链）：
+
+| 装置 | Linux 结果 |
+| --- | --- |
+| `acceptance.py --n 16` | `IDENTICAL`，62 字符；PPL 两条腿都 **18.8298**，gap 0.000% |
+| `gate_ts.py --n 24 --reps 2 --ppl-cells c48-nopf` | 8 次运行（4 格 × 2 rep）`text_sha` **全是 `0eca9d5c53ac9a84`**，PPL 18.8298 = 常驻；判决 **UNCERTAIN**（rc=3） |
+
+那个 UNCERTAIN 恰恰是装置健康的表现：`c32-nopf` 第 1 rep 是 4.60 t/s、第 2 rep 7.50 t/s，自重复性 47.9%，
+超过 ±25% 容差——首 rep 还在冷读。门禁没有把这两次平均成"一个漂亮的数"，而是拒绝下结论。
+四格中位 t/s：`c32-nopf 6.05`、`c48-nopf 6.80`、`c32-pf16 7.25`、`c48-pf16 7.15`——NVMe 上预取为正，
+与 Windows 侧 NVMe 结论一致。
+
+为此对 `scripts/acceptance.py` 做了三处**不影响 Windows 行为**的改动（都有注释）：
+
+1. POSIX 下把 CLI 包成 `setsid script -qec ... /dev/null` 并注入 `-st`——否则 stdout 是 0 字节；
+2. POSIX 下清理 pty 合并流（`[les]` 整段、ANSI、退格、`|-/` 帧、标点/引号旁的空格）；
+3. **空输出不再报 DIVERGED，而是 `BROKEN` + 退出码 5**。0 字节不是"两配置不同"，是仪器坏了
+   （Windows 上最常见的原因是 DLL 不在 PATH，`STATUS_DLL_NOT_FOUND`）。这条是这一轮最该留下的改动：
+   它把"装置没起来"与"结论不一致"分开了。
+
 ## 复现
 
 ```bash

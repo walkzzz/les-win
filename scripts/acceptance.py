@@ -37,11 +37,38 @@ BATCH = 512  # pinned; overridden by --batch
 LES_LINE = re.compile(r"(?m)^\[les\].*$\n?")
 NOISE = re.compile(r"llama-cli\.exe\s*:|CategoryInfo|FullyQualifiedErrorId|RemoteException"
                    r"|所在位置|^\s*\+|^\s*$")
+# The Linux build writes its generated text only when stdout is a pty; on a plain pipe it
+# produces an empty file (the model loads, decode runs, `[les]` goes to stderr, text vanishes).
+# So on POSIX we run through `script -qec`, add `-st` (single turn) and clean the pty chrome.
+POSIX = os.name != "nt"
+PTY_SPINNER = re.compile(r"\|[-\\/]\s*")
+ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\?\[[0-9;?]*[A-Za-z]")
+LES_ANY = re.compile(r"\x1b?\[les\][^\n]*")     # telemetry can start mid-line after a spinner
+
+
+def _pty_clean(text):
+    """Undo the damage a merged pty stream does: telemetry, escapes, backspaces, spinner frames."""
+    text = LES_ANY.sub("", text)
+    text = ANSI.sub("", text).replace("\x08", "").replace("\r", "")
+    text = PTY_SPINNER.sub("", text)
+    text = re.sub(r"^[^\w\"<\[]+", "", text)     # leading spinner debris
+    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"\s+([.,?!;:])", r"\1", text)
+    text = re.sub(r'"\s+', '"', text)
+    return re.sub(r'\s+"', '"', text)
+
+
+def _posix_cmd(cmd):
+    """Wrap an argv in `setsid script -qec ...` so the child gets a pty and cannot be stopped."""
+    import shlex
+    inner = " ".join(shlex.quote(c) for c in cmd)
+    return ["setsid", "script", "-qec", inner, "/dev/null"]
 
 
 def strip_les_noise(text, prompt="The sky is"):
     body = text.split("[ Prompt:")[0]
-    body = LES_LINE.sub("", body)
+    if POSIX:                        # pty merges stderr: telemetry lands mid-word
+        body = _pty_clean(body)
     lines = body.splitlines()
     start = 0
     for i, line in enumerate(lines):
@@ -53,6 +80,18 @@ def strip_les_noise(text, prompt="The sky is"):
             continue
         keep.append(line)
     out = "".join(keep)
+    if out.strip() and not POSIX:
+        return out
+    # POSIX: the banner sits after the "Loading model" line on Windows but before the chat
+    # prompt on Linux, so cut from the prompt echo instead of trusting the banner offset.
+    marker_idx = body.rfind("> " + prompt)
+    if marker_idx != -1:
+        tail = body[marker_idx + 2 + len(prompt):]
+        cleaned = "".join(l for l in tail.splitlines()
+                          if not NOISE.search(l) and ".gguf" not in l
+                          and "/exit" not in l and "Ctrl+C" not in l)
+        if cleaned.strip():
+            return _pty_clean(cleaned) if POSIX else cleaned
     if out.strip():
         return out
     # Fallback for builds that do not print "Loading model" (e.g. the Linux binary):
@@ -70,6 +109,9 @@ def generate(model, extra, env_extra, n, tag, batch):
     env = dict(os.environ)
     env.update(env_extra)
     cmd = [CLI, "-m", model] + PINNED + ["-b", str(batch), "-n", str(n)] + extra
+    if POSIX:
+        cmd = cmd[:3] + ["-st"] + cmd[3:] if "-st" not in cmd else cmd
+        cmd = _posix_cmd(cmd)
     p = subprocess.run(cmd, input="/exit\n", capture_output=True, text=True,
                        encoding="utf-8", errors="replace", env=env)
     log = (p.stdout or "") + (p.stderr or "")
@@ -113,6 +155,15 @@ def main():
     les = generate(LES, ["--moe-slot-bank", str(a.les_cache)], les_env, a.n, "les", a.batch)
 
     common = 0
+    if not base or not les:
+        # 0-byte output is not "two different answers", it is a dead instrument: the usual
+        # cause on Windows is a CLI whose DLLs are not on PATH (STATUS_DLL_NOT_FOUND), on Linux
+        # a non-TTY stdout. Reporting this as DIVERGED hides a setup bug behind a verdict.
+        print("baseline    : %d chars (resident mmap)" % len(base))
+        print("les         : %d chars (streamed, cache %d, prefetch %d)"
+              % (len(les), a.les_cache, a.prefetch))
+        print("verdict     : BROKEN  empty output - check toolchain on PATH / pty, not the model")
+        return 5
     for x, y in zip(base, les):
         if x != y:
             break

@@ -29,6 +29,7 @@
 | 判据 | `读盘时间÷计算时间 > 10` **且** `可用内存 < 1.5×常驻` 才关预取 | 8 条件回归 0 冲突 |
 | Linux 可移植性 | 两枚补丁 `git apply --check` CLEAN、`git am` 干净落地；`ninja` **307/307** 通过；LES 路径给出 `total[decode] miss=5044 bytes=9148.8 MiB pread=14303 ms`、单层 1.2~3.9 GiB/s、`zerocopy 99.5%` | Ubuntu 24.04 / WSL2、gcc 13.3.0、ext4 NVMe、`version: 313 (3a51920)` |
 | Linux 低内存 regime | **LES 3.4 t/s vs 常驻 1.6 t/s（2.13×）**，主缺页 2.6 k vs 56 k（差 22 倍） | cgroup v1 `memory.limit_in_bytes=4 GiB`、`swappiness=0`、9.1 GB 模型、各 3 次取中位数；见 `docs/linux-lowmem-regime.md` |
+| 门禁在 Linux 端到端 | `acceptance` IDENTICAL（62 字符、PPL 18.8298 gap 0.000%）；`gate_ts` 8 次运行 `text_sha` 全 `0eca9d5c53ac9a84`，判决 **UNCERTAIN**（首 rep 冷读导致 `c32-nopf` 自重复性 47.9% > 25%） | 全链不是 selftest；UNCERTAIN 是装置拒绝把噪声平均成结论，`docs/xos-consistency.md` 末节 |
 
 **Linux 侧一并报的吞吐口径**（每格 3 次、`n=32`、`t=6`、遥测关）：内存充裕时（15 GB 可容纳 9.1 GB 模型、
 页缓存吃住）常驻 8.60 t/s、LES 4.30 t/s（−50%）；同机 Windows 常驻 9.60、LES 6.40（−33%）；
