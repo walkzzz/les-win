@@ -56,6 +56,16 @@ STORAGE_RATIO = 10.0
 MEM_RATIO = 1.5
 
 
+def _utf8_stdout() -> None:
+    """Windows 控制台默认 cp1252/charmap，直接打印中文会 UnicodeEncodeError。
+    CI 的 windows-latest 就栽在这上面（2026-12-19 run 50462445862），所以入口先改编码。"""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:  # noqa: BLE001 —— 老 Python 或被重定向的流，忽略即可
+            pass
+
+
 def decide(avail_gib: float, model_gib: float = MODEL_GIB, resident_gib: float = RESIDENT_GIB,
            read_anchor_mib: float = 414.0, compute_ms: float = COMPUTE_MS,
            bytes_per_token_mib: float = BYTES_PER_TOKEN_MIB) -> dict:
@@ -105,7 +115,8 @@ def decide(avail_gib: float, model_gib: float = MODEL_GIB, resident_gib: float =
 
 
 def selftest() -> int:
-    """6 条断言：判据映射不许悄悄改。"""
+    """7 条断言：判据映射不许悄悄改。"""
+    _utf8_stdout()
     cases = [
         # (avail, anchor, 期望 regime, 期望推荐, 期望预取)
         (32.0, 414, "roomy", "resident", "on (若用 LES)"),   # 3.8x，余量足
@@ -136,6 +147,7 @@ def main() -> int:
     ap.add_argument("--compute-ms", type=float, default=COMPUTE_MS)
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    _utf8_stdout()
 
     if a.selftest:
         return selftest()
