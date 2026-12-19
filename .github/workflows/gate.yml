@@ -1,6 +1,6 @@
 # 判决逻辑回归（不测模型）。
 # 完整测量需要 ~8.5 GiB 模型与构建产物，公共 runner 上跑不了；这里只守住"判决逻辑不许悄悄坏掉"
-# 这一层：干净/噪声/分叉/漂移/腿噪声/配置不一致/装置死亡/缺腿/冷态四例，共 12 例。
+# 这一层：acceptance/gate_ts 的 12 例、decide_config 的 7 条判据、studio 的两问逻辑。
 # 两个平台都跑，因为 2026-12-19 起 acceptance.py 有 POSIX 分支（pty 包装、噪声清理、BROKEN 判据），
 # 只在 Windows 上跑就测不到那条路径。
 name: gate-selftest
@@ -10,11 +10,15 @@ on:
     paths:
       - 'scripts/gate_ts.py'
       - 'scripts/acceptance.py'
+      - 'scripts/decide_config.py'
+      - 'studio/gate_logic.py'
       - '.github/workflows/gate.yml'
   pull_request:
     paths:
       - 'scripts/gate_ts.py'
       - 'scripts/acceptance.py'
+      - 'scripts/decide_config.py'
+      - 'studio/gate_logic.py'
   workflow_dispatch:
 
 jobs:
@@ -32,3 +36,9 @@ jobs:
       - name: verdict logic selftest (12 cases, no model)
         working-directory: scripts
         run: python gate_ts.py --selftest
+      - name: decision-table selftest (7 regimes, no model)
+        working-directory: scripts
+        run: python decide_config.py --selftest
+      - name: space logic selftest (memory gate + 3 regimes)
+        working-directory: studio
+        run: python -c "import gate_logic as g; assert g.choose_selftest(), 'space logic drift'; print('space logic ok')"
