@@ -53,6 +53,7 @@ python scripts/gate_ts.py --selftest     # 12 例判决逻辑，退出码 0
 | Linux 可移植 | 两补丁 CLEAN 落地、`ninja` 307/307；LES 单层 1.2~3.9 GiB/s、`zerocopy 99.5%` | Ubuntu 24.04/WSL2、gcc 13.3、ext4 NVMe |
 | 跨 OS 一致性 | **同平台相同、跨平台不同**：Win 136 字符 / Linux 141 字符，第 61 字符分叉 | 同一颗 CPU、同一组 flags，只换编译器（MinGW 15.2 vs gcc 13.3） |
 | Linux 低内存 | LES **3.4 t/s** vs 常驻 **1.6 t/s**（2.13×），主缺页 2.6 k vs 56 k | cgroup 4 GiB 限内存、9.1 GB 模型装不下、各 3 次取中位数 |
+| 紧内存开预取（反事实） | 同 4 GiB 下开预取 16 → **0.8 t/s（慢 4.25×）**，缺页 88 k（关预取 2.6 k 的 34 倍） | 判据"可用内存 < 1.5×常驻就关预取"的物理依据：符号由内存决定 |
 
 内存充裕时方向相反（Linux 常驻 8.60 / LES 4.30 t/s）——所以口径是：**LES 不是更快，是内存装不下时更不烂。**
 
