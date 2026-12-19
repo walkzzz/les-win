@@ -207,6 +207,15 @@ Get-ChildItem \*.py | ForEach-Object {
 
 5. **空输出会伪装成"完美一致"。** 新 shell 里没把 `D:\les\toolchain\mingw64\bin` 放进 PATH，`llama-cli` 会因缺 DLL 瞬间退出（退出码 `-1073741511`），8 次运行全返回空串——于是 `text_sha` 全等、极差 0，门禁判 PASS。`gate_ts.py` 已加 R0 装置自检（`--version` 起不来就退出码 5、不写报告）、空输出判 FAIL、自己前置 PATH。**手写脚本时也要照抄这三条**，否则你测到的"一致"可能只是"什么都没跑"。
 
+6. **同一个常数会漂成两个值。** 每 token 专家读取量曾在公开面上写成 `51.3 MB`（正确是 `644 MiB`，cap32），
+   叠加旧版"与门"判据，低带宽格子会被误判成"开预取"。现在 CI 会同时跑 `decide_config --selftest`、
+   `studio` 的 `choose_selftest()`，notebook 第 4 节也带断言；改这个数要四处一起改（`notes/01`、
+   `scripts/judge_prefetch.py`、`studio/gate_logic.py`、notebook）。
+
+7. **创空间上传 ≠ 生效。** 文件列表里 `app.py` 的 sha 已经是新的，容器仍跑旧代码；平台没有开放重启接口
+   （`restart`/`start`/`stop`/`deploy` 全 404）。改完要在网页上点「重启」，或等空闲休眠后自然重建；
+   验收口径是 app host 的 `/config` 字节数与内容特征，不是仓库里的文件 sha。见 `docs/decision-table.md` §五。
+
 
 
 ***
