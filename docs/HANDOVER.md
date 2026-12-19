@@ -232,7 +232,7 @@ Get-ChildItem \*.py | ForEach-Object {
 
 * **三个新踩的坑（Linux 侧会反复咬人）。** ① Linux 下非 TTY 的 `llama-cli` 不往 stdout 写正文，管道进 `wc` 只会看到 0 字节，必须 `script -qec "..." /dev/null` 给 pty；② 本构建**不支持 `-no-cnv`**，报错 82 字符会被比对逻辑当成"IDENTICAL"——假绿，单轮请用 `-st`；③ prompt 会被回显两次（`> The sky is` 与模型自己引用的 `"The sky is"`），用 `rfind` 锚定会截掉前半句。另外 `LLAMA_MOE_LOG_EVERY_STEP=1` 会吃掉一半吞吐（Windows 6.4 → 2.5 t/s），**测吞吐必须关遥测并在数字旁标注**。
 
-* **低内存 regime 已在 Linux 复现（`docs/linux-lowmem-regime.md`）。** cgroup v1 `memory.limit_in_bytes=4 GiB` + `swappiness=0` 把 9.1 GB 模型挤出页缓存后：**LES 3.4 t/s vs 常驻 1.6 t/s（2.13×）**，主缺页 2.6 k vs 56 k（22 倍）。方向与 `notes/04` 一致，且机理（缺页数）能直接看到。**限制：cgroup 限的是页缓存不是带宽**，WSL 只有 cgroup v1 且**没有 v2 的 `io` 控制器**，"内核级限速模拟手机闪存"这条路仍然不通。另：`script -qec` 在脱离终端的后台脚本里会被 SIGTTIN 停住（状态 `T`、load 0.06、输出 0 字节），必须 `setsid` + `< /dev/null`——第一次为此白等 15 分钟。
+* **低内存 regime 已在 Linux 复现（`docs/linux-lowmem-regime.md`）。** cgroup v1 `memory.limit_in_bytes=4 GiB` + `swappiness=0` 把 9.1 GB 模型挤出页缓存后：**LES 3.4 t/s vs 常驻 1.6 t/s**，主缺页 2.6 k vs 56 k（22 倍）。方向与 `notes/04` 一致，且机理（缺页数）能直接看到。**但同日复测同格只有 2.0 对 1.7**（`docs/linux-memsweep.md` 批 5/6），所以对外只写"LES 不劣于常驻"。**限制：cgroup 限的是页缓存不是带宽**，WSL 只有 cgroup v1 且**没有 v2 的 `io` 控制器**，"内核级限速模拟手机闪存"这条路仍然不通。另：`script -qec` 在脱离终端的后台脚本里会被 SIGTTIN 停住（状态 `T`、load 0.06、输出 0 字节），必须 `setsid` + `< /dev/null`——第一次为此白等 15 分钟。
 
 * **Android 能编不能跑。** NDK 27.2 + `ANDROID_PLATFORM=android-28` 已把 `llama-cli` 与 `libllama*.so` 交叉编译出来（API 24 会因 `vendor/sheredom/subprocess.h` 要 `posix_spawn_file_actions_*` 而失败）；但本机 SDK **没有 emulator 二进制**，且 9.1 GB 模型远大于模拟器/真机可用内存，所以只到"可移植性冒烟"，**不能给任何吞吐结论**。HarmonyOS 侧同理，native 工具链尚未验证。
 
@@ -264,7 +264,7 @@ Get-ChildItem \*.py | ForEach-Object {
 
 * 吞吐章节现在可以并列两条盘：HDD 冷态 0.80 t/s（下界）、NVMe 冷态 3.9~5.8 t/s（端侧可达区间），中间用带宽判据串起来。别再只报 7.7 的 hold 表 —— 那组是 HDD 上的受限值，换到闪存上会好 10 倍以上（`notes/03` 第四、五节）
 
-* 判据是"内存一条线"，别再用"带宽单条件"：**`可用内存 < 0.75 × resident` 关预取**，`< 0.6 × resident` 才换 LES（`docs/linux-memsweep.md`）。带宽（`ratio = 读盘 ÷ 计算`）只用来解释"盘多慢、收益多大"，不参与开关判定——2026-12-18 争抢扫描（压到 274 MiB/s 仍是 +10%）说明带宽单项压不出负收益；2026-12-19 的 6~14 GiB 扫描又把旧的 1.5× 线推翻（8~10 GiB 开预取其实中性）。**0.75 与 0.6 都是插值**，见 `docs/decision-table.md` §二
+* 判据是"内存一条线"，别再用"带宽单条件"：**`可用内存 < 0.5 × resident` 关预取**，`< 0.6 × resident` 才换 LES（`docs/linux-memsweep.md` 七批）。带宽（`ratio = 读盘 ÷ 计算`）只用来解释"盘多慢、收益多大"，不参与开关判定。**0.5 与 0.6 都是插值**；0.75 那一版已被推翻（当初"6 GiB −26%"的对照里 bank 48 对 64，减出来的不是预取），详见 `docs/decision-table.md` §二/§四
 
 * 报预取收益必须 ABBA 交替。单次"开→关"扫描给出的 +113%（争抢）与 −70%（争抢+hold）在换顺序后都能反号，纯次序效应。hold 内存这个代理本身也不稳：同一格隔一轮会话能从 4.00 变 5.30、从 1.65 变 0.80（`notes/03` 4.1、5.3）。**能报符号，别报点值。**
 

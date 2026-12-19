@@ -10,17 +10,18 @@
     python scripts/decide_config.py --avail-gib 10 --read-anchor-mib 414
     python scripts/decide_config.py --selftest
 
-两问、两条阈值（都由实测定，见 docs/linux-memsweep.md）：
+两问、两条阈值（都由实测定，见 docs/linux-memsweep.md 的七批扫描）：
 
-    第一问：关预取  <=>  可用内存 < 0.75 × 常驻        （4 GiB −76%、6 GiB −26% 为负；8~10 GiB 中性）
+    第一问：关预取  <=>  可用内存 < 0.5 × 常驻        （唯一反复为负的是 4 GiB = 0.47×）
     第二问：
-        >= 1.5× 常驻  -> 常驻（有余量；15 GiB 实测 8.6 t/s）
-        1.0~1.5×      -> 常驻（10 GiB 实测 4.8 t/s，LES 2.5）
-        0.6~1.0×      -> 打平（6 GiB 2.7 对 2.7；8 GiB 2.9 对 2.9），默认常驻
-        < 0.6×       -> LES（4 GiB：3.4 对 1.6 = 2.13×），且预取必须关
+        >= 1.5× 常驻  -> 常驻（有余量；15 GiB 批 6：常驻 4.7 对 LES 4.1）
+        1.0~1.5×      -> 常驻（10 GiB 批 1：常驻 4.8，LES 2.5）
+        0.6~1.0×      -> 打平（6/7/8 GiB；6/7 GiB 的 ABBA 批四配置 1.4~2.2），默认常驻
+        < 0.6×       -> LES（5 GiB 批 3：3.8 对 1.3；4 GiB 复测不复现 2.13×）
 
-`0.6` 与 `0.75` 都是**插值**：0.6 取 0.47× 与 0.71× 的几何中点；0.75 取"6 GiB 为负、8 GiB 中性"之间。
-报告里必须写明这一点，别把插值说成测量值。
+`0.6` 与 `0.5` 都是**插值**：0.6 夹在 5 GiB（0.59×，LES 胜）与 7 GiB（0.83×，常驻胜）之间；
+0.5 夹在 4 GiB（0.47×，负）与 5 GiB（0.59×，正）之间。报告里必须写明这一点。
+批次漂移：同一 (限制, 配置) 跨批最多差 2.8×（7 GiB 常驻 5.6 -> 2.2），跨批绝对值不可比。
 
 **常驻口径（一处必须钉死的数）**：判据里的"常驻"统一取**模型文件 + slot 表 = 8.48 GiB**
 （9 115 883 936 B ≈ 8.49 GiB）。进程实测 RSS 是 12.7 GiB（含 KV 与缓冲），二者数值上恰好是
@@ -42,9 +43,11 @@ MEASURED = {
     "lin-fits": {"tps": (4.2, 5.6), "resident": (4.2, 5.6), "les": (2.3, 3.4), "les_pf": (2.5, 3.4),
                  "src": "docs/linux-memsweep.md：cgroup 10 GiB，n=5"},
     "lin-tie": {"tps": (2.3, 4.4), "resident": (2.3, 4.4), "les": (2.2, 3.7), "les_pf": (2.0, 3.6),
-                "src": "docs/linux-memsweep.md：cgroup 6~8 GiB，n=3~5"},
-    "lin-overflow": {"tps": (1.5, 2.2), "resident": (1.5, 2.2), "les": (2.8, 3.5), "les_pf": (0.7, 0.9),
-                     "src": "docs/linux-lowmem-regime.md：cgroup 4 GiB / 9.1 GB 模型 / 3 次"},
+                "src": "docs/linux-memsweep.md：cgroup 6~8 GiB 批 1/2 n=5；ABBA 批 1.4~2.2"},
+    "lin-overflow": {"tps": (1.4, 2.0), "resident": (1.4, 2.0), "les": (1.5, 3.4), "les_pf": (1.2, 2.6),
+                     "src": "docs/linux-memsweep.md 批 5/6：cgroup 4 GiB，n=3；2.13× 未复现"},
+    "lin-5g": {"tps": (1.3, 2.1), "resident": (1.3, 2.1), "les": (1.9, 4.1), "les_pf": (4.0, 4.1),
+               "src": "docs/linux-memsweep.md 批 3：cgroup 5 GiB，n=3"},
 }
 
 MODEL_GIB = 9.1          # MiniCPM5-15B-A2.5B-Q4_K_M 的实际字节数
@@ -57,7 +60,7 @@ BYTES_PER_TOKEN_MIB = 644.0   # LES 每 token 专家读取量（NVMe 实测 643.
 STORAGE_RATIO = 10.0     # 读盘/计算；只解释"盘多慢"，不决定"换不换 LES"
 MARGIN_RATIO = 1.5       # "有余量"
 LES_WIN_RATIO = 0.6      # LES 明确占优（插值）
-PF_OFF_RATIO = 0.75      # 预取该关（插值）
+PF_OFF_RATIO = 0.5       # 预取该关（0.47× 与 0.59× 之间，插值）
 
 
 def _utf8_stdout() -> None:
@@ -101,11 +104,14 @@ def decide(avail_gib: float, model_gib: float = MODEL_GIB, resident_gib: float =
         note = ("两者打平：默认选常驻——少一个变体、少一份风险。只有需要把内存让给别的进程时才换 LES。")
     elif storage_bound:
         regime = "overflow-storage"
-        pick, expect, cell = "les-nopf", "les", "lin-overflow"
-        prefetch = "off"
+        cell = "lin-5g" if x >= PF_OFF_RATIO else "lin-overflow"
+        pick, expect = ("les-nopf", "les") if prefetch_off else ("les-pf", "les")
+        prefetch = "off" if prefetch_off else "on"
         caveat = None
-        note = ("装不下且盘主导：选 LES 且**关预取**。同 4 GiB 预算开预取 16 实测 0.8 t/s，"
-                "比关预取慢 4.25 倍，主缺页 88 k 对 2.6 k。")
+        note = ("装不下且盘主导：只有 LES 能活。"
+                + ("预取在此档为负（4 GiB 开 16 实测 0.8/1.6 t/s，关预取 3.4/2.0），必须关。"
+                   if prefetch_off else
+                   "预取在此档实测不劣（5 GiB 同 bank +24%），保持开。"))
     else:
         regime = "overflow-compute"
         pick, expect, cell = "les-pf", "les", "lin-overflow"
@@ -133,7 +139,8 @@ def selftest() -> int:
         (15.0, 414, "roomy", "resident", "on (若用 LES)"),
         (10.0, 414, "fits", "resident", "on"),
         (8.0, 414, "tie", "resident", "on"),
-        (6.0, 414, "tie", "resident", "off"),          # 0.71x：打平但预取为负
+        (6.0, 414, "tie", "resident", "on"),           # 0.71x：打平；预取符号三批互斥，按 0.5x 线判开
+        (5.0, 414, "overflow-storage", "les-pf", "on"),   # 0.59x：换 LES，预取翻正
         (4.0, 414, "overflow-storage", "les-nopf", "off"),
         (4.0, 3000, "overflow-compute", "les-pf", "on"),
         (32.0, 80, "roomy", "resident", "on (若用 LES)"),

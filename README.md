@@ -26,22 +26,29 @@
 | 读锚点 | 顺序热 4719 ／ 冲刷后立即 1025 ／ 静置 25 s 1466 ／ 随机 2 MiB QD1 414 MiB/s | NVMe 1.9 TB |
 | 预取收益 | 暖态 cap32 **+28%**，cap48 **+1%**（噪声） | 冷态符号见 `notes/03` 4.2，已撤回首轮的 +16% |
 | 争抢下预取 | 带宽压到 274 MiB/s（−93%）仍是 **+10%** | 说明"带宽单项"压不出负收益 |
-| 判据 | `可用内存 < 0.75×常驻` 才关预取；`< 0.6×` 才换 LES（两阈值均为插值） | 4/6/8/10/15 GiB 五格实测；旧版「比值>10 **且** <1.5×」被 8~10 GiB 的中性结果推翻，见 `docs/linux-memsweep.md` |
+| 判据 | `可用内存 < 0.5×常驻` 才关预取；`< 0.6×` 才换 LES（两阈值均为插值） | 4/5/6/7/8/10/15 GiB 七批实测；旧版「比值>10 **且** <1.5×」与「<0.75× 关预取」都被后续实验推翻，见 `docs/linux-memsweep.md` |
 | Linux 可移植性 | 两枚补丁 `git apply --check` CLEAN、`git am` 干净落地；`ninja` **307/307** 通过；LES 路径给出 `total[decode] miss=5044 bytes=9148.8 MiB pread=14303 ms`、单层 1.2~3.9 GiB/s、`zerocopy 99.5%` | Ubuntu 24.04 / WSL2、gcc 13.3.0、ext4 NVMe、`version: 313 (3a51920)` |
-| Linux 低内存 regime | **LES 3.4 t/s vs 常驻 1.6 t/s（2.13×）**，主缺页 2.6 k vs 56 k（差 22 倍）；同一预算下**开预取 16 反而只有 0.8 t/s（慢 4.25×），缺页 88 k** | cgroup v1 `memory.limit_in_bytes=4 GiB`、`swappiness=0`、9.1 GB 模型、各 3 次取中位数；见 `docs/linux-lowmem-regime.md` |
+| Linux 低内存 regime | 首次（2026-12-19 上午）**LES 3.4 t/s vs 常驻 1.6 t/s**，主缺页 2.6 k vs 56 k；同日复测同格只有 **2.0 对 1.7**（见下条"内存扫描"） | cgroup v1 `memory.limit_in_bytes=4 GiB`、`swappiness=0`、9.1 GB 模型、各 3 次取中位数；见 `docs/linux-lowmem-regime.md` |
 | 门禁在 Linux 端到端 | `acceptance` IDENTICAL（62 字符、PPL 18.8298 gap 0.000%）；`gate_ts` 8 次运行 `text_sha` 全 `0eca9d5c53ac9a84`，判决 **UNCERTAIN**（首 rep 冷读导致 `c32-nopf` 自重复性 47.9% > 25%） | 全链不是 selftest；UNCERTAIN 是装置拒绝把噪声平均成结论，`docs/xos-consistency.md` 末节 |
-| 判决表（可执行） | `scripts/decide_config.py`：给定可用内存 + 读锚点，输出 regime（roomy / tight-fits / overflow-storage / overflow-compute）、推荐配置、预取开关与**带出处的区间**；窄带与未测格显式标「外推，不是该档测量值」 | 判据与 `gate_ts.py`、`studio/gate_logic.py` 同源；7 条 `--selftest` 进 CI；见 `docs/decision-table.md` |
-| 内存扫描（6~14 GiB） | 换班点在 **4~6 GiB**：4 GiB LES 3.4 对常驻 1.6（2.13×）、6 GiB 2.7 对 2.7、8 GiB 2.9 对 2.9（打平）、**10 GiB 常驻 4.8 对 2.5**、12 GiB 6.85 对 1.9；主缺页在 10 GiB 从 8 k 掉到 **130** | cgroup v1 限内存、swappiness=0、每次 drop_caches、6/8/10 GiB 各 n=5（12/14 GiB n=2）；见 `docs/linux-memsweep.md` |
+| 判决表（可执行） | `scripts/decide_config.py`：给定可用内存 + 读锚点，输出 regime（roomy / tight-fits / overflow-storage / overflow-compute）、推荐配置、预取开关与**带出处的区间**；窄带与未测格显式标「外推，不是该档测量值」 | 判据与 `gate_ts.py`、`studio/gate_logic.py` 同源；9 条 `--selftest` 进 CI；见 `docs/decision-table.md` |
+| 内存扫描（4~15 GiB，七批） | 换班点夹在 **5~7 GiB**：5 GiB LES 3.8 对常驻 1.3、7 GiB 常驻 5.6 对 LES 4.7（区间不重叠）、6/8 GiB 打平、**10 GiB 常驻 4.8 对 2.5**；主缺页在 10 GiB 从 8 k 掉到 **130**。**4 GiB 的 2.13× 未复现**（复测 LES 2.0 对 1.7）。**预取解耦后符号翻转**：同 bank 下 5 GiB +24%、8 GiB +23%、15 GiB +91%，6 GiB 三批互斥 ⇒ 关预取线从 0.75× 收到 0.5× | cgroup v1 限内存、swappiness=0、每次 drop_caches；6/8/10 GiB n=5、5/7 GiB n=3、6/7 GiB 另有 ABBA 批；见 `docs/linux-memsweep.md` |
+| 批次漂移 | 同 (内存, 配置) 跨批最多差 **2.8×**（7 GiB 常驻 5.6 → 2.2） | 因此表格按批分块、跨批只比方向，不比起绝对值 |
 
 **Linux 侧一并报的吞吐口径**（每格 3 次、`n=32`、`t=6`、遥测关）：内存充裕时（15 GB 可容纳 9.1 GB 模型、
 页缓存吃住）常驻 8.60 t/s、LES 4.30 t/s（−50%）；同机 Windows 常驻 9.60、LES 6.40（−33%）；
-**把 cgroup 压到 4 GiB 让模型装不下之后方向反转**：LES 3.4 t/s vs 常驻 1.6 t/s（2.13×），主缺页差 22 倍。
+**把 cgroup 压到 4 GiB 让模型装不下之后方向反转**：LES 3.4 t/s vs 常驻 1.6 t/s，主缺页差 22 倍；
+同日复测同格只剩 2.0 对 1.7（区间重叠），所以这一格只能报"不劣于"，不能报倍数。
 一句话：LES 不是"更快"，是"内存装不下时更不烂"。旧数字 2.5~2.9 t/s 是开着
 `LLAMA_MOE_LOG_EVERY_STEP=1` 测的，已作废。
 
-**判据的反面也测了**：同样 4 GiB 里开预取 16，只有 **0.8 t/s（比关预取慢 4.25×）**，主缺页 88 k 是关预取的
-34 倍——预取把待用页踢出去、再把自己刚踢掉的读回来。所以"可用内存低于 0.75×常驻就关预取"不是经验规则，
-符号由内存决定：松内存 + 带宽紧时预取 +28%，紧内存时 −76%。
+**判据的反面也测了，而且被自己推翻过一次**：4 GiB 里开预取 16，第一次只剩 **0.8 t/s**（关预取 3.4），
+同日复测是 1.6 对 2.0——方向一致、幅度差 5 倍。把 slot bank 固定（都 64）之后，5/8 GiB 的预取是
+**+24% / +23%**、15 GiB 是 **+91%**，只有 4 GiB 仍为负。所以"内存低于 0.75× 就关预取"这条线是错的，
+收到 **0.5×**，只守 4 GiB 那一格。
+
+**一张表里最容易骗人的是批**：同一个 (内存, 配置)，批 3 测 7 GiB 常驻是 5.6 t/s，批 7 的 ABBA 只有 2.2。
+所以本仓所有内存表都按批分块；跨批只允许比方向，谁要是把两次不同批次的中位数相减得出"19% 提升"，
+那不是发现，是排班。
 
 **一处必须一起报的坑**：默认 PPL 考卷是同一句重复，`-c 512` 得 1.8184、`-c 1024` 得 **1.0013**——分数掉 45%
 只因重复句被锁定。换 12 002 字散文后四格全 **18.1383**。所以绝对 PPL 必须连考卷一起报。
@@ -80,14 +87,14 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 | 路径 | 内容 |
 |---|---|
 | `patches/` | `0001` 移植（MinGW 可移植性 / CPU alloc-only buft），`0002` 流式时关 CPU 权重重排 |
-| `scripts/` | 判据查表 `decide_config.py`、内存扫描汇总 `mem_sweep_summary.py`、门禁 `gate_ts.py`、追踪分析 `analyze_trace.py`、冷/暖比 `cold_ratio.py`、低内存 `lowmem_cold.py`、判据回归 `judge_prefetch.py`、预取 ABBA `prefetch_hold.py`、发布 `publish_modelscope.py`、跨 OS 对撞 `xos_compare.py` 与复跑汇总 `xos_bench_summary.py`，以及历史探针 |
+| `scripts/` | 判据查表 `decide_config.py`、内存扫描汇总 `mem_sweep_summary.py`、门禁 `gate_ts.py`、追踪分析 `analyze_trace.py`、冷/暖比 `cold_ratio.py`、低内存 `lowmem_cold.py`、判据回归 `judge_prefetch.py`、预取 ABBA `prefetch_hold.py`、发布 `publish_modelscope.py`、跨 OS 对撞 `xos_compare.py` 与复跑汇总 `xos_bench_summary.py`，`linux-sweep/` 七批扫描脚本，以及历史探针 |
 | `notebooks/` | `les_gate_repro.ipynb`：12 例判决逻辑回归 + 读回真实门禁报告 + 判据相图，不需要模型 |
 | `studio/` | 魔搭创空间源码：`app.py`（Gradio，**两问**：要不要开预取 / 该不该用 LES）+ `gate_logic.py`（纯函数，可单测，`choose_selftest()` 进 CI） |
 | `modelscope/` | 模型侧模型卡 |
 | `notes/` | 01 构建与基线 · 02 上游反馈草稿 · 03 换盘与复现 · 04 测量装置加固（6.1~6.13） |
 | `evidence/` | 原始 JSON/日志：九轮门禁报告、冷/暖比、低内存、PPL 考卷对照、`xos/`（跨 OS 四跑日志 + `summary.json` + 对撞输出），附 `CHECKSUMS.txt` |
-| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法、`xos-consistency.md` 跨 OS 一致性实测、`linux-lowmem-regime.md` 4 GiB 下的反超实验、`android-smoke.md` 安卓侧"能编不能跑"的边界、`decision-table.md` 判决表与一处已修的公开错误、`linux-memsweep.md` 6~14 GiB 扫描 |
-| `.github/workflows/gate.yml` | CI 只守逻辑（12 + 7 + 两问自测），不测模型；Windows 与 Linux 双平台 |
+| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法、`xos-consistency.md` 跨 OS 一致性实测、`linux-lowmem-regime.md` 4 GiB 下的首次反超实验（复测未复现，已标注）、`android-smoke.md` 安卓侧"能编不能跑"的边界、`decision-table.md` 判决表与两轮被推翻的公开错误、`linux-memsweep.md` 4~15 GiB 七批扫描（含 bank 解耦与 ABBA） |
+| `.github/workflows/gate.yml` | CI 只守逻辑（12 + 9 + 两问自测），不测模型；Windows 与 Linux 双平台 |
 
 ## 我们特意没做的事
 
