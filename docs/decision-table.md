@@ -30,7 +30,7 @@
 | x < 0.6 且 storage_bound | `overflow-storage` | LES（slot bank） | **x < 0.5 才关** | 5 GiB：LES 3.8 对常驻 1.3（区间重叠，只认方向）；4 GiB：2.0 对 1.7 |
 | x < 0.6 且非 storage_bound | `overflow-compute` | LES | 开 | **未满额测量**，方向来自 NVMe 侧 +9%~+38% |
 
-这张表在 2026-12-19 的七批扫描（`docs/linux-memsweep.md`）之后改过三处，都是被数据推翻的：
+这张表在 2026-12-19 的八批扫描（`docs/linux-memsweep.md`）之后改过三处，都是被数据推翻的：
 
 1. **"装不下就换 LES"太粗。** 实测 6~8 GiB（0.71×、0.94×）两者打平，所以加了 `tie` 档并默认选常驻；
    换班点由 5 GiB（0.59×，LES 胜）与 7 GiB（0.83×，常驻胜，区间不重叠）夹住，取 **0.6×**。

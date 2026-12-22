@@ -1,0 +1,69 @@
+
+Loading model... |-[les] init pack=on pack_layers=27/27 bank=48 shared=on experts=160 io_threads=4 stride0=2039808 preadv=on park_window=on
+[les] lookahead-prefetch: off (LLAMA_MOE_LOOKAHEAD_PREFETCH=0)
+[les] decode-cache: off（设 LLAMA_MOE_DECODE_WINDOW 开启，留空=按 bank 自动取最大）
+\|[les] init pack=on pack_layers=27/27 bank=48 shared=on experts=160 io_threads=4 stride0=2039808 preadv=on park_window=on
+[les] lookahead-prefetch: off (LLAMA_MOE_LOOKAHEAD_PREFETCH=0)
+[les] decode-cache: off（设 LLAMA_MOE_DECODE_WINDOW 开启，留空=按 bank 自动取最大）
+/-[les] layer l=1 tok=2 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=39.4ms pread_sum=150.4ms pread_max=12.7ms bytes=31.1MiB par=3.82
+\|/-\|/-\[les] layer l=13 tok=2 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=67.6ms pread_sum=260.7ms pread_max=33.2ms bytes=27.0MiB par=3.86
+|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/[les] layer l=27 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=527.6ms pread_sum=2072.9ms pread_max=249.3ms bytes=31.1MiB par=3.93
+[les] decode #0 tok=2 used=16 layers=27 unique/l=16 miss=436 hit=0 pack=27/27 nth=4 pread_wall=5245ms pread_sum=20211ms bytes=790MiB par=3.85 io=151MiB/s readall=790MiB calls=436 realio=151MiB/s span=1 pmgmt=4718.1ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=434 avg_run=1.0 max_run=2 zerocopy=100%
+-\| 
+
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b313-3a51920
+model      : MiniCPM5-15B-A2.5B-Q4_K_M-les.gguf
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+[1m[32m
+> The sky is
+[0m
+|[les] layer l=1 tok=3 used=16 unique=41 miss=41 hit=0 pack=1 nth=4 pread_wall=47.5ms pread_sum=178.4ms pread_max=9.6ms bytes=79.8MiB par=3.75
+-\|[les] layer l=13 tok=3 used=16 unique=20 miss=20 hit=0 pack=1 nth=4 pread_wall=15.5ms pread_sum=54.1ms pread_max=12.8ms bytes=33.8MiB par=3.48
+/-\|/-\|/-\[les] prefill #2 tok=3 used=16 layers=26 unique/l=24 miss=633 hit=0 pack=26/26 nth=4 pread_wall=1184ms pread_sum=3883ms bytes=1148MiB par=3.28 io=970MiB/s readall=1228MiB calls=674 realio=1037MiB/s span=2 pmgmt=1711.9ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=671 avg_run=1.0 max_run=2 zerocopy=100%
+|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\[les] prefill #3 tok=3 used=16 layers=26 unique/l=37 miss=968 hit=0 pack=26/26 nth=4 pread_wall=3866ms pread_sum=14869ms bytes=1753MiB par=3.85 io=453MiB/s readall=1747MiB calls=965 realio=452MiB/s span=1 pmgmt=3866.9ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=960 avg_run=1.0 max_run=2 zerocopy=100%
+|/-\|/-\|/-\|/-\|/-\[les] prefill #4 tok=3 used=16 layers=26 unique/l=30 miss=778 hit=0 pack=26/26 nth=4 pread_wall=1846ms pread_sum=6854ms bytes=1408MiB par=3.71 io=763MiB/s readall=1398MiB calls=773 realio=758MiB/s span=1 pmgmt=1846.3ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=765 avg_run=1.0 max_run=2 zerocopy=100%
+|/-\|/-\|/-\|/-\|/-\|/-\|[les] layer l=27 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=390.8ms pread_sum=1448.9ms pread_max=184.9ms bytes=31.1MiB par=3.71
+[les] decode #0 tok=3 used=16 layers=27 unique/l=31 miss=832 hit=0 pack=27/27 nth=4 pread_wall=2357ms pread_sum=8343ms bytes=1506MiB par=3.54 io=639MiB/s readall=1442MiB calls=799 realio=612MiB/s span=1 pmgmt=1966.4ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=794 avg_run=1.0 max_run=2 zerocopy=100%
+/ <think>[les] layer l=1 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=9.7ms pread_sum=28.2ms pread_max=8.3ms bytes=31.1MiB par=2.89
+[les] layer l=13 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=15.0ms pread_sum=45.2ms pread_max=13.4ms bytes=27.0MiB par=3.01
+[les] layer l=27 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=221.3ms pread_sum=851.1ms pread_max=158.0ms bytes=31.1MiB par=3.85
+[les] decode #1 tok=1 used=16 layers=27 unique/l=16 miss=432 hit=0 pack=27/27 nth=4 pread_wall=722ms pread_sum=2184ms bytes=783MiB par=3.03 io=1085MiB/s readall=783MiB calls=432 realio=1085MiB/s span=1 pmgmt=891.6ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=430 avg_run=1.0 max_run=2 zerocopy=100%
+
+[les] layer l=1 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=11.1ms pread_sum=19.9ms pread_max=10.4ms bytes=31.1MiB par=1.80
+[les] layer l=13 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=2.2ms pread_sum=8.0ms pread_max=0.6ms bytes=27.0MiB par=3.57
+[les] layer l=27 tok=1 used=16 unique=16 miss=16 hit=0 pack=1 nth=4 pread_wall=287.5ms pread_sum=1126.6ms pread_max=244.3ms bytes=31.1MiB par=3.92
+[les] decode #2 tok=1 used=16 layers=27 unique/l=16 miss=432 hit=0 pack=27/27 nth=4 pread_wall=617ms pread_sum=1833ms bytes=783MiB par=2.97 io=1269MiB/s readall=783MiB calls=432 realio=1269MiB/s span=1 pmgmt=550.8ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=428 avg_run=1.0 max_run=2 zerocopy=100%
+We[les] decode #3 tok=1 used=16 layers=27 unique/l=16 miss=432 hit=0 pack=27/27 nth=4 pread_wall=520ms pread_sum=1326ms bytes=783MiB par=2.55 io=1505MiB/s readall=783MiB calls=432 realio=1505MiB/s span=1 pmgmt=675.4ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=426 avg_run=1.0 max_run=2 zerocopy=100%
+ need[les] decode #4 tok=1 used=16 layers=27 unique/l=16 miss=432 hit=0 pack=27/27 nth=4 pread_wall=374ms pread_sum=884ms bytes=783MiB par=2.36 io=2093MiB/s readall=783MiB calls=432 realio=2093MiB/s span=1 pmgmt=454.8ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=428 avg_run=1.0 max_run=2 zerocopy=100%
+ answer[les] decode #5 tok=1 used=16 layers=27 unique/l=16 miss=432 hit=0 pack=27/27 nth=4 pread_wall=470ms pread_sum=1283ms bytes=783MiB par=2.73 io=1666MiB/s readall=783MiB calls=432 realio=1666MiB/s span=1 pmgmt=452.8ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=430 avg_run=1.0 max_run=2 zerocopy=100%
+.[les] decode #6 tok=1 used=16 layers=27 unique/l=16 miss=432 hit=0 pack=27/27 nth=4 pread_wall=312ms pread_sum=651ms bytes=783MiB par=2.09 io=2511MiB/s readall=783MiB calls=432 realio=2511MiB/s span=1 pmgmt=374.1ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=431 avg_run=1.0 max_run=2 zerocopy=100%
+ User[les] decode #7 tok=1 used=16 layers=27 unique/l=16 miss=432 hit=0 pack=27/27 nth=4 pread_wall=375ms pread_sum=913ms bytes=783MiB par=2.44 io=2087MiB/s readall=783MiB calls=432 realio=2087MiB/s span=1 pmgmt=283.1ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=431 avg_run=1.0 max_run=2 zerocopy=100%
+ says[les] decode #8 tok=1 used=16 layers=27 unique/l=16 miss=432 hit=0 pack=27/27 nth=4 pread_wall=287ms pread_sum=661ms bytes=783MiB par=2.31 io=2731MiB/s readall=783MiB calls=432 realio=2731MiB/s span=1 pmgmt=370.4ms pfskip=0 pfwait=0/0.0ms pfread=0 pfpub=0 pfhit=0 pfpredict=0 pevsave=0 pevforced=0 pfcached=0 usedpf=0 runs=430 avg_run=1.0 max_run=2 zerocopy=100%
+[les] total[decode]: miss=7103 bytes=12865.7 MiB pread=63895ms
+ "The sky is" incomplete. Need[les] total[decode]: miss=10559 bytes=19126.7 MiB pread=73027ms
+ likely continue? We need respond maybe ask[les] total[decode]: miss=14015 bytes=25387.7 MiB pread=97661ms
+ clarification? We need infer maybe they want
+[35m
+[ Prompt: 1.2 t/s | Generation: 1.1 t/s ]
+[0m[les] park expert memory: 0 metal buffer(s)
+
+Exiting...
+[les] total[final]: miss=17039 bytes=30866.1 MiB pread=106712ms
+[les] merge-scan: experts=17039 runs=16932 avg_run=1.01 max_run=3 zerocopy=100.0% scatter_experts=0 syscalls=99.4% of current (avg read = 1.01 experts)

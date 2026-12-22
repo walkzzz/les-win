@@ -26,12 +26,12 @@
 | 读锚点 | 顺序热 4719 ／ 冲刷后立即 1025 ／ 静置 25 s 1466 ／ 随机 2 MiB QD1 414 MiB/s | NVMe 1.9 TB |
 | 预取收益 | 暖态 cap32 **+28%**，cap48 **+1%**（噪声） | 冷态符号见 `notes/03` 4.2，已撤回首轮的 +16% |
 | 争抢下预取 | 带宽压到 274 MiB/s（−93%）仍是 **+10%** | 说明"带宽单项"压不出负收益 |
-| 判据 | `可用内存 < 0.5×常驻` 才关预取；`< 0.6×` 才换 LES（两阈值均为插值） | 4/5/6/7/8/10/15 GiB 七批实测；旧版「比值>10 **且** <1.5×」与「<0.75× 关预取」都被后续实验推翻，见 `docs/linux-memsweep.md` |
+| 判据 | `可用内存 < 0.5×常驻` 才关预取；`< 0.6×` 才换 LES（两阈值均为插值） | 4/5/5.5/6/7/8/10/15 GiB 八批实测；旧版「比值>10 **且** <1.5×」与「<0.75× 关预取」都被后续实验推翻，见 `docs/linux-memsweep.md` |
 | Linux 可移植性 | 两枚补丁 `git apply --check` CLEAN、`git am` 干净落地；`ninja` **307/307** 通过；LES 路径给出 `total[decode] miss=5044 bytes=9148.8 MiB pread=14303 ms`、单层 1.2~3.9 GiB/s、`zerocopy 99.5%` | Ubuntu 24.04 / WSL2、gcc 13.3.0、ext4 NVMe、`version: 313 (3a51920)` |
 | Linux 低内存 regime | 首次（2026-12-19 上午）**LES 3.4 t/s vs 常驻 1.6 t/s**，主缺页 2.6 k vs 56 k；同日复测同格只有 **2.0 对 1.7**（见下条"内存扫描"） | cgroup v1 `memory.limit_in_bytes=4 GiB`、`swappiness=0`、9.1 GB 模型、各 3 次取中位数；见 `docs/linux-lowmem-regime.md` |
 | 门禁在 Linux 端到端 | `acceptance` IDENTICAL（62 字符、PPL 18.8298 gap 0.000%）；`gate_ts` 8 次运行 `text_sha` 全 `0eca9d5c53ac9a84`，判决 **UNCERTAIN**（首 rep 冷读导致 `c32-nopf` 自重复性 47.9% > 25%） | 全链不是 selftest；UNCERTAIN 是装置拒绝把噪声平均成结论，`docs/xos-consistency.md` 末节 |
 | 判决表（可执行） | `scripts/decide_config.py`：给定可用内存 + 读锚点，输出 regime（roomy / tight-fits / overflow-storage / overflow-compute）、推荐配置、预取开关与**带出处的区间**；窄带与未测格显式标「外推，不是该档测量值」 | 判据与 `gate_ts.py`、`studio/gate_logic.py` 同源；9 条 `--selftest` 进 CI；见 `docs/decision-table.md` |
-| 内存扫描（4~15 GiB，七批） | 换班点夹在 **5~7 GiB**：5 GiB LES 3.8 对常驻 1.3、7 GiB 常驻 5.6 对 LES 4.7（区间不重叠）、6/8 GiB 打平、**10 GiB 常驻 4.8 对 2.5**；主缺页在 10 GiB 从 8 k 掉到 **130**。**4 GiB 的 2.13× 未复现**（复测 LES 2.0 对 1.7）。**预取解耦后符号翻转**：同 bank 下 5 GiB +24%、8 GiB +23%、15 GiB +91%，6 GiB 三批互斥 ⇒ 关预取线从 0.75× 收到 0.5× | cgroup v1 限内存、swappiness=0、每次 drop_caches；6/8/10 GiB n=5、5/7 GiB n=3、6/7 GiB 另有 ABBA 批；见 `docs/linux-memsweep.md` |
+| 内存扫描（4~15 GiB，八批） | 换班点夹在 **5.5~7 GiB**：5 GiB LES 3.8 对常驻 1.3、7 GiB 常驻 5.6 对 LES 4.7（区间不重叠）；批 8 复测 5.5 GiB 平手、6/7 GiB 常驻中位数 0.68×（区间重叠）；6/8 GiB 打平、**10 GiB 常驻 4.8 对 2.5**；主缺页在 10 GiB 从 8 k 掉到 **130**。**4 GiB 的 2.13× 未复现**（复测 LES 2.0 对 1.7）。**预取解耦后符号翻转**：同 bank 下 5 GiB +24%、8 GiB +23%、15 GiB +91%，6 GiB 各批互斥 ⇒ 关预取线从 0.75× 收到 0.5× | cgroup v1 限内存、swappiness=0、每次 drop_caches；6/8/10 GiB n=5、5/7 GiB n=3、6/7 GiB 另有两批 ABBA（批 7 les64 列误标，批 8 修正）；见 `docs/linux-memsweep.md` |
 | 批次漂移 | 同 (内存, 配置) 跨批最多差 **2.8×**（7 GiB 常驻 5.6 → 2.2） | 因此表格按批分块、跨批只比方向，不比起绝对值 |
 
 **Linux 侧一并报的吞吐口径**（每格 3 次、`n=32`、`t=6`、遥测关）：内存充裕时（15 GB 可容纳 9.1 GB 模型、
@@ -87,13 +87,13 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 | 路径 | 内容 |
 |---|---|
 | `patches/` | `0001` 移植（MinGW 可移植性 / CPU alloc-only buft），`0002` 流式时关 CPU 权重重排 |
-| `scripts/` | 判据查表 `decide_config.py`、内存扫描汇总 `mem_sweep_summary.py`、门禁 `gate_ts.py`、追踪分析 `analyze_trace.py`、冷/暖比 `cold_ratio.py`、低内存 `lowmem_cold.py`、判据回归 `judge_prefetch.py`、预取 ABBA `prefetch_hold.py`、发布 `publish_modelscope.py`、跨 OS 对撞 `xos_compare.py` 与复跑汇总 `xos_bench_summary.py`，`linux-sweep/` 七批扫描脚本，以及历史探针 |
+| `scripts/` | 判据查表 `decide_config.py`、内存扫描汇总 `mem_sweep_summary.py`、门禁 `gate_ts.py`、追踪分析 `analyze_trace.py`、冷/暖比 `cold_ratio.py`、低内存 `lowmem_cold.py`、判据回归 `judge_prefetch.py`、预取 ABBA `prefetch_hold.py`、发布 `publish_modelscope.py`、跨 OS 对撞 `xos_compare.py` 与复跑汇总 `xos_bench_summary.py`，`linux-sweep/` 八批扫描脚本，以及历史探针 |
 | `notebooks/` | `les_gate_repro.ipynb`：12 例判决逻辑回归 + 读回真实门禁报告 + 判据相图，不需要模型 |
 | `studio/` | 魔搭创空间源码：`app.py`（Gradio，**两问**：要不要开预取 / 该不该用 LES）+ `gate_logic.py`（纯函数，可单测，`choose_selftest()` 进 CI） |
 | `modelscope/` | 模型侧模型卡 |
 | `notes/` | 01 构建与基线 · 02 上游反馈草稿 · 03 换盘与复现 · 04 测量装置加固（6.1~6.13） |
 | `evidence/` | 原始 JSON/日志：九轮门禁报告、冷/暖比、低内存、PPL 考卷对照、`xos/`（跨 OS 四跑日志 + `summary.json` + 对撞输出），附 `CHECKSUMS.txt` |
-| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法、`xos-consistency.md` 跨 OS 一致性实测、`linux-lowmem-regime.md` 4 GiB 下的首次反超实验（复测未复现，已标注）、`android-smoke.md` 安卓侧"能编不能跑"的边界、`decision-table.md` 判决表与两轮被推翻的公开错误、`linux-memsweep.md` 4~15 GiB 七批扫描（含 bank 解耦与 ABBA） |
+| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法、`xos-consistency.md` 跨 OS 一致性实测、`linux-lowmem-regime.md` 4 GiB 下的首次反超实验（复测未复现，已标注）、`android-smoke.md` 安卓侧"能编不能跑"的边界、`decision-table.md` 判决表与两轮被推翻的公开错误、`linux-memsweep.md` 4~15 GiB 八批扫描（含 bank 解耦与 ABBA） |
 | `.github/workflows/gate.yml` | CI 只守逻辑（12 + 9 + 两问自测），不测模型；Windows 与 Linux 双平台 |
 
 ## 我们特意没做的事

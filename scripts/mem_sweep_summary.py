@@ -66,13 +66,13 @@ def summarize(cells: dict) -> dict:
 
 
 def render(summary: dict) -> str:
-    cfgs = ["base", "les", "lespf"]
-    name = {"base": "常驻", "les": "LES 关预取", "lespf": "LES 预取16"}
-    rows = ["| 可用内存 GiB | 常驻 t/s (min~max, n) | LES 关预取 | LES 预取16 | LES 中位/常驻 中位 | 判决 |",
-            "|---|---|---|---|---|---|"]
+    cfgs = ["base", "les", "les64", "lespf"]
+    name = {"base": "常驻", "les": "LES48 关预取", "les64": "LES64 关预取", "lespf": "LES64+预取16"}
+    rows = ["| 可用内存 GiB | 常驻 t/s (min~max, n) | LES48 关预取 | LES64 关预取 | LES64+预取16 | LES 中位/常驻 中位 | 判决 |",
+            "|---|---|---|---|---|---|---|"]
     verdicts = []
     for lim, cell in summary.items():
-        line = [f"{lim:.0f}"]
+        line = [f"{lim:g}"]
         for cfg in cfgs:
             c = cell.get(cfg)
             if c:
@@ -110,7 +110,7 @@ def main() -> int:
     print()
     wins = [v for v in verdicts if v[2].startswith("LES 胜")]
     if wins:
-        print(f"LES 明确反超的格子：{', '.join(f'{lim:.0f} GiB' for lim, _, _ in wins)}")
+        print(f"LES 明确反超的格子：{', '.join(f'{lim:g} GiB' for lim, _, _ in wins)}")
     else:
         print("没有一格满足「LES 的 min >= 常驻的 max」——反超只在噪声里，别写成结论。")
     if a.json:

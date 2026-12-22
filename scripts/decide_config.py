@@ -10,7 +10,7 @@
     python scripts/decide_config.py --avail-gib 10 --read-anchor-mib 414
     python scripts/decide_config.py --selftest
 
-两问、两条阈值（都由实测定，见 docs/linux-memsweep.md 的七批扫描）：
+两问、两条阈值（都由实测定，见 docs/linux-memsweep.md 的八批扫描）：
 
     第一问：关预取  <=>  可用内存 < 0.5 × 常驻        （唯一反复为负的是 4 GiB = 0.47×）
     第二问：
