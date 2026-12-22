@@ -29,7 +29,7 @@ tags:
 | `evidence/` | 一次完整实验的原始日志、门禁 JSON、`CHECKSUMS.txt`（可逐文件校验） |
 | `notebooks/les_gate_repro.ipynb` | 不开模型就能跑：12 例判决逻辑回归 + 读回真实门禁报告 + 判据相图 |
 | `docs/decision-table.md` | 两问拆解（该不该用 LES / 要不要预取）、常驻口径 8.48 vs RSS 12.7、一处已修的公开错误 |
-| `docs/linux-memsweep.md` | 6~14 GiB 内存扫描：换班点、打平档、预取符号、以及三条口径限制 |
+| `docs/linux-memsweep.md` | 4~15 GiB 八批内存扫描：换班点、打平档、预取符号、以及三条口径限制 |
 | `docs/` | `HANDOVER.md`（口径与负结果）、`repro-clean-clone.md`（干净目录复现记录） |
 
 ## 三分钟验证（不需要权重）
