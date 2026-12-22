@@ -47,13 +47,19 @@
   两者数值上满足 `1.5 × 8.48 = 12.72 ≈ 12.7`，所以"1.5 倍余量"和"RSS 刚好装下"是同一条边界；
 - 带宽锚点（随机 2 MiB QD1 414 MB/s、争抢 274 MB/s、顺序热读 4700 MB/s）与阈值 10 / 1.5x 都来自
   [les-win](https://github.com/walkzzz/les-win) 的实机测量与 8 组条件回归，不是这个 demo 拟合的；
-- 计算时间的默认值 60 ms/token 是**占位**，换机器请填实测值——判据只有在四个量都来自同一台机器时才有意义。
+- 计算时间默认 130 ms/token（本机实测），换机器请填实测值——判据只有在四个量都来自同一台机器时才有意义。
 
-## 部署注意（吃过一次）
+## 部署注意（吃过两次）
 
-上传新 `app.py` 后**容器不会热加载**：文件列表已经是新 sha，app host 的 `/config` 仍是旧版。
-平台没有开放重启接口（`restart`/`start`/`stop`/`deploy` 全 404），需要在网页上点一次「重启」，
-或等空间空闲休眠后自然重建。验收看 `/config` 的字节数与内容特征，不看仓库文件 sha。
+1. **容器不热加载**：上传新 `app.py` 后文件列表已是新 sha，app host `/config` 仍是旧版，要触发一次重建。
+   平台开放的接口是 `POST /openapi/v1/studios/{ns}/{name}/deploy`（状态 `GET .../studios/{ns}/{name}`，
+   日志 `.../logs/{build|run}`）；早先记录的 `/api/v1/studio/.../restart` 全 404 是路径猜错，不是没有接口。
+2. **两侧 gradio 版本必须一致**：空间配置里的 `sdk_version` 决定前端去 CDN 取哪个 bundle，
+   容器内 pip 装的 gradio 是后端；两者错位时 `/config` 仍 200，但页面一直停在「加载中…」，后端本身没坏。
+   本 Space 在 `requirements.txt` 钉 `gradio==5.49.1`，空间 sdk_version 也 PATCH 到 5.49.1，两边对齐。
+
+验收看两点：`/config` 约 24.8 KB（含 `0.50`、`644`）；首页 HTML 内嵌 `sdkVersion` 与 `/config` 的 `version` 同号。
+只看字节数会漏掉版本错位这种加载页。
 
 ## 它不证明什么
 

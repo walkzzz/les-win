@@ -212,9 +212,11 @@ Get-ChildItem \*.py | ForEach-Object {
    `studio` 的 `choose_selftest()`，notebook 第 4 节也带断言；改这个数要四处一起改（`notes/01`、
    `scripts/judge_prefetch.py`、`studio/gate_logic.py`、notebook）。
 
-7. **创空间上传 ≠ 生效。** 文件列表里 `app.py` 的 sha 已经是新的，容器仍跑旧代码；平台没有开放重启接口
-   （`restart`/`start`/`stop`/`deploy` 全 404）。改完要在网页上点「重启」，或等空闲休眠后自然重建；
-   验收口径是 app host 的 `/config` 字节数与内容特征，不是仓库里的文件 sha。见 `docs/decision-table.md` §五。
+7. **创空间上传 ≠ 生效，且前后端版本必须对齐。** 文件列表里 `app.py` 的 sha 已经是新的，容器仍跑旧代码；
+   重建接口是 `POST /openapi/v1/studios/{ns}/{name}/deploy`（状态/日志接口同前缀），早先 `/api/v1/studio/.../restart`
+   全 404 只是路径猜错。另一个坑：空间配置 `sdk_version` 与容器内 gradio 错位时，`/config` 仍 200，但页面一直
+   停在「加载中…」；本 Space 两侧都钉 5.49.1。验收两条：`/config` 约 24.8 KB（含 `0.50`、`644`），且首页内嵌
+   `sdkVersion` 与 `/config` 的 `version` 同号。见 `docs/decision-table.md` §五。
 
 
 

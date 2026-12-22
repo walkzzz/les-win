@@ -84,13 +84,20 @@
 | 创空间 `les-win-gate` | 两问交互 demo（滑杆 → 判决） | **上传后需重启空间才换代码**：容器不热加载，见下 |
 | notebook `les_gate_repro.ipynb` | 12 例回归 + 读回真实报告 + 判据相图 + 两问扫表 | 随仓库走，无部署环节 |
 
-时序这件事吃过两次：第一次是 `/api/v1/studio/...` 的文件列表已经是新 `app.py`（sha 与本地一致、5 348 B），
-但 app host 的 `/config` 仍是旧版（14 788 B，没有第二问）。第二次换判据（0.75 → 0.5）后同样：
-仓库与压包里的 `gate_logic.py` 已逐字节是新版，线上 `/config` 还是 14 788 B。抬眼看了 `status`（`Running`）、试了
-`restart`/`start`/`stop`/`deploy`/`action` 六种路径全部 404——平台没有开放重启接口。**结论：改创空间代码后，
-要么在网页上点一次「重启」，要么等它空闲休眠后自然重建；不要拿"文件已上传"当"已生效"。**
-验收口径只有一个：`curl -s https://mscope622614-les-win-gate.ms.show/config | wc -c`，
-新版应约 **24.6 KB**（本地实测 24 628 B），旧版是 14 788 B。
+时序这件事吃过三次，第三次定位到的是**两侧版本不一致**，不是代码没生效：
+
+- 前两次（旧容器服务旧代码）：仓库文件已是新 `app.py`/`gate_logic.py`，app host `/config` 仍是 14 788 B。
+  那次确实要触发重建；平台开放的重建接口是 `POST /openapi/v1/studios/{ns}/{name}/deploy`
+  （配套 `GET /openapi/v1/studios/{ns}/{name}` 看状态、`.../logs/{build|run}` 看日志）。
+  早先记录里 `/api/v1/studio/.../restart` 全 404 是路径猜错，**平台有部署接口，不是只能网页点重启**。
+- 第三次（前端一直停在「加载中…」）：`/config` 本身 200、已是新版 24.8 KB，后端没坏。根因是空间配置的
+  `sdk_version`（默认 6.29.1）与容器内 pip 实际装的 gradio（最初 `>=4.44,<6` 解到 5.50.0）**两侧对不上**：
+  前端按空间 sdk_version 去 CDN 取对应 bundle，版本错位就挂在加载页，不会自己恢复。
+  处置：`requirements.txt` 钉 `gradio==5.49.1`，空间 sdk_version 也用 `PATCH .../settings` 改到 5.49.1，两侧一致后页面正常渲染两问。
+
+**验收口径两条，缺一不可**：
+1. `curl -s https://mscope622614-les-win-gate.ms.show/config | wc -c`，新版约 **24.8 KB**（含 `0.50`、`644`），旧版 14 788 B；
+2. 首页 HTML 内嵌的 `sdkVersion` 与 `/config` 里的 `version` 必须是同一个版本号——只看 `/config` 字节数会漏掉版本错位这种加载页。
 
 ## 六、怎么跑
 
