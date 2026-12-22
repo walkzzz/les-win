@@ -21,7 +21,7 @@
 | 四配置 | 常驻（原模型）／LES `--moe-slot-bank 48` ／LES `--moe-slot-bank 64`（**关**预取）／LES `--moe-slot-bank 64` + `LLAMA_MOE_LOOKAHEAD_PREFETCH=1 DEPTH=16` |
 | 运行方式 | `setsid script -qec ... /dev/null < /dev/null`（非 TTY 时 `llama-cli` 不写 stdout） |
 
-七个批次（脚本全部在 `scripts/linux-sweep/`）：
+八个批次（脚本全部在 `scripts/linux-sweep/`）：
 
 | 批 | 覆盖 | 次数 | 目的 |
 | --- | --- | --- | --- |
