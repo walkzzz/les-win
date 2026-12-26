@@ -1,0 +1,7 @@
+limit_gib	cfg	rep	tps	dev_read_MiB	per_tok_MiB	wall_ms	note
+none	resident-warm	2	5.8	534	16.7	8427	计算基线候选（含少量设备读）
+none	resident-warm	3	5.9	14	0.4	7523	计算基线：169-172 ms/token
+none	les48-warm	1	2.1	104	3.3	20597	散布 1.6~2.3，噪声压过重叠项
+none	les48-warm	2	1.6	1158	36.2	26911	同上
+none	les48-warm	3	2.3	584	18.3	19653	同上
+none	resident-cold	1	2.4	8721	272.6	34257	drop_caches 后首跑
