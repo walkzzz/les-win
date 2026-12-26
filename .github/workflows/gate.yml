@@ -59,6 +59,7 @@ jobs:
         run: python scripts/sim_vs_measured.py --max-mape 0.70
       - name: 仿真器性质自检（单调 / 有界 / 除零 / 冷格剔除）
         run: python scripts/sim_vs_measured.py --selftest
-      - name: 证据清单自校验（AC-8：缺文件或哈希不符即失效）
-        shell: bash
-        run: cd evidence && sha256sum -c CHECKSUMS.txt --quiet && echo "evidence ok"
+      - name: 证据清单校验（AC-8：blob 级，与 checkout 换行无关）
+        run: python scripts/evidence_checksums.py
+      - name: 证据校验自身会红（内容被改 / 幽灵条目两个反例）
+        run: python scripts/evidence_checksums.py --selftest
