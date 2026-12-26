@@ -15,7 +15,8 @@ on:
       - 'scripts/doc_gate_consistency.py'
       - 'scripts/sim_vs_measured.py'
       - 'docs/准出判据.md'
-      - 'evidence/nvme/anchor/capcurve.log'
+      - 'docs/离线仿真对照.md'
+      - 'evidence/**'
       - 'studio/gate_logic.py'
       - '.github/workflows/gate.yml'
   pull_request:
@@ -58,3 +59,6 @@ jobs:
         run: python scripts/sim_vs_measured.py --max-mape 0.70
       - name: 仿真器性质自检（单调 / 有界 / 除零 / 冷格剔除）
         run: python scripts/sim_vs_measured.py --selftest
+      - name: 证据清单自校验（AC-8：缺文件或哈希不符即失效）
+        shell: bash
+        run: cd evidence && sha256sum -c CHECKSUMS.txt --quiet && echo "evidence ok"
