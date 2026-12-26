@@ -1,0 +1,1 @@
+{"host": "https://mscope622614-les-win-gate.ms.show", "checks": [{"name": "config", "ok": true, "detail": "version=5.49.1 components=23 dependencies=15"}, {"name": "call", "ok": true, "detail": "event_id=29333f8ff0de41e6aa55c9920e83425e"}, {"name": "result", "ok": true, "detail": "首行='| 读盘 | 计算 | 比值 | 可用/常驻 | 判决 |'"}], "ok": true}
