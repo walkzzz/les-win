@@ -1,0 +1,74 @@
+{
+  "at": "2026-12-26T11:58:12Z",
+  "project": "D:\\forLean\\les-win",
+  "pattern": "scripts/decide_config.py",
+  "cmd": "python scripts/flaky_probe.py --repeat 2",
+  "syntaxCmd": null,
+  "candidates": 29,
+  "sampled": 8,
+  "killed": 7,
+  "survived": 1,
+  "invalid": 0,
+  "valid": 8,
+  "MS": 0.875,
+  "threshold": 0.6,
+  "survivors": [
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 199,
+      "mutation": "<=→<",
+      "verdict": "survived"
+    }
+  ],
+  "results": [
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 92,
+      "mutation": ">=→>",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 213,
+      "mutation": " - → + ",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 86,
+      "mutation": ">=→>",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 158,
+      "mutation": " - → + ",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 199,
+      "mutation": "<=→<",
+      "verdict": "survived"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 112,
+      "mutation": " + → - ",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 229,
+      "mutation": "==→!=",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 162,
+      "mutation": " - → + ",
+      "verdict": "killed"
+    }
+  ],
+  "status": "ok"
+}
