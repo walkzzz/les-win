@@ -1,0 +1,11 @@
+START 1-gate 15:37:11
+END   1-gate rc=0 253s
+START 2-gate-multi 15:41:24
+END   2-gate-multi rc=0 262s
+START 3-acceptance 15:45:46
+END   3-acceptance rc=0 182s
+START 4-scan-prefetch 15:48:49
+END   4-scan-prefetch rc=0 178s
+START 5-ppl-cap 15:51:46
+END   5-ppl-cap rc=0 156s
+ALL DONE

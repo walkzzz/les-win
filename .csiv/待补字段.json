@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "_hint": "只填你真知道的值。时间形如 2026-12-26T15:02:00+08:00；found_phase 只能是 pre-release 或 post-release。",
+  "fills": {
+    "ISS-issuesjsonl-5b45ac6d": {
+      "found_at": "2026-12-26T15:02:00+08:00",
+      "closed_at": "2026-12-26T16:15:00+08:00",
+      "found_phase": "pre-release",
+      "_summary": "四组一致性门本周未重跑，cΔ/e 不可测，H 只能为 null"
+    },
+    "ISS-issuesjsonl-9af6fd10": {
+      "found_at": "2026-12-26T16:01:00+08:00",
+      "closed_at": "2026-12-26T16:15:00+08:00",
+      "found_phase": "pre-release",
+      "_summary": "HANDOVER 称 run_ppl_cap.py 给出六条路径，实际一次只跑一条，rc=0 会被读成六路径已验证"
+    },
+    "ISS-issuesjsonl-bf7c9a00": {
+      "found_at": "2026-12-26T15:02:00+08:00",
+      "closed_at": null,
+      "found_phase": "pre-release",
+      "_summary": "CSIV 同步报 same-version-different-content（1.36.0 本地内容与回执指纹不符）"
+    }
+  }
+}

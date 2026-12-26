@@ -1,0 +1,18 @@
+1 resident_repack      ppl=1.8437     rc=0   99.0s
+2 resident_norepack    ppl=1.8184     rc=0   24.6s
+3 les_c32              ppl=1.8184     rc=0  178.9s
+4 les_c48              ppl=1.8184     rc=0  121.7s
+5 les_c96              ppl=1.8184     rc=0  127.8s
+6 les_c48_pf16         ppl=1.8184     rc=0  110.4s
+
+path                   ppl
+1 resident_repack      1.8437
+2 resident_norepack    1.8184
+3 les_c32              1.8184
+4 les_c48              1.8184
+5 les_c96              1.8184
+6 les_c48_pf16         1.8184
+
+core(2-6) unique: 1.8184
+resident_repack : 1.8437  (唯一偏离)
+verdict: PASS  (5 条核心路径同值 1.8184)

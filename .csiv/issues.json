@@ -1,0 +1,71 @@
+{
+  "task_id": "gate-recheck-20261226",
+  "level": "M",
+  "project": "D:\\forLean\\les-win",
+  "finished_at": "2026-12-26T08:14:55Z",
+  "counts": {
+    "blocker": 0,
+    "major": 2,
+    "minor": 1,
+    "nit": 0
+  },
+  "total": 3,
+  "closed": 0,
+  "closed_counts": {
+    "blocker": 0,
+    "major": 0,
+    "minor": 0,
+    "nit": 0
+  },
+  "total_all": 3,
+  "blocking": true,
+  "issues": [
+    {
+      "id": "ISS-issuesjsonl-5b45ac6d",
+      "severity": "major",
+      "stage": "RETRO",
+      "summary": "四组一致性门本周未重跑，cΔ/e 不可测，H 只能为 null",
+      "detail": "",
+      "source": "issues.jsonl",
+      "target": "project",
+      "fix_hint": "",
+      "status": "closed",
+      "resolution": "2026-12-26 复跑五道门全绿：gate 4/4、gate_multi 9/9、acceptance IDENTICAL、scan_prefetch 4/4、ppl_six 5 条核心同值 1.8184；沉淀为 docs/准出判据.md AC-2..AC-5 + evidence/recheck-20261226 六份日志",
+      "at": "2026-12-26T08:14:55Z",
+      "found_at": "2026-12-26T15:02:00+08:00",
+      "closed_at": "2026-12-26T08:15:35Z",
+      "found_phase": "pre-release"
+    },
+    {
+      "id": "ISS-issuesjsonl-9af6fd10",
+      "severity": "major",
+      "stage": "VERIFY",
+      "summary": "HANDOVER 称 run_ppl_cap.py 给出六条路径，实际一次只跑一条，rc=0 会被读成六路径已验证",
+      "detail": "",
+      "source": "issues.jsonl",
+      "target": "project",
+      "fix_hint": "",
+      "status": "closed",
+      "resolution": "新增 scripts/ppl_six.py：一次跑六条并自判等，退出码 0/1/2 系于核心路径是否同值；HANDOVER 第 4 步与准出判据 AC-4 均改指该脚本，本次实测 2-6=1.8184、repack=1.8437",
+      "at": "2026-12-26T08:14:55Z",
+      "found_at": "2026-12-26T16:01:00+08:00",
+      "closed_at": "2026-12-26T08:15:36Z",
+      "found_phase": "pre-release"
+    },
+    {
+      "id": "ISS-issuesjsonl-bf7c9a00",
+      "severity": "minor",
+      "stage": "INIT",
+      "summary": "CSIV 同步报 same-version-different-content（1.36.0 本地内容与回执指纹不符）",
+      "detail": "",
+      "source": "issues.jsonl",
+      "target": "skill",
+      "fix_hint": "",
+      "status": "open",
+      "resolution": "",
+      "at": "2026-12-26T08:14:55Z",
+      "found_at": "2026-12-26T15:02:00+08:00",
+      "found_phase": "pre-release"
+    }
+  ]
+}

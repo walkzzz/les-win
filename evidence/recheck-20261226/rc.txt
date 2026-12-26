@@ -1,0 +1,5 @@
+﻿1-gate	rc=0	253s
+2-gate-multi	rc=0	262s
+3-acceptance	rc=0	182s
+4-scan-prefetch	rc=0	178s
+5-ppl-cap	rc=0	156s

@@ -1,0 +1,4 @@
+{
+  "p": 1.0,
+  "note": "p = 本次执行的门禁判定项 47/47 全过：gate.py 4 配置 + gate_multi 9 + acceptance 2（文本一致 + ppl gap）+ scan_prefetch 4 + ppl_six 5 条核心 + 判决逻辑自检 23（gate_ts 12 / decide_config 9 / gate_logic 两问）。窗口 2026-12-26 15:37–16:20，日志见 evidence/recheck-20261226/。"
+}

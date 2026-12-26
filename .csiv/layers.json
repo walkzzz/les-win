@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "_note": "由 接线.py 生成。count/minutes/asserts 填实测值；取不到就保持 null，不要填 0（0 会被读成「这层没有用例」）。",
+  "_note": "由 接线.py 生成，2026-12-26 按实测填数。unit=判决逻辑自检 23 例（gate_ts 12 + decide_config 9 + gate_logic 2），0.3 s；api=五道一致性门命令（gate / gate_multi / acceptance / scan_prefetch / ppl_six），25.6 min；e2e=干净克隆复现 + 创空间线上冒烟 2 条。asserts 未采集，保持 null，不拿 0 冒充。",
   "unit": {
-    "count": null,
-    "minutes": null,
+    "count": 23,
+    "minutes": 0.3,
     "asserts": null
   },
   "api": {
-    "count": null,
-    "minutes": null,
+    "count": 5,
+    "minutes": 25.6,
     "asserts": null
   },
   "e2e": {
-    "count": null,
+    "count": 2,
     "minutes": null,
     "asserts": null
   }

@@ -6,5 +6,15 @@
     "passed": 0,
     "refused_block": 0
   },
-  "wired_by": "csiv 接线.py"
+  "wired_by": "csiv 接线.py",
+  "retrospective": {
+    "status": "blocked",
+    "issues_path": ".csiv/issues.json",
+    "counts": {
+      "blocker": 0,
+      "major": 2,
+      "minor": 1,
+      "nit": 0
+    }
+  }
 }

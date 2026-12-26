@@ -11,6 +11,9 @@ on:
       - 'scripts/gate_ts.py'
       - 'scripts/acceptance.py'
       - 'scripts/decide_config.py'
+      - 'scripts/ppl_six.py'
+      - 'scripts/doc_gate_consistency.py'
+      - 'docs/准出判据.md'
       - 'studio/gate_logic.py'
       - '.github/workflows/gate.yml'
   pull_request:
@@ -18,6 +21,9 @@ on:
       - 'scripts/gate_ts.py'
       - 'scripts/acceptance.py'
       - 'scripts/decide_config.py'
+      - 'scripts/ppl_six.py'
+      - 'scripts/doc_gate_consistency.py'
+      - 'docs/准出判据.md'
       - 'studio/gate_logic.py'
   workflow_dispatch:
 
@@ -42,3 +48,7 @@ jobs:
       - name: space logic selftest (memory gate + 4 regimes)
         working-directory: studio
         run: python -c "import gate_logic as g; assert g.choose_selftest(), 'space logic drift'; print('space logic ok')"
+      - name: 判据-实现一致性（六路径腿数 / 阈值两侧同号）
+        run: python scripts/doc_gate_consistency.py
+      - name: 该自检本身会红（少腿 / 阈值漂移两个反例）
+        run: python scripts/doc_gate_consistency.py --selftest

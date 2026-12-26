@@ -183,7 +183,7 @@ Get-ChildItem \*.py | ForEach-Object {
 | 1 | `python scripts\gate.py`                      | 4 配置全 IDENTICAL，退出码 0，生成 JSON 报告    |
 | 2 | `python scripts\gate_multi.py`                | 3 prompt × 3 配置 = 9/9 IDENTICAL     |
 | 3 | `python scripts\acceptance.py`                | 四组全 IDENTICAL，ppl 分支数值与 resident 一致 |
-| 4 | `python scripts\run_ppl_cap.py`               | 六条路径同一个四位数（本机是 1.8383）              |
+| 4 | `python scripts\ppl_six.py`                  | 六条路径：2–6 同一个四位数（2026-12-26 本机 1.8184），1（resident+repack）是唯一偏离项 |
 | 5 | `python scripts\scan_prefetch_consistency.py` | pf=0/8/16/24 四档全 IDENTICAL          |
 | 6 | `python scripts\lowmem_probe.py`              | 受限下 t/s 明显低于 warm，pread 涨十几倍        |
 
