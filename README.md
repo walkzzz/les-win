@@ -93,7 +93,7 @@ python scripts\gate_ts.py --selftest          # 12 例判决逻辑回归，不�
 | `modelscope/` | 模型侧模型卡 |
 | `notes/` | 01 构建与基线 · 02 上游反馈草稿 · 03 换盘与复现 · 04 测量装置加固（6.1~6.13） |
 | `evidence/` | 原始 JSON/日志：九轮门禁报告、冷/暖比、低内存、PPL 考卷对照、`xos/`（跨 OS 四跑日志 + `summary.json` + 对撞输出），附 `CHECKSUMS.txt` |
-| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法、`xos-consistency.md` 跨 OS 一致性实测、`linux-lowmem-regime.md` 4 GiB 下的首次反超实验（复测未复现，已标注）、`android-smoke.md` 安卓侧"能编不能跑"的边界、`decision-table.md` 判决表与两轮被推翻的公开错误、`linux-memsweep.md` 4~15 GiB 八批扫描（含 bank 解耦与 ABBA） |
+| `docs/` | `HANDOVER.md` 操作者交接、`repro-clean-clone.md` 干净复现记录、`modelscope.md` 魔搭侧交法、`xos-consistency.md` 跨 OS 一致性实测、`linux-lowmem-regime.md` 4 GiB 下的首次反超实验（复测未复现，已标注）、`android-smoke.md` 安卓侧"能编不能跑"的边界、`decision-table.md` 判决表与两轮被推翻的公开错误、`linux-memsweep.md` 4~15 GiB 八批扫描（含 bank 解耦与 ABBA）、`准出判据.md` 十条可判定验收项（AC-1..AC-10，每条带验证命令与当前证据） |
 | `.github/workflows/gate.yml` | CI 只守逻辑（12 + 9 + 两问自测），不测模型；Windows 与 Linux 双平台 |
 
 ## 我们特意没做的事
