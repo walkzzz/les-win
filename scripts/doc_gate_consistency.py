@@ -183,7 +183,17 @@ def selftest():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _utf8_stdout():
+    """Windows 控制台默认 cp1252/gbk，直接 print 中文会 UnicodeEncodeError 并被当成失败。"""
+    for s in (sys.stdout, sys.stderr):
+        try:
+            s.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
+
 if __name__ == "__main__":
+    _utf8_stdout()
     if "--selftest" in sys.argv:
         sys.exit(selftest())
     sys.exit(check()[0])
