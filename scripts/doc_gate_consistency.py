@@ -127,7 +127,7 @@ def check(root=None):
 
 
 def selftest():
-    """在临时副本上造两种缺陷，证明这枚钉子会真的红（不做橡皮章）。"""
+    """在临时副本上造四种缺陷，证明这枚钉子会真的红（不做橡皮章）。"""
     import shutil
     import tempfile
     src = ["docs", "scripts", "studio"]
@@ -177,7 +177,35 @@ def selftest():
         if rc_b != 1:
             print("SELFTEST FAIL: 阈值改成 0.55 后应当判红（rc=%s）" % rc_b)
             return 1
-        print("SELFTEST PASS: 干净=PASS / 少一条腿=红 / 阈值漂移=红")
+        # 缺陷 C：常量被改名（取不到值）。2026-12-26 变异测试暴露的盲区：
+        # 原来只造「两个值都存在但不相等」，`va is None or vb is None` 这一支从没被跑到，
+        # `or` 改成 `and` 也就不会红——而现实里最常见的漂移恰恰是常量被重命名。
+        shutil.copy2(os.path.join(ROOT, "scripts", "decide_config.py"), d)
+        g = os.path.join(tmp, "studio", "gate_logic.py")
+        renamed = read(g).replace("LES_WIN = 0.6", "LES_WIN_RENAMED = 0.6")
+        if "LES_WIN_RENAMED" not in renamed:
+            print("SELFTEST FAIL: 没能在副本里改名 LES_WIN（判据口径变了，改这里）")
+            return 1
+        with open(g, "w", encoding="utf-8") as f:
+            f.write(renamed)
+        rc_c, fails_c = check(tmp)
+        if rc_c != 1 or not any("阈值取不到" in f for f in fails_c):
+            print("SELFTEST FAIL: 常量改名后应当以「阈值取不到」判红（rc=%s）" % rc_c)
+            return 1
+        # 缺陷 D：`BYTES_PAIR` 那一对常量也被改名——同一支缺值判定的第二个分支，
+        # 变异测试里 `or` 改 `and` 只有在这里才会红（两个 None 都命中）。
+        shutil.copy2(os.path.join(ROOT, "studio", "gate_logic.py"), g)
+        renamed_d = read(d).replace("BYTES_PER_TOKEN_MIB = 644.0", "BYTES_PER_TOKEN_MIB_X = 644.0")
+        if "BYTES_PER_TOKEN_MIB_X" not in renamed_d:
+            print("SELFTEST FAIL: 没能在副本里改名 BYTES_PER_TOKEN_MIB（判据口径变了，改这里）")
+            return 1
+        with open(d, "w", encoding="utf-8") as f:
+            f.write(renamed_d)
+        rc_d, fails_d = check(tmp)
+        if rc_d != 1 or not any("每 token 读取量不一致" in f for f in fails_d):
+            print("SELFTEST FAIL: 每 token 读取量改名后应当判红（rc=%s）" % rc_d)
+            return 1
+        print("SELFTEST PASS: 干净=PASS / 少一条腿=红 / 阈值漂移=红 / 常量改名=红 / 读取量缺值=红")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

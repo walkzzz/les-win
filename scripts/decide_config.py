@@ -131,7 +131,12 @@ def decide(avail_gib: float, model_gib: float = MODEL_GIB, resident_gib: float =
 
 
 def selftest() -> int:
-    """8 条断言：判据映射不许悄悄改。"""
+    """判据映射 + 边界 + 派生量：三块都要钉。
+
+    2026-12-26 变异测试跑出 MS=0.25（4 个变异活了 3 个），活下来的全是边界与算术：
+    `>=` 改 `>`、`+` 改 `-`、`==` 改 `!=` 都不红——说明原来自检只测了「格子中心」，
+    没测「分界线在哪一侧」。这里补三类断言：格子中心、四条分界线的两侧、派生量的数值。
+    """
     _utf8_stdout()
     cases = [
         # (avail, anchor, 期望 regime, 期望推荐, 期望预取)
@@ -145,13 +150,82 @@ def selftest() -> int:
         (4.0, 3000, "overflow-compute", "les-pf", "on"),
         (32.0, 80, "roomy", "resident", "on (若用 LES)"),
     ]
+    # 四条分界线的两侧：判据写的是 >= / > / <，所以「恰好等于」与「差 0.01」结果必须相反。
+    boundary = [
+        (RESIDENT_GIB * MARGIN_RATIO, 414, "roomy", "resident", "on (若用 LES)"),      # 1.50x 恰好有余量
+        (RESIDENT_GIB * MARGIN_RATIO - 0.01, 414, "fits", "resident", "on"),           # 差一点就没余量
+        (RESIDENT_GIB, 414, "fits", "resident", "on"),                                 # 1.00x 恰好装得下
+        (RESIDENT_GIB - 0.01, 414, "tie", "resident", "on"),                           # 差一点就装不下
+        (RESIDENT_GIB * LES_WIN_RATIO, 414, "tie", "resident", "on"),                  # 0.60x 恰好打平
+        (RESIDENT_GIB * LES_WIN_RATIO - 0.01, 414, "overflow-storage", "les-pf", "on"),
+        (RESIDENT_GIB * PF_OFF_RATIO, 414, "overflow-storage", "les-pf", "on"),         # 预取线是严格 <
+        (RESIDENT_GIB * PF_OFF_RATIO - 0.01, 414, "overflow-storage", "les-nopf", "off"),
+        # 盘主导线是严格 >：495 MiB/s 略高于 10.0 倍，495.4 略低于 10.0 倍，判的必须是"盘"
+        (4.0, 495, "overflow-storage", "les-nopf", "off"),
+        (4.0, 495.4, "overflow-compute", "les-pf", "on"),
+    ]
     bad = 0
-    for avail, anchor, want_regime, want_pick, want_pf in cases:
+    for avail, anchor, want_regime, want_pick, want_pf in cases + boundary:
         d = decide(avail, read_anchor_mib=anchor)
         ok = d["regime"] == want_regime and d["config"] == want_pick and d["prefetch"] == want_pf
         bad += 0 if ok else 1
-        print(f"selftest avail={avail:>5} anchor={anchor:<5} -> {d['regime']:<16} "
+        print(f"selftest avail={avail:>7.2f} anchor={anchor:<6} -> {d['regime']:<16} "
               f"{d['config']:<9} pf={d['prefetch']:<12} {'ok' if ok else 'MISMATCH'}")
+
+    # 派生量：算术一变就得红（`+` 改 `-`、除数换位都藏在这几个数里）。
+    d = decide(32.0, read_anchor_mib=414.0)
+    numeric = [
+        ("read_ms_per_token@414", d["read_ms_per_token"], 1555.6),
+        ("ratio@414", d["ratio"], 12.0),
+        ("mem_ratio@32", d["mem_ratio"], 3.77),
+    ]
+    for name, got, want in numeric:
+        ok = abs(float(got) - float(want)) <= 0.05
+        bad += 0 if ok else 1
+        print(f"selftest {name}={got} want={want} {'ok' if ok else 'MISMATCH'}")
+
+    # 常量与区间：改常量、指错格子，这里必须炸。
+    constants = [
+        ("MODEL_GIB", MODEL_GIB, 9.1),
+        ("RESIDENT_GIB", RESIDENT_GIB, 8.48),
+        ("COMPUTE_MS", COMPUTE_MS, 130.0),
+        ("BYTES_PER_TOKEN_MIB", BYTES_PER_TOKEN_MIB, 644.0),
+        ("STORAGE_RATIO", STORAGE_RATIO, 10.0),
+        ("MARGIN_RATIO", MARGIN_RATIO, 1.5),
+        ("LES_WIN_RATIO", LES_WIN_RATIO, 0.6),
+        ("PF_OFF_RATIO", PF_OFF_RATIO, 0.5),
+    ]
+    for name, got, want in constants:
+        ok = abs(float(got) - float(want)) <= 1e-9
+        bad += 0 if ok else 1
+        print(f"selftest {name}={got} want={want} {'ok' if ok else 'MISMATCH'}")
+
+    d = decide(4.0, read_anchor_mib=3000.0)
+    want_iv = MEASURED["lin-overflow"]["les"]
+    ok = d["tps_basis"] == "lin-overflow" and tuple(d["tps_interval"]) == want_iv
+    bad += 0 if ok else 1
+    print(f"selftest 格子归属={d['tps_basis']}/{d['tps_interval']} want=lin-overflow/{want_iv} "
+          f"{'ok' if ok else 'MISMATCH'}")
+
+    # 0.5x 那条线还决定「查哪一格」（5 GiB 格 与 4 GiB 格差一个预取结论），
+    # 所以区间本身必须断言——否则 `>=` 改 `>` 这种变异不会被 regime 抓到。
+    d_hi = decide(RESIDENT_GIB * PF_OFF_RATIO, read_anchor_mib=414.0)
+    d_lo = decide(RESIDENT_GIB * PF_OFF_RATIO - 0.01, read_anchor_mib=414.0)
+    cells = [
+        ("0.50x 取 5GiB 格", d_hi["tps_basis"], "lin-5g",
+         tuple(d_hi["tps_interval"]), MEASURED["lin-5g"]["les"]),
+        ("0.49x 取 4GiB 格", d_lo["tps_basis"], "lin-overflow",
+         tuple(d_lo["tps_interval"]), MEASURED["lin-overflow"]["les"]),
+    ]
+    for name, got_cell, want_cell, got_iv, want_iv in cells:
+        ok = got_cell == want_cell and got_iv == want_iv
+        bad += 0 if ok else 1
+        print(f"selftest {name}: {got_cell}/{got_iv} want={want_cell}/{want_iv} "
+              f"{'ok' if ok else 'MISMATCH'}")
+    for key in ("source", "note", "prefetch_off", "storage_bound", "overflows", "extrapolated"):
+        if key not in d:
+            bad += 1
+            print(f"selftest 缺字段 {key} MISMATCH")
     return 0 if bad == 0 else 2
 
 

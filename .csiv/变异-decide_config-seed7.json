@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-26T11:51:44Z",
+  "project": "D:\\forLean\\les-win",
+  "pattern": "scripts/decide_config.py",
+  "cmd": "python scripts/flaky_probe.py --repeat 2",
+  "syntaxCmd": null,
+  "candidates": 29,
+  "sampled": 4,
+  "killed": 3,
+  "survived": 1,
+  "invalid": 0,
+  "valid": 4,
+  "MS": 0.75,
+  "threshold": 0.6,
+  "survivors": [
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 270,
+      "mutation": "==→!=",
+      "verdict": "survived"
+    }
+  ],
+  "results": [
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 270,
+      "mutation": "==→!=",
+      "verdict": "survived"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 86,
+      "mutation": ">=→>",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 205,
+      "mutation": "==→!=",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\decide_config.py",
+      "line": 112,
+      "mutation": " + → - ",
+      "verdict": "killed"
+    }
+  ],
+  "smallSample": true,
+  "note": "有效变异只有 4 个（<5）：MS=0.75 仅作趋势，不能当定律 3 的达标证据；加大 --files 覆盖面或换更强的用例集",
+  "status": "ok"
+}

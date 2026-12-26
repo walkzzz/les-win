@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-26T11:55:13Z",
+  "project": "D:\\forLean\\les-win",
+  "pattern": "scripts/doc_gate_consistency.py",
+  "cmd": "python scripts/flaky_probe.py --repeat 2",
+  "syntaxCmd": null,
+  "candidates": 30,
+  "sampled": 5,
+  "killed": 4,
+  "survived": 1,
+  "invalid": 0,
+  "valid": 5,
+  "MS": 0.8,
+  "threshold": 0.6,
+  "survivors": [
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\doc_gate_consistency.py",
+      "line": 116,
+      "mutation": " or → and ",
+      "verdict": "survived"
+    }
+  ],
+  "results": [
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\doc_gate_consistency.py",
+      "line": 116,
+      "mutation": " or → and ",
+      "verdict": "survived"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\doc_gate_consistency.py",
+      "line": 110,
+      "mutation": " or → and ",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\doc_gate_consistency.py",
+      "line": 140,
+      "mutation": "!=→==",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\doc_gate_consistency.py",
+      "line": 153,
+      "mutation": "False→True",
+      "verdict": "killed"
+    },
+    {
+      "file": "D:\\forLean\\les-win\\scripts\\doc_gate_consistency.py",
+      "line": 159,
+      "mutation": "True→False",
+      "verdict": "killed"
+    }
+  ],
+  "status": "ok"
+}
