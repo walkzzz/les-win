@@ -87,48 +87,54 @@ def verify(rev="HEAD"):
 
 
 def selftest():
-    """在临时仓库副本上造两个缺陷，证明校验会红。"""
+    """在**小到能秒回**的临时仓库里造两个缺陷，证明校验会红。
+
+    早先的写法是 copytree(整个仓) + git commit，一次 236 秒——它把一个单元自检
+    变成了性能测试，五轮 flaky 采样直接跑不完。改成两个小文件即可证明同样的性质。
+    """
     global ROOT, EVID, SUMS
     import shutil
     import tempfile
     tmp = tempfile.mkdtemp(prefix="evid-")
+    old = (ROOT, EVID, SUMS)
     try:
         dst = os.path.join(tmp, "r")
-        shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(".git", "dist", "__pycache__"))
+        os.makedirs(os.path.join(dst, "evidence", "sub"))
+        for rel, body in (("a.log", "alpha\n"), ("sub/b.tsv", "x\ty\n")):
+            with open(os.path.join(dst, "evidence", rel), "w", encoding="utf-8", newline="\n") as f:
+                f.write(body)
         subprocess.run(["git", "init", "-q"], cwd=dst, check=True)
         subprocess.run(["git", "add", "evidence"], cwd=dst, check=True)
-        subprocess.run(["git", "-c", "user.email=a@b", "-c", "user.name=a", "commit", "-qm", "t"], cwd=dst, check=True)
-        old = (ROOT, EVID, SUMS)
+        subprocess.run(["git", "-c", "user.email=a@b", "-c", "user.name=a",
+                        "commit", "-qm", "t"], cwd=dst, check=True)
         ROOT, EVID, SUMS = dst, os.path.join(dst, "evidence"), os.path.join(dst, "evidence", "CHECKSUMS.txt")
-        try:
-            open(SUMS, "w", encoding="utf-8").write(build())
-            fails, n = verify()
-            if fails:
-                print("SELFTEST FAIL: 刚写完的清单应通过，实际 %d 项" % len(fails))
-                return 1
-            # 缺陷 1：改一个文件的内容
-            victim = sorted(tracked_eval_files())[0]
-            p = os.path.join(EVID, victim)
-            with open(p, "ab") as f:
-                f.write(b"\n# tampered\n")
-            subprocess.run(["git", "add", "evidence"], cwd=dst, check=True)
-            subprocess.run(["git", "-c", "user.email=a@b", "-c", "user.name=a", "commit", "-qm", "t2"], cwd=dst, check=True)
-            fails, _ = verify()
-            if not any("哈希不符" in f for f in fails):
-                print("SELFTEST FAIL: 改了内容却没判哈希不符 -> %r" % fails[:2])
-                return 1
-            # 缺陷 2：清单里塞一条不存在的路径
-            with open(SUMS, "a", encoding="utf-8") as f:
-                f.write("%s  ghost.bin\n" % ("0" * 64))
-            fails, _ = verify()
-            if not any("仓库里没有" in f for f in fails):
-                print("SELFTEST FAIL: 幽灵条目没被判定")
-                return 1
-            print("SELFTEST PASS: 干净=通过 / 内容被改=红 / 幽灵条目=红")
-            return 0
-        finally:
-            ROOT, EVID, SUMS = old
+        with open(SUMS, "w", encoding="utf-8", newline="\n") as f:
+            f.write(build())
+        fails, n = verify()
+        if fails or n != 2:
+            print("SELFTEST FAIL: 刚写完的清单应通过（n=%s, fails=%r）" % (n, fails[:2]))
+            return 1
+        # 缺陷 1：改内容
+        with open(os.path.join(EVID, "a.log"), "a", encoding="utf-8", newline="\n") as f:
+            f.write("tampered\n")
+        subprocess.run(["git", "-C", dst, "add", "evidence"], check=True)
+        subprocess.run(["git", "-C", dst, "-c", "user.email=a@b", "-c", "user.name=a",
+                        "commit", "-qm", "t2"], check=True)
+        fails, _ = verify()
+        if not any("哈希不符" in x for x in fails):
+            print("SELFTEST FAIL: 改了内容却没判哈希不符 -> %r" % fails[:2])
+            return 1
+        # 缺陷 2：清单里塞不存在的路径
+        with open(SUMS, "a", encoding="utf-8", newline="\n") as f:
+            f.write("%s  ghost.bin\n" % ("0" * 64))
+        fails, _ = verify()
+        if not any("仓库里没有" in x for x in fails):
+            print("SELFTEST FAIL: 幽灵条目没被判定")
+            return 1
+        print("SELFTEST PASS: 干净=通过 / 内容被改=红 / 幽灵条目=红（小仓，秒回）")
+        return 0
     finally:
+        ROOT, EVID, SUMS = old
         shutil.rmtree(tmp, ignore_errors=True)
 
 

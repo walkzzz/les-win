@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="les-win-cheap" tests="6" failures="0" errors="0">
+  <testcase classname="les_win.cheap" name="gate_ts" time="0.218">
+  </testcase>
+  <testcase classname="les_win.cheap" name="decide_config" time="0.101">
+  </testcase>
+  <testcase classname="les_win.cheap" name="gate_logic" time="0.071">
+  </testcase>
+  <testcase classname="les_win.cheap" name="doc_gate_consistency" time="0.622">
+  </testcase>
+  <testcase classname="les_win.cheap" name="sim_vs_measured" time="0.135">
+  </testcase>
+  <testcase classname="les_win.cheap" name="evidence_checksums" time="2.056">
+  </testcase>
+</testsuite>

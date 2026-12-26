@@ -63,3 +63,5 @@ jobs:
         run: python scripts/evidence_checksums.py
       - name: 证据校验自身会红（内容被改 / 幽灵条目两个反例）
         run: python scripts/evidence_checksums.py --selftest
+      - name: 自检层无噪声（AC-13：同一套自检连跑 3 轮必须全绿）
+        run: python scripts/flaky_probe.py --repeat 3

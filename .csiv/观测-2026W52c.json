@@ -1,0 +1,5 @@
+{
+  "f": 0.0,
+  "p": 1.0,
+  "note": "f = 用例级 flaky：scripts/flaky_probe.py 连跑 5 轮（6 个纯计算自检 × 5），5 轮全绿 → f=0.0；原始 junit 在 .csiv/runs/run{1..5}.xml，采集结果 .csiv/采集-flaky.json。注意口径：吞吐类门（gate/acceptance，单轮 3~4 分钟）未被本轮重跑，所以 f=0 只覆盖不需要模型的那一层。"
+}

@@ -1,0 +1,21 @@
+{
+  "at": "2026-12-26T11:41:56Z",
+  "project": "D:\\forLean\\les-win",
+  "mode": "junit",
+  "runs": 5,
+  "files": [
+    "run1.xml",
+    "run2.xml",
+    "run3.xml",
+    "run4.xml",
+    "run5.xml"
+  ],
+  "f": 0.0,
+  "total": 6,
+  "flaky": [],
+  "alwaysFail": [],
+  "alwaysPass": 6,
+  "note": "用例级 f：分子只含「同一用例多次结果不一致」；一直红的用例进 alwaysFail，不算噪声（那是坏用例，要修不要隔离）",
+  "threshold": 0.02,
+  "overThreshold": false
+}
