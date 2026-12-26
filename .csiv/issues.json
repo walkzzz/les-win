@@ -1,23 +1,23 @@
 {
-  "task_id": "gate-recheck-20261226",
+  "task_id": "csiv-hardening-20261226",
   "level": "M",
   "project": "D:\\forLean\\les-win",
-  "finished_at": "2026-12-26T08:14:55Z",
+  "finished_at": "2026-12-26T08:25:49Z",
   "counts": {
     "blocker": 0,
-    "major": 2,
+    "major": 1,
     "minor": 1,
     "nit": 0
   },
-  "total": 3,
-  "closed": 0,
+  "total": 2,
+  "closed": 2,
   "closed_counts": {
     "blocker": 0,
-    "major": 0,
+    "major": 2,
     "minor": 0,
     "nit": 0
   },
-  "total_all": 3,
+  "total_all": 4,
   "blocking": true,
   "issues": [
     {
@@ -31,9 +31,9 @@
       "fix_hint": "",
       "status": "closed",
       "resolution": "2026-12-26 复跑五道门全绿：gate 4/4、gate_multi 9/9、acceptance IDENTICAL、scan_prefetch 4/4、ppl_six 5 条核心同值 1.8184；沉淀为 docs/准出判据.md AC-2..AC-5 + evidence/recheck-20261226 六份日志",
-      "at": "2026-12-26T08:14:55Z",
+      "at": "2026-12-26T08:25:49Z",
       "found_at": "2026-12-26T15:02:00+08:00",
-      "closed_at": "2026-12-26T08:15:35Z",
+      "closed_at": "2026-12-26T16:15:00+08:00",
       "found_phase": "pre-release"
     },
     {
@@ -47,10 +47,24 @@
       "fix_hint": "",
       "status": "closed",
       "resolution": "新增 scripts/ppl_six.py：一次跑六条并自判等，退出码 0/1/2 系于核心路径是否同值；HANDOVER 第 4 步与准出判据 AC-4 均改指该脚本，本次实测 2-6=1.8184、repack=1.8437",
-      "at": "2026-12-26T08:14:55Z",
+      "at": "2026-12-26T08:25:49Z",
       "found_at": "2026-12-26T16:01:00+08:00",
-      "closed_at": "2026-12-26T08:15:36Z",
+      "closed_at": "2026-12-26T16:15:00+08:00",
       "found_phase": "pre-release"
+    },
+    {
+      "id": "ISS-issuesjsonl-2b9a6f97",
+      "severity": "major",
+      "stage": "VERIFY",
+      "summary": "CI Windows 作业因 cp1252 打中文 UnicodeEncodeError 误红（判据门无法作放行证据）",
+      "detail": "CI windows-latest 上的「判据-实现一致性」step 首跑即红：doc_gate_consistency.py 用 print 打中文，Windows 控制台默认 cp1252 → UnicodeEncodeError，进程 rc=1。\n后果：判据门在 Linux 绿、在 Windows 红，双平台 CI 不能作为放行证据；且失败原因与「判据真的不一致」共用同一个退出码，属误把编码错误读成缺陷。\n处置后证据：commit 5f7534f，双平台两 job 全绿（run 51920785922 之后的最新 run）。\n",
+      "source": "issues.jsonl",
+      "target": "scripts/doc_gate_consistency.py",
+      "fix_hint": "",
+      "status": "closed",
+      "resolution": "已修：doc_gate_consistency.py 加 _utf8_stdout() 把 stdout/stderr 重配为 utf-8；沉淀为两条 CI 门禁 step（判据-实现一致性 / 该自检本身会红）与用例 doc_gate_consistency.py --selftest 的两个反例；阈值/腿数口径仍由同一脚本断言，证据 commit 5f7534f 双平台绿",
+      "at": "2026-12-26T08:25:49Z",
+      "closed_at": "2026-12-26T08:25:57Z"
     },
     {
       "id": "ISS-issuesjsonl-bf7c9a00",
@@ -63,7 +77,7 @@
       "fix_hint": "",
       "status": "open",
       "resolution": "",
-      "at": "2026-12-26T08:14:55Z",
+      "at": "2026-12-26T08:25:49Z",
       "found_at": "2026-12-26T15:02:00+08:00",
       "found_phase": "pre-release"
     }
