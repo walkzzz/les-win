@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "_note": "由 接线.py 生成。count/minutes/asserts 填实测值；取不到就保持 null，不要填 0（0 会被读成「这层没有用例」）。",
+  "unit": {
+    "count": null,
+    "minutes": null,
+    "asserts": null
+  },
+  "api": {
+    "count": null,
+    "minutes": null,
+    "asserts": null
+  },
+  "e2e": {
+    "count": null,
+    "minutes": null,
+    "asserts": null
+  }
+}

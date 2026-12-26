@@ -1,0 +1,6 @@
+{
+  "p": 1.0,
+  "note": "p 仅覆盖判决逻辑层：gate_ts --selftest 12/12、decide_config --selftest 9/9、gate_logic choose_selftest 通过（2026-12-26 本地实跑）。需要 8.5 GiB 模型与长跑的四组一致性门（gate.py / gate_multi.py / acceptance.py / run_ppl_cap.py）本周未重跑，不计入 p。",
+  "c": null,
+  "e": null
+}

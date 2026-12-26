@@ -1,0 +1,10 @@
+{
+  "gate_mode": "alarm",
+  "gate_hits": {
+    "blocked": 0,
+    "alarmed": 0,
+    "passed": 0,
+    "refused_block": 0
+  },
+  "wired_by": "csiv 接线.py"
+}

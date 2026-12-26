@@ -1,0 +1,2 @@
+{"severity": "major", "stage": "RETRO", "summary": "四组一致性门本周未重跑，cΔ/e 不可测，H 只能为 null", "target": "project", "found_at": "2026-12-26T07:02:34Z", "found_phase": null, "detail": ""}
+{"severity": "minor", "stage": "INIT", "summary": "CSIV 同步报 same-version-different-content（1.36.0 本地内容与回执指纹不符）", "target": "skill", "found_at": "2026-12-26T07:02:35Z", "found_phase": null, "detail": ""}
