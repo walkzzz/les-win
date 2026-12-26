@@ -1,3 +1,7 @@
+ee7d08143a1b4ca604f74273ebc0552d8f72a519c414f132233f69456ae52f50  /mutation/\345\217\230\345\274\202-decide_config-seed31.json"
+15c9dd4bccb5f5ceb040bc9f8f2e40eef7ce0f681da95e7e92dba99be6eeac64  /mutation/\345\217\230\345\274\202-decide_config-seed7.json"
+917b7d5d7677501e3dea64ce43374342188f2c681013299b0b67cb878eb5386a  /mutation/\345\217\230\345\274\202-doc_gate-seed22-final.json"
+d98d55f52a0b96305be15213c43c3b92eb28822baf07d1096ec517c1b2271d32  /mutation/\345\217\230\345\274\202-doc_gate-seed22.json"
 d359be30d5f526f65b6671cd499090468288ece232122734c676ec0a049ef74c  acceptance/baseline.log
 75e48bbd2f12dc6852a3739028a8ff5fa35df9d7464eb39c15677d2fbfea2529  acceptance/baseline_ppl.log
 3dd635b0d5f9547ea1ce88ffe0fdadf149b622b81973ac6e33cf9de57dbb33af  acceptance/gate_baseline.log
@@ -209,6 +213,7 @@ ca0af4f77a840225fe189628bdafbc2efd683d61f34d2fa86ee80a5a389a4bde  multiprompt/en
 83aea755686a33d6f8be82b86f7c1ac5aad7ee9129b16b2db7ec474e6e6885b2  multiprompt/zh_c32-pf16.log
 18b9af551c4dc58b3dad614c28e911df87a656325a307f8c36b88f8782a27b06  multiprompt/zh_c48-nopf.log
 48651b5a81598fd0b7b2a16e1f09a5f6690b876c882c20118544d4917ebc5b86  multiprompt/zh_c48-pf16.log
+a306df897f44585eeaf8605e42c130f81bfd36263c965f75951ccd50d4df79a7  mutation/README.md
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  nvme/anchor/anchor_clean.err.log
 285ddacb60529c90dae63e96cbc11efae95f1279ec096ec2ff1283a333a13a6f  nvme/anchor/anchor_clean.txt
 e346cf4daab559ee9a6c59290cd95b5397aa813718d607b68c81f19abf25c535  nvme/anchor/anchor_qd4.err.log
