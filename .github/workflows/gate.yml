@@ -13,7 +13,9 @@ on:
       - 'scripts/decide_config.py'
       - 'scripts/ppl_six.py'
       - 'scripts/doc_gate_consistency.py'
+      - 'scripts/sim_vs_measured.py'
       - 'docs/准出判据.md'
+      - 'evidence/nvme/anchor/capcurve.log'
       - 'studio/gate_logic.py'
       - '.github/workflows/gate.yml'
   pull_request:
@@ -52,3 +54,7 @@ jobs:
         run: python scripts/doc_gate_consistency.py
       - name: 该自检本身会红（少腿 / 阈值漂移两个反例）
         run: python scripts/doc_gate_consistency.py --selftest
+      - name: 离线仿真对实测（MAPE 门槛 70%，防模型被悄悄改好看）
+        run: python scripts/sim_vs_measured.py --max-mape 0.70
+      - name: 仿真器性质自检（单调 / 有界 / 除零 / 冷格剔除）
+        run: python scripts/sim_vs_measured.py --selftest

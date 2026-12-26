@@ -1,0 +1,4 @@
+limit_gib	cfg	rep	tps	dev_read_MiB	per_tok_MiB	wall_ms	note
+6	les48-cold	1	3.9	7318	228.7	13588	drop_caches 后首跑
+6	les48-warm	1	5.2	603	18.8	8427	紧接再跑，页缓存部分命中
+6	les48-warm	2	5.7	0	0.0	7523	第三次，全命中
